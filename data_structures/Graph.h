@@ -22,7 +22,7 @@ class Edge;
 template <class T>
 class Vertex {
 public:
-    Vertex(T in);
+    Vertex(std::string location, T in, std::string code, bool isParking);
     bool operator<(Vertex<T> & vertex) const; // // required by MutablePriorityQueue
 
     T getInfo() const;
@@ -85,7 +85,7 @@ template <class T>
 class Edge {
 public:
 
-    Edge(Vertex<T> *orig, Vertex<T> *dest, double walk_weight);
+    Edge(Vertex<T> *orig, Vertex<T> *dest, double walk_weight, bool isWalk = true);
 
     Vertex<T> * getDest() const;
     double getWeight() const;
@@ -131,7 +131,7 @@ public:
      *  Adds a vertex with a given content or info (in) to a graph (this).
      *  Returns true if successful, and false if a vertex with that content already exists.
      */
-    bool addVertex(const T &in);
+    bool addVertex(std::string location, const T &in, std::string code, bool isParking);
     bool removeVertex(const T &in);
 
     /*
@@ -142,7 +142,7 @@ public:
     // bool addEdge(const T &sourc, const T &dest, double w);
     bool removeEdge(const T &source, const T &dest);
     bool removeBidirectionalEdge(const T &source, const T &dest);
-    bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
+    bool addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk);
 
     int getNumVertex() const;
 
@@ -161,7 +161,7 @@ protected:
      * Finds the index of the vertex with a given content.
      */
     int findVertexIdx(const T &in) const;
-    bool addEdge(const T &sourc, const T &dest, double w);
+    bool addEdge(const T &sourc, const T &dest, double w, bool isWalk);
     /**
     * Auxiliary function to set the "path" field to make a spanning tree.
     */
@@ -175,7 +175,8 @@ void deleteMatrix(double **m, int n);
 /************************* Vertex  **************************/
 
 template <class T>
-Vertex<T>::Vertex(T in): info(in) {}
+Vertex<T>::Vertex(std::string location, T in, std::string code, bool isParking):
+    location(location), info(in), code(code), isParking(isParking) { }
 /*
  * Auxiliary function to add an outgoing edge to a vertex (this),
  * with a given destination vertex (d) and edge weight (w).
@@ -350,7 +351,7 @@ void Vertex<T>::deleteEdge(Edge<T> *edge) {
 /********************** Edge  ****************************/
 
 template <class T>
-Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double weight): orig(orig), dest(dest), weight(weight) {}
+Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double weight, bool isWalk): orig(orig), dest(dest), weight(weight), isWalk(isWalk) {}
 
 template <class T>
 Vertex<T> * Edge<T>::getDest() const {
@@ -440,15 +441,17 @@ int Graph<T>::findVertexIdx(const T &in) const {
             return i;
     return -1;
 }
+
 /*
  *  Adds a vertex with a given content or info (in) to a graph (this).
  *  Returns true if successful, and false if a vertex with that content already exists.
  */
+
 template <class T>
-bool Graph<T>::addVertex(const T &in) {
+bool Graph<T>::addVertex(std::string location, const T &in, std::string code, bool isParking) {
     if (findVertex(in) != nullptr)
         return false;
-    vertexSet.push_back(new Vertex<T>(in));
+    vertexSet.push_back(new Vertex<T>(location, in, code, isParking));
     return true;
 }
 
@@ -480,12 +483,12 @@ bool Graph<T>::removeVertex(const T &in) {
  * Returns true if successful, and false if the source or destination vertex does not exist.
  */
 template <class T>
-bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
+bool Graph<T>::addEdge(const T &sourc, const T &dest, double w, bool isWalk) {
     auto v1 = findVertex(sourc);
     auto v2 = findVertex(dest);
     if (v1 == nullptr || v2 == nullptr)
         return false;
-    v1->addEdge(v2, w);
+    v1->addEdge(v2, w, isWalk);
     v2->setIndegree(v2->getIncoming().size());
     v1->setOutdegree(v1->getAdj().size());
     return true;
@@ -523,13 +526,13 @@ bool Graph<T>::removeEdge(const T &sourc, const T &dest) {
 }
 
 template <class T>
-bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w) {
+bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk) {
     auto v1 = findVertex(sourc);
     auto v2 = findVertex(dest);
     if (v1 == nullptr || v2 == nullptr)
         return false;
-    auto e1 = v1->addEdge(v2, w);
-    auto e2 = v2->addEdge(v1, w);
+    auto e1 = v1->addEdge(v2, w, isWalk);
+    auto e2 = v2->addEdge(v1, w, isWalk);
     e1->setReverse(e2);
     e2->setReverse(e1);
     return true;

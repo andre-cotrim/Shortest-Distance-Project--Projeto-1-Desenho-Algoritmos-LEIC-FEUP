@@ -11,7 +11,7 @@
 # =============================================================================
 
 # =============================================================================
-# Project: da2425_p03_student
+# Project: shortest-path-project
 # Configurations: Debug
 # =============================================================================
 
@@ -41,44 +41,51 @@ include CMakeFiles/rules.ninja
 
 cmake_ninja_workdir = /Users/miguelsouto/Documents/DA/Project$ 1/Shortest-Distance-Project/cmake-build-debug/
 # =============================================================================
-# Object build statements for EXECUTABLE target da2425_p03_student
+# Object build statements for EXECUTABLE target shortest-path-project
 
 
 #############################################
-# Order-only phony target for da2425_p03_student
+# Order-only phony target for shortest-path-project
 
-build cmake_object_order_depends_target_da2425_p03_student: phony || cmake_object_order_depends_target_gmock cmake_object_order_depends_target_gmock_main cmake_object_order_depends_target_gtest cmake_object_order_depends_target_gtest_main
+build cmake_object_order_depends_target_shortest-path-project: phony || cmake_object_order_depends_target_gmock cmake_object_order_depends_target_gmock_main cmake_object_order_depends_target_gtest cmake_object_order_depends_target_gtest_main
 
-build CMakeFiles/da2425_p03_student.dir/data_structures/UFDS.cpp.o: CXX_COMPILER__da2425_p03_student_unscanned_Debug /Users/miguelsouto/Documents/DA/Project$ 1/Shortest-Distance-Project/data_structures/UFDS.cpp || cmake_object_order_depends_target_da2425_p03_student
-  DEP_FILE = CMakeFiles/da2425_p03_student.dir/data_structures/UFDS.cpp.o.d
+build CMakeFiles/shortest-path-project.dir/data_structures/UFDS.cpp.o: CXX_COMPILER__shortest-path-project_unscanned_Debug /Users/miguelsouto/Documents/DA/Project$ 1/Shortest-Distance-Project/data_structures/UFDS.cpp || cmake_object_order_depends_target_shortest-path-project
+  DEP_FILE = CMakeFiles/shortest-path-project.dir/data_structures/UFDS.cpp.o.d
   FLAGS = -g -std=gnu++14 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk -mmacosx-version-min=15.0 -fcolor-diagnostics
-  INCLUDES = -I"/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/TP3" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock"
-  OBJECT_DIR = CMakeFiles/da2425_p03_student.dir
-  OBJECT_FILE_DIR = CMakeFiles/da2425_p03_student.dir/data_structures
+  INCLUDES = -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock"
+  OBJECT_DIR = CMakeFiles/shortest-path-project.dir
+  OBJECT_FILE_DIR = CMakeFiles/shortest-path-project.dir/data_structures
 
-build CMakeFiles/da2425_p03_student.dir/src/dijkstra.cpp.o: CXX_COMPILER__da2425_p03_student_unscanned_Debug /Users/miguelsouto/Documents/DA/Project$ 1/Shortest-Distance-Project/src/dijkstra.cpp || cmake_object_order_depends_target_da2425_p03_student
-  DEP_FILE = CMakeFiles/da2425_p03_student.dir/src/dijkstra.cpp.o.d
+build CMakeFiles/shortest-path-project.dir/src/dijkstra.cpp.o: CXX_COMPILER__shortest-path-project_unscanned_Debug /Users/miguelsouto/Documents/DA/Project$ 1/Shortest-Distance-Project/src/dijkstra.cpp || cmake_object_order_depends_target_shortest-path-project
+  DEP_FILE = CMakeFiles/shortest-path-project.dir/src/dijkstra.cpp.o.d
   FLAGS = -g -std=gnu++14 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk -mmacosx-version-min=15.0 -fcolor-diagnostics
-  INCLUDES = -I"/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/TP3" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock"
-  OBJECT_DIR = CMakeFiles/da2425_p03_student.dir
-  OBJECT_FILE_DIR = CMakeFiles/da2425_p03_student.dir/src
+  INCLUDES = -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock"
+  OBJECT_DIR = CMakeFiles/shortest-path-project.dir
+  OBJECT_FILE_DIR = CMakeFiles/shortest-path-project.dir/src
+
+build CMakeFiles/shortest-path-project.dir/src/parse.cpp.o: CXX_COMPILER__shortest-path-project_unscanned_Debug /Users/miguelsouto/Documents/DA/Project$ 1/Shortest-Distance-Project/src/parse.cpp || cmake_object_order_depends_target_shortest-path-project
+  DEP_FILE = CMakeFiles/shortest-path-project.dir/src/parse.cpp.o.d
+  FLAGS = -g -std=gnu++14 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk -mmacosx-version-min=15.0 -fcolor-diagnostics
+  INCLUDES = -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock/include" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest" -isystem "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock"
+  OBJECT_DIR = CMakeFiles/shortest-path-project.dir
+  OBJECT_FILE_DIR = CMakeFiles/shortest-path-project.dir/src
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target da2425_p03_student
+# Link build statements for EXECUTABLE target shortest-path-project
 
 
 #############################################
-# Link the executable da2425_p03_student
+# Link the executable shortest-path-project
 
-build da2425_p03_student: CXX_EXECUTABLE_LINKER__da2425_p03_student_Debug CMakeFiles/da2425_p03_student.dir/data_structures/UFDS.cpp.o CMakeFiles/da2425_p03_student.dir/src/dijkstra.cpp.o | lib/libgtest.a lib/libgtest_main.a lib/libgmock.a lib/libgmock_main.a lib/libgmock.a lib/libgtest.a || lib/libgmock.a lib/libgmock_main.a lib/libgtest.a lib/libgtest_main.a
+build shortest-path-project: CXX_EXECUTABLE_LINKER__shortest-path-project_Debug CMakeFiles/shortest-path-project.dir/data_structures/UFDS.cpp.o CMakeFiles/shortest-path-project.dir/src/dijkstra.cpp.o CMakeFiles/shortest-path-project.dir/src/parse.cpp.o | lib/libgtest.a lib/libgtest_main.a lib/libgmock.a lib/libgmock_main.a lib/libgmock.a lib/libgtest.a || lib/libgmock.a lib/libgmock_main.a lib/libgtest.a lib/libgtest_main.a
   FLAGS = -g -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk -mmacosx-version-min=15.0
   LINK_LIBRARIES = lib/libgtest.a  lib/libgtest_main.a  lib/libgmock.a  lib/libgmock_main.a  lib/libgmock.a  lib/libgtest.a
-  OBJECT_DIR = CMakeFiles/da2425_p03_student.dir
+  OBJECT_DIR = CMakeFiles/shortest-path-project.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = da2425_p03_student
-  TARGET_PDB = da2425_p03_student.dbg
+  TARGET_FILE = shortest-path-project
+  TARGET_PDB = shortest-path-project.dbg
 
 
 #############################################
@@ -514,7 +521,7 @@ build libgtest_main.a: phony lib/libgtest_main.a
 #############################################
 # Folder: /Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug
 
-build all: phony da2425_p03_student lib/googletest/all
+build all: phony shortest-path-project lib/googletest/all
 
 # =============================================================================
 
