@@ -30,6 +30,7 @@ public:
     bool isVisited() const;
     bool isProcessing() const;
     unsigned int getIndegree() const;
+    unsigned int getOutdegree() const;
     double getDist() const;
     Edge<T> *getPath() const;
     std::vector<Edge<T> *> getIncoming() const;
@@ -44,6 +45,7 @@ public:
     void setNum(int value);
 
     void setIndegree(unsigned int indegree);
+    void setOutdegree(unsigned int outdegree);
     void setDist(double dist);
     void setPath(Edge<T> *path);
     Edge<T> * addEdge(Vertex<T> *dest, double w);
@@ -59,7 +61,8 @@ protected:
     bool visited = false; // used by DFS, BFS, Prim ...
     bool processing = false; // used by isDAG (in addition to the visited attribute)
     int low = -1, num = -1; // used by SCC Tarjan
-    unsigned int indegree; // used by topsort
+    unsigned int indegree = 0; // used by topsort
+    unsigned int outdegree = 0;
     double dist = 0;
     Edge<T> *path = nullptr;
 
@@ -67,11 +70,11 @@ protected:
 
     int queueIndex = 0; 		// required by MutablePriorityQueue and UFDS
 
-    std::string location;
+    std::string location = "";
 
-    std::string code;
+    std::string code = "";
 
-    bool isParking;
+    bool isParking = false;
 
     void deleteEdge(Edge<T> *edge);
 };
@@ -81,10 +84,12 @@ protected:
 template <class T>
 class Edge {
 public:
-    Edge(Vertex<T> *orig, Vertex<T> *dest, double w);
+
+    Edge(Vertex<T> *orig, Vertex<T> *dest, double walk_weight, double drive_weight = INT_MAX);
 
     Vertex<T> * getDest() const;
-    double getWeight() const;
+    double getDriveWeight() const;
+    double getWalkWeight() const;
     bool isSelected() const;
     Vertex<T> * getOrig() const;
     Edge<T> *getReverse() const;
@@ -95,7 +100,8 @@ public:
     void setFlow(double flow);
 protected:
     Vertex<T> * dest; // destination vertex
-    double weight; // edge weight, can also be used for capacity
+    double drive_weight;
+    double walk_weight;
 
     // auxiliary fields
     bool selected = false;
@@ -129,16 +135,19 @@ public:
      * destination vertices and the edge weight (w).
      * Returns true if successful, and false if the source or destination vertex does not exist.
      */
-    bool addEdge(const T &sourc, const T &dest, double w);
+    // bool addEdge(const T &sourc, const T &dest, double w);
     bool removeEdge(const T &source, const T &dest);
+    bool removeBidirectionalEdge(const T &source, const T &dest);
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w);
 
     int getNumVertex() const;
 
     std::vector<Vertex<T> *> getVertexSet() const;
 
+    void reset();
 
 protected:
+
     std::vector<Vertex<T> *> vertexSet;    // vertex set
 
     double ** distMatrix = nullptr;   // dist matrix for Floyd-Warshall
@@ -148,6 +157,7 @@ protected:
      * Finds the index of the vertex with a given content.
      */
     int findVertexIdx(const T &in) const;
+    bool addEdge(const T &sourc, const T &dest, double w);
     /**
     * Auxiliary function to set the "path" field to make a spanning tree.
     */
@@ -195,6 +205,7 @@ bool Vertex<T>::removeEdge(T in) {
             it++;
         }
     }
+
     return removedEdge;
 }
 
@@ -277,6 +288,11 @@ std::vector<Edge<T> *> Vertex<T>::getIncoming() const {
 }
 
 template <class T>
+unsigned int Vertex<T>::getOutdegree() const {
+    return this->outdegree;
+}
+
+template <class T>
 void Vertex<T>::setInfo(T in) {
     this->info = in;
 }
@@ -294,6 +310,11 @@ void Vertex<T>::setProcessing(bool processing) {
 template <class T>
 void Vertex<T>::setIndegree(unsigned int indegree) {
     this->indegree = indegree;
+}
+
+template <class T>
+void Vertex<T>::setOutdegree(unsigned int outdegree) {
+    this->outdegree = outdegree;
 }
 
 template <class T>
@@ -325,7 +346,7 @@ void Vertex<T>::deleteEdge(Edge<T> *edge) {
 /********************** Edge  ****************************/
 
 template <class T>
-Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double w): orig(orig), dest(dest), weight(w) {}
+Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double walk_weight, double drive_weight = INT_MAX): orig(orig), dest(dest), walk_weight(walk_weight), drive_weight(drive_weight) {}
 
 template <class T>
 Vertex<T> * Edge<T>::getDest() const {
@@ -333,8 +354,13 @@ Vertex<T> * Edge<T>::getDest() const {
 }
 
 template <class T>
-double Edge<T>::getWeight() const {
-    return this->weight;
+double Edge<T>::getDriveWeight() const {
+    return this->drive_weight;
+}
+
+template <class T>
+double Edge<T>::getWalkWeight() const {
+    return this->walk_weight;
 }
 
 template <class T>
@@ -451,6 +477,8 @@ bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
     if (v1 == nullptr || v2 == nullptr)
         return false;
     v1->addEdge(v2, w);
+    v2->setIndegree(v2->getIncoming().size());
+    v1->setOutdegree(v1->getAdj().size());
     return true;
 }
 
@@ -459,13 +487,30 @@ bool Graph<T>::addEdge(const T &sourc, const T &dest, double w) {
  * The edge is identified by the source (sourc) and destination (dest) contents.
  * Returns true if successful, and false if such edge does not exist.
  */
+
+// WE CHANGED SOME THINGS IN HERE,
+// IT MIGHT HAVE SOME BUGS :/
 template <class T>
 bool Graph<T>::removeEdge(const T &sourc, const T &dest) {
     Vertex<T> * srcVertex = findVertex(sourc);
     if (srcVertex == nullptr) {
         return false;
     }
-    return srcVertex->removeEdge(dest);
+
+    bool sucess = srcVertex->removeEdge(dest);
+
+    if(!sucess) {
+        return false;
+    }
+
+    // ELSE IT WAS SUCESSFUL
+
+    Vertex<T>* destVertex = findVertex(dest);
+    destVertex->setIndegree(destVertex->getIncoming().size());
+    srcVertex->setOutdegree(srcVertex->getAdj().size());
+
+    return true;
+
 }
 
 template <class T>
@@ -479,6 +524,57 @@ bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w) {
     e1->setReverse(e2);
     e2->setReverse(e1);
     return true;
+}
+
+// NOT TESTED YET
+template<class T>
+bool Graph<T>::removeBidirectionalEdge(const T &source, const T &dest) {
+
+    bool exists = false;
+
+    Vertex<T> * vertex = findVertex(source);
+
+    if(vertex == nullptr) {
+        return false;
+    }
+
+    for(Edge<T>* adj : vertex->getAdj()) {
+        Vertex<T> *v = adj->getDest();
+        if(v->getInfo() == dest) {
+            exists = true;
+        }
+    }
+
+    if(!exists) {
+        return false;
+    }
+
+    vertex = findVertex(dest);
+
+    if(vertex == nullptr) {
+        return false;
+    }
+
+    for(Edge<T>* adj : vertex->getAdj()) {
+        Vertex<T> *v = adj->getDest();
+        if(v->getInfo() == source) {
+            exists = true;
+        }
+    }
+
+    if(!exists) {
+        return false;
+    }
+
+    bool sucess = removeEdge(source, dest);
+
+    if(!sucess) {
+        return false;
+    }
+
+    sucess = removeEdge(dest, source);
+
+    return sucess;
 }
 
 inline void deleteMatrix(int **m, int n) {
@@ -496,6 +592,18 @@ inline void deleteMatrix(double **m, int n) {
             if (m[i] != nullptr)
                 delete [] m[i];
         delete [] m;
+    }
+}
+
+template <class T>
+void Graph<T>::reset() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setDist(INT_MAX);
+        v->setVisited(false);
+        v->setProcessing(false);
+        v->setPath(nullptr);
+        v->setLow(0);
+        v->setNum(0);
     }
 }
 
