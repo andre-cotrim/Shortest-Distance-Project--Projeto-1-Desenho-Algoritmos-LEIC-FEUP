@@ -85,11 +85,10 @@ template <class T>
 class Edge {
 public:
 
-    Edge(Vertex<T> *orig, Vertex<T> *dest, double walk_weight, double drive_weight = INT_MAX);
+    Edge(Vertex<T> *orig, Vertex<T> *dest, double walk_weight);
 
     Vertex<T> * getDest() const;
-    double getDriveWeight() const;
-    double getWalkWeight() const;
+    double getWeight() const;
     bool isSelected() const;
     Vertex<T> * getOrig() const;
     Edge<T> *getReverse() const;
@@ -98,10 +97,13 @@ public:
     void setSelected(bool selected);
     void setReverse(Edge<T> *reverse);
     void setFlow(double flow);
+
+    bool getIsWalk() const;
+    void setIsWalk(bool isWalk);
+
 protected:
     Vertex<T> * dest; // destination vertex
-    double drive_weight;
-    double walk_weight;
+    double weight;
 
     // auxiliary fields
     bool selected = false;
@@ -111,6 +113,8 @@ protected:
     Edge<T> *reverse = nullptr;
 
     double flow; // for flow-related problems
+
+    bool isWalk = true; // if isWalk is false, then the Edge is for Driving
 };
 
 /********************** Graph  ****************************/
@@ -346,7 +350,7 @@ void Vertex<T>::deleteEdge(Edge<T> *edge) {
 /********************** Edge  ****************************/
 
 template <class T>
-Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double walk_weight, double drive_weight = INT_MAX): orig(orig), dest(dest), walk_weight(walk_weight), drive_weight(drive_weight) {}
+Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double weight): orig(orig), dest(dest), weight(weight) {}
 
 template <class T>
 Vertex<T> * Edge<T>::getDest() const {
@@ -354,13 +358,8 @@ Vertex<T> * Edge<T>::getDest() const {
 }
 
 template <class T>
-double Edge<T>::getDriveWeight() const {
-    return this->drive_weight;
-}
-
-template <class T>
-double Edge<T>::getWalkWeight() const {
-    return this->walk_weight;
+double Edge<T>::getWeight() const {
+    return this->weight;
 }
 
 template <class T>
@@ -396,6 +395,16 @@ void Edge<T>::setReverse(Edge<T> *reverse) {
 template <class T>
 void Edge<T>::setFlow(double flow) {
     this->flow = flow;
+}
+
+template<class T>
+bool Edge<T>::getIsWalk() const {
+    return this->isWalk;
+}
+
+template<class T>
+void Edge<T>::setIsWalk(bool isWalk) {
+    this->isWalk = isWalk;
 }
 
 /********************** Graph  ****************************/
