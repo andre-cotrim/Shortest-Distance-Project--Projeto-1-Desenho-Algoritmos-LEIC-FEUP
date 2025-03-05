@@ -9,6 +9,7 @@
 #include <queue>
 #include <limits>
 #include <algorithm>
+#include <string>
 #include "../data_structures/MutablePriorityQueue.h" // not needed for now
 
 template <class T>
@@ -51,7 +52,7 @@ public:
 
     friend class MutablePriorityQueue<Vertex>;
 protected:
-    T info;                // info node
+    T info;                // info node // can be info
     std::vector<Edge<T> *> adj;  // outgoing edges
 
     // auxiliary fields
@@ -65,6 +66,12 @@ protected:
     std::vector<Edge<T> *> incoming; // incoming edges
 
     int queueIndex = 0; 		// required by MutablePriorityQueue and UFDS
+
+    std::string location;
+
+    std::string code;
+
+    bool isParking;
 
     void deleteEdge(Edge<T> *edge);
 };

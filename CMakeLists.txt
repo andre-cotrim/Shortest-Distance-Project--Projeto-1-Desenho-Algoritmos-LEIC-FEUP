@@ -12,15 +12,12 @@ include_directories(TP3)
 set( CMAKE_BUILD_TYPE ${CMAKE_BUILD_TYPE_TMP} )
 
 add_executable(da2425_p03_student
+        data_structures/Graph.h
         data_structures/UFDS.cpp
         data_structures/UFDS.h
         data_structures/MutablePriorityQueue.h
-        TP3/ex1.cpp
-        TP3/ex2.cpp
-        TP3/ex3.cpp
-        TP3/ex4.cpp
-        TP3/ex5.cpp
-        TP3/ex6.cpp
+        src/dijkstra.cpp
+
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug
