@@ -55,7 +55,7 @@
 			"compileCommandFragments" : 
 			[
 				{
-					"fragment" : "-g -std=gnu++14 -arch arm64 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk -mmacosx-version-min=15.0 -fcolor-diagnostics"
+					"fragment" : "-g -std=gnu++14 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -fcolor-diagnostics"
 				}
 			],
 			"includes" : 
@@ -63,22 +63,22 @@
 				{
 					"backtrace" : 3,
 					"isSystem" : true,
-					"path" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest/include"
+					"path" : "/Users/manuelpedro/Documents/DA/DA_project/lib/googletest/googletest/include"
 				},
 				{
 					"backtrace" : 4,
 					"isSystem" : true,
-					"path" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock/include"
+					"path" : "/Users/manuelpedro/Documents/DA/DA_project/lib/googletest/googlemock/include"
 				},
 				{
 					"backtrace" : 2,
 					"isSystem" : true,
-					"path" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest"
+					"path" : "/Users/manuelpedro/Documents/DA/DA_project/lib/googletest/googletest"
 				},
 				{
 					"backtrace" : 2,
 					"isSystem" : true,
-					"path" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock"
+					"path" : "/Users/manuelpedro/Documents/DA/DA_project/lib/googletest/googlemock"
 				}
 			],
 			"language" : "CXX",

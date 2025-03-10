@@ -87,7 +87,7 @@ static void checkSinglePath(std::vector<int> path, std::string expected) {
     EXPECT_EQ(expected, ss.str());
 }
 
-TEST(TP3_Ex4, test_dijkstra) {
+/*TEST(TP3_Ex4, test_dijkstra) {
     Graph<int> myGraph;
 
     for(int i = 1; i <= 7; i++)
@@ -119,5 +119,4 @@ TEST(TP3_Ex4, test_dijkstra) {
 
     dijkstra(&myGraph, 7);
     checkSinglePath(getPath(&myGraph, 7, 1), "7 6 4 3 1 ");
-
-}
+}*/

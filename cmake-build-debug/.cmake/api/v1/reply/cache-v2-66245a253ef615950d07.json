@@ -43,7 +43,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/ar"
 		},
 		{
 			"name" : "CMAKE_BUILD_TYPE",
@@ -67,7 +67,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/cmake-build-debug"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -91,7 +91,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "29"
+			"value" : "30"
 		},
 		{
 			"name" : "CMAKE_CACHE_PATCH_VERSION",
@@ -103,7 +103,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "6"
+			"value" : "5"
 		},
 		{
 			"name" : "CMAKE_COLOR_DIAGNOSTICS",
@@ -167,7 +167,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/c++"
 		},
 		{
 			"name" : "CMAKE_CXX_FLAGS",
@@ -263,7 +263,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/cc"
 		},
 		{
 			"name" : "CMAKE_C_FLAGS",
@@ -491,7 +491,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug/CMakeFiles/pkgRedirects"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/cmake-build-debug/CMakeFiles/pkgRedirects"
 		},
 		{
 			"name" : "CMAKE_GENERATOR",
@@ -563,7 +563,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project"
 		},
 		{
 			"name" : "CMAKE_INSTALL_BINDIR",
@@ -755,7 +755,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/opt/homebrew/anaconda3/bin/install_name_tool"
+			"value" : "/opt/anaconda3/bin/install_name_tool"
 		},
 		{
 			"name" : "CMAKE_INSTALL_OLDINCLUDEDIR",
@@ -863,7 +863,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/ld"
 		},
 		{
 			"name" : "CMAKE_MAKE_PROGRAM",
@@ -971,7 +971,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/nm"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/nm"
 		},
 		{
 			"name" : "CMAKE_NUMBER_OF_MAKEFILES",
@@ -1015,7 +1015,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/objdump"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/objdump"
 		},
 		{
 			"name" : "CMAKE_OSX_ARCHITECTURES",
@@ -1039,7 +1039,7 @@
 				}
 			],
 			"type" : "STRING",
-			"value" : "15.0"
+			"value" : ""
 		},
 		{
 			"name" : "CMAKE_OSX_SYSROOT",
@@ -1051,7 +1051,7 @@
 				}
 			],
 			"type" : "PATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.2.sdk"
+			"value" : "/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk"
 		},
 		{
 			"name" : "CMAKE_PLATFORM_INFO_INITIALIZED",
@@ -1175,7 +1175,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/ranlib"
 		},
 		{
 			"name" : "CMAKE_READELF",
@@ -1203,7 +1203,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/share/cmake-3.29"
+			"value" : "/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/share/cmake-3.30"
 		},
 		{
 			"name" : "CMAKE_SHARED_LINKER_FLAGS",
@@ -1411,7 +1411,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/strip"
 		},
 		{
 			"name" : "CMAKE_TAPI",
@@ -1427,7 +1427,7 @@
 				}
 			],
 			"type" : "FILEPATH",
-			"value" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/tapi"
+			"value" : "/Library/Developer/CommandLineTools/usr/bin/tapi"
 		},
 		{
 			"name" : "CMAKE_UNAME",
@@ -1563,7 +1563,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "Python;3;13;1;64;32;;cpython-313-darwin;abi3;/opt/homebrew/opt/python@3.13/Frameworks/Python.framework/Versions/3.13/lib/python3.13;/opt/homebrew/opt/python@3.13/Frameworks/Python.framework/Versions/3.13/lib/python3.13;/opt/homebrew/lib/python3.13/site-packages;/opt/homebrew/lib/python3.13/site-packages"
+			"value" : "Python;3;13;1;64;32;<none>;cpython-313-darwin;abi3;/opt/homebrew/opt/python@3.13/Frameworks/Python.framework/Versions/3.13/lib/python3.13;/opt/homebrew/opt/python@3.13/Frameworks/Python.framework/Versions/3.13/lib/python3.13;/opt/homebrew/lib/python3.13/site-packages;/opt/homebrew/lib/python3.13/site-packages"
 		},
 		{
 			"name" : "_Python3_INTERPRETER_SIGNATURE",
@@ -1611,7 +1611,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/cmake-build-debug"
 		},
 		{
 			"name" : "da2425_p03_student_IS_TOP_LEVEL",
@@ -1635,7 +1635,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project"
 		},
 		{
 			"name" : "generated_dir",
@@ -1647,7 +1647,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug/lib/googletest/googletest/generated"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/cmake-build-debug/lib/googletest/googletest/generated"
 		},
 		{
 			"name" : "gmock_BINARY_DIR",
@@ -1659,7 +1659,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug/lib/googletest/googlemock"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/cmake-build-debug/lib/googletest/googlemock"
 		},
 		{
 			"name" : "gmock_IS_TOP_LEVEL",
@@ -1683,7 +1683,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googlemock"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/lib/googletest/googlemock"
 		},
 		{
 			"name" : "gmock_build_tests",
@@ -1711,7 +1711,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug/lib/googletest"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/cmake-build-debug/lib/googletest"
 		},
 		{
 			"name" : "googletest-distribution_IS_TOP_LEVEL",
@@ -1735,7 +1735,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/lib/googletest"
 		},
 		{
 			"name" : "gtest_BINARY_DIR",
@@ -1747,7 +1747,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug/lib/googletest/googletest"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/cmake-build-debug/lib/googletest/googletest"
 		},
 		{
 			"name" : "gtest_IS_TOP_LEVEL",
@@ -1771,7 +1771,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/lib/googletest/googletest"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/lib/googletest/googletest"
 		},
 		{
 			"name" : "gtest_build_samples",
@@ -1863,7 +1863,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project/cmake-build-debug"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project/cmake-build-debug"
 		},
 		{
 			"name" : "shortest-path-project_IS_TOP_LEVEL",
@@ -1887,7 +1887,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "/Users/miguelsouto/Documents/DA/Project 1/Shortest-Distance-Project"
+			"value" : "/Users/manuelpedro/Documents/DA/DA_project"
 		},
 		{
 			"name" : "targets_export_name",

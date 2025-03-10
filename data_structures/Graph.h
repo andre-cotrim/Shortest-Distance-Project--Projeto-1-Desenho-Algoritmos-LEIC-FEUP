@@ -42,13 +42,14 @@ public:
     int getLow() const;
     void setLow(int value);
     int getNum() const;
+    std::string getCode() const;
     void setNum(int value);
 
     void setIndegree(unsigned int indegree);
     void setOutdegree(unsigned int outdegree);
     void setDist(double dist);
     void setPath(Edge<T> *path);
-    Edge<T> * addEdge(Vertex<T> *dest, double w);
+    Edge<T> * addEdge(Vertex<T> *d, double w, bool isWalk);
     bool removeEdge(T in);
     void removeOutgoingEdges();
 
@@ -140,6 +141,7 @@ public:
      * Returns true if successful, and false if the source or destination vertex does not exist.
      */
     // bool addEdge(const T &sourc, const T &dest, double w);
+    bool addEdge(const T &sourc, const T &dest, double w, bool isWalk);
     bool removeEdge(const T &source, const T &dest);
     bool removeBidirectionalEdge(const T &source, const T &dest);
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk);
@@ -147,7 +149,7 @@ public:
     int getNumVertex() const;
 
     std::vector<Vertex<T> *> getVertexSet() const;
-
+    Vertex<T> * getVertex(std::string Code);
     void reset();
 
 protected:
@@ -161,7 +163,7 @@ protected:
      * Finds the index of the vertex with a given content.
      */
     int findVertexIdx(const T &in) const;
-    bool addEdge(const T &sourc, const T &dest, double w, bool isWalk);
+
     /**
     * Auxiliary function to set the "path" field to make a spanning tree.
     */
@@ -182,8 +184,8 @@ Vertex<T>::Vertex(std::string location, T in, std::string code, bool isParking):
  * with a given destination vertex (d) and edge weight (w).
  */
 template <class T>
-Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w) {
-    auto newEdge = new Edge<T>(this, d, w);
+Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w, bool isWalk) {
+    auto newEdge = new Edge<T>(this, d, w, isWalk);
     adj.push_back(newEdge);
     d->incoming.push_back(newEdge);
     return newEdge;
@@ -245,6 +247,11 @@ int Vertex<T>::getLow() const {
 template <class T>
 void Vertex<T>::setLow(int value) {
     this->low = value;
+}
+
+template <class T>
+std::string Vertex<T>::getCode() const {
+    return this->code;
 }
 
 template <class T>
@@ -409,6 +416,15 @@ void Edge<T>::setIsWalk(bool isWalk) {
 }
 
 /********************** Graph  ****************************/
+template <class T>
+Vertex<T> * Graph<T>::getVertex(std::string Code) {
+    for (Vertex<T> * ver : vertexSet) {
+        if (ver->getCode() == Code) return  ver;
+    }
+    return nullptr;
+}
+
+
 
 template <class T>
 int Graph<T>::getNumVertex() const {
