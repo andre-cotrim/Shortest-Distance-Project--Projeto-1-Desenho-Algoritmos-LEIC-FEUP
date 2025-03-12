@@ -22,7 +22,7 @@ class Edge;
 template <class T>
 class Vertex {
 public:
-    Vertex(std::string location, T in, std::string code, bool isParking);
+    Vertex(T in);
     bool operator<(Vertex<T> & vertex) const; // // required by MutablePriorityQueue
 
     T getInfo() const;
@@ -52,6 +52,8 @@ public:
     Edge<T> * addEdge(Vertex<T> *d, double w, bool isWalk);
     bool removeEdge(T in);
     void removeOutgoingEdges();
+    bool getIsParking();
+    void setIsParking(bool isParked);
 
     friend class MutablePriorityQueue<Vertex>;
 protected:
@@ -163,7 +165,7 @@ protected:
      * Finds the index of the vertex with a given content.
      */
     int findVertexIdx(const T &in) const;
-
+    bool addEdge(const T &sourc, const T &dest, double w);
     /**
     * Auxiliary function to set the "path" field to make a spanning tree.
     */
@@ -219,6 +221,16 @@ bool Vertex<T>::removeEdge(T in) {
 /*
  * Auxiliary function to remove an outgoing edge of a vertex.
  */
+template <class T>
+bool Vertex<T>::getIsParking() {
+    return isParking;
+}
+template <class T>
+void Vertex<T>::setIsParking(bool isParked){
+    isParking = isParked;
+}
+
+
 template <class T>
 void Vertex<T>::removeOutgoingEdges() {
     auto it = adj.begin();
