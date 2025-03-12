@@ -6,7 +6,7 @@
 #include <algorithm>
 
 using namespace std;
-bool parce(Graph<int>& g, std::string vertex, std::string edges) {
+bool parse(Graph<int>& g, std::string vertex, std::string edges) {
     ifstream input(vertex);
     if (!input.is_open()) return false;
     string line;
@@ -52,5 +52,5 @@ TEST(GraphLoadingTest, TestParsing) {
     std::string vertexFiles = "../graph_data/Locations.csv";
     std::string edgesFile = "../graph_data/Distances.csv";
 
-    EXPECT_TRUE(parce(myGraph, vertexFiles, edgesFile));  // Expect the graph to load successfully
+    EXPECT_TRUE(parse(myGraph, vertexFiles, edgesFile));  // Expect the graph to load successfully
 }

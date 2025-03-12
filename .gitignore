@@ -12,3 +12,4 @@ _deps
 CMakeUserPresets.json
 .idea/
 .DS_Store
+cmake-build-debug/
