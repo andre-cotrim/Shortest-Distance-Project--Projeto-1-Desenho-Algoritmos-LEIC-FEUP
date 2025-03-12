@@ -49,6 +49,9 @@ public:
     void setOutdegree(unsigned int outdegree);
     void setDist(double dist);
     void setPath(Edge<T> *path);
+
+    Vertex(std::string location, T in, std::string code, bool isParking);
+
     Edge<T> * addEdge(Vertex<T> *d, double w, bool isWalk);
     bool removeEdge(T in);
     void removeOutgoingEdges();
