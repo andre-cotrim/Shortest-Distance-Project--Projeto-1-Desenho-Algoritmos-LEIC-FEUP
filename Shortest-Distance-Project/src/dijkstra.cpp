@@ -15,6 +15,7 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
 
 template <class T>
 void dijkstra(Graph<T> * g, const int &origin) {
+
     MutablePriorityQueue<Vertex<T>> q;
     for (Vertex<T> *v : g->getVertexSet()) {
         v->setDist(INT_MAX);
@@ -23,24 +24,22 @@ void dijkstra(Graph<T> * g, const int &origin) {
         v->setProcessing(false);
     }
     Vertex<T> *vertex = g->findVertex(origin);
+
     if (!vertex) return;
     q.insert(vertex);
     vertex->setDist(0);
-    vertex->setProcessing(true);
+
     while (!q.empty()){
         vertex = q.extractMin();
         vertex->setVisited(true);
+
         for (Edge<T> *edge : vertex->getAdj()) {
             Vertex<T> *dest = edge->getDest();
             if (!dest->isVisited() && relax(edge)) {
-                dest->setDist(edge->getWeight()+vertex->getDist());
+
+                dest->setDist(edge->getWeight() + vertex->getDist());
                 dest->setPath(edge);
-                if (dest->isProcessing()==true) {
-                    q.decreaseKey(dest);
-                }else {
-                    q.insert(dest);
-                    dest->setProcessing(true);
-                }
+                q.decreaseKey(dest);
             }
         }
     }
@@ -87,7 +86,7 @@ static void checkSinglePath(std::vector<int> path, std::string expected) {
     EXPECT_EQ(expected, ss.str());
 }
 
-/*TEST(TP3_Ex4, test_dijkstra) {
+TEST(TP3_Ex4, test_dijkstra) {
     Graph<int> myGraph;
 
     for(int i = 1; i <= 7; i++)
@@ -119,4 +118,4 @@ static void checkSinglePath(std::vector<int> path, std::string expected) {
 
     dijkstra(&myGraph, 7);
     checkSinglePath(getPath(&myGraph, 7, 1), "7 6 4 3 1 ");
-}*/
+}
