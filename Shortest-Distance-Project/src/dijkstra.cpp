@@ -2,32 +2,30 @@
 // Updated by DA 2024/2025 Team
 
 #include <limits.h>
+#include <list>
 
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
 
 using namespace std;
-
-template <class T>
-bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
-    return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
-}
-
 template <class T>
 void dijkstra(Graph<T> * g, const int &origin) {
 
     MutablePriorityQueue<Vertex<T>> q;
+
     for (Vertex<T> *v : g->getVertexSet()) {
-        v->setDist(INT_MAX);
+        v->setDist(INF);
         v->setPath(nullptr);
         v->setVisited(false);
         v->setProcessing(false);
+        q.insert(v);
     }
+
     Vertex<T> *vertex = g->findVertex(origin);
 
     if (!vertex) return;
-    q.insert(vertex);
     vertex->setDist(0);
+    q.decreaseKey(vertex);
 
     while (!q.empty()){
         vertex = q.extractMin();
@@ -47,16 +45,19 @@ void dijkstra(Graph<T> * g, const int &origin) {
 
 template <class T>
 static std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest) {
-    std::vector<T> res;
+
+    std::list<T> res;
     dijkstra(g,origin);
     Vertex<T> *vertex = g->findVertex(dest);
-    while (vertex!=g->findVertex(origin)){
-        res.push_back(vertex->getInfo());
+
+    while (vertex != g->findVertex(origin)){
+        res.push_front(vertex->getInfo());
         vertex = vertex->getPath()->getOrig();
     }
-    res.push_back(vertex->getInfo());
-    reverse(res.begin(),res.end());
-    return res;
+
+    res.push_front(vertex->getInfo());
+
+    return std::vector<T>(res.begin(), res.end());
 }
 
 /// TESTS ///
