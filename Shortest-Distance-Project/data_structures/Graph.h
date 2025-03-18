@@ -156,6 +156,10 @@ public:
     std::vector<Vertex<T> *> getVertexSet() const;
     Vertex<T> * getVertex(std::string Code);
     void reset();
+    void resetDist();
+    void resetProcessing();
+    void resetVisited();
+    void resetPath();
 
 protected:
 
@@ -641,12 +645,40 @@ inline void deleteMatrix(double **m, int n) {
 template <class T>
 void Graph<T>::reset() {
     for(Vertex<T>* v : getVertexSet()) {
-        v->setDist(INT_MAX);
+        v->setDist(INF);
         v->setVisited(false);
         v->setProcessing(false);
         v->setPath(nullptr);
         v->setLow(0);
         v->setNum(0);
+    }
+}
+
+template <class T>
+void Graph<T>::resetDist() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setDist(INF);
+    }
+}
+
+template <class T>
+void Graph<T>::resetProcessing() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setProcessing(false);
+    }
+}
+
+template <class T>
+void Graph<T>::resetVisited() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setVisited(false);
+    }
+}
+
+template <class T>
+void Graph<T>::resetPath() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setPath(nullptr);
     }
 }
 

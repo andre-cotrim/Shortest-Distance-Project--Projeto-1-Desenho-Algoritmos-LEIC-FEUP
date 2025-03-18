@@ -18,6 +18,7 @@ add_executable(Shortest-Distance-Project
         data_structures/UFDS.h
         src/parse.cpp
         src/dijkstra.cpp
+        src/environmental-route.cpp
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug
