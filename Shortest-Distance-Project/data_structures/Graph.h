@@ -641,7 +641,7 @@ inline void deleteMatrix(double **m, int n) {
 template <class T>
 void Graph<T>::reset() {
     for(Vertex<T>* v : getVertexSet()) {
-        v->setDist(INT_MAX);
+        v->setDist(INF);
         v->setVisited(false);
         v->setProcessing(false);
         v->setPath(nullptr);
