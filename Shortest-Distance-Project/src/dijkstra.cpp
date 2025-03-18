@@ -2,45 +2,42 @@
 // Updated by DA 2024/2025 Team
 
 #include <limits.h>
+#include <list>
 
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
 
 using namespace std;
-
-template <class T>
-bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
-    return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
-}
-
 template <class T>
 void dijkstra(Graph<T> * g, const int &origin) {
+
     MutablePriorityQueue<Vertex<T>> q;
+
     for (Vertex<T> *v : g->getVertexSet()) {
-        v->setDist(INT_MAX);
+        v->setDist(INF);
         v->setPath(nullptr);
         v->setVisited(false);
         v->setProcessing(false);
+        q.insert(v);
     }
+
     Vertex<T> *vertex = g->findVertex(origin);
+
     if (!vertex) return;
-    q.insert(vertex);
     vertex->setDist(0);
-    vertex->setProcessing(true);
+    q.decreaseKey(vertex);
+
     while (!q.empty()){
         vertex = q.extractMin();
         vertex->setVisited(true);
+
         for (Edge<T> *edge : vertex->getAdj()) {
             Vertex<T> *dest = edge->getDest();
             if (!dest->isVisited() && relax(edge)) {
-                dest->setDist(edge->getWeight()+vertex->getDist());
+
+                dest->setDist(edge->getWeight() + vertex->getDist());
                 dest->setPath(edge);
-                if (dest->isProcessing()==true) {
-                    q.decreaseKey(dest);
-                }else {
-                    q.insert(dest);
-                    dest->setProcessing(true);
-                }
+                q.decreaseKey(dest);
             }
         }
     }
@@ -48,16 +45,19 @@ void dijkstra(Graph<T> * g, const int &origin) {
 
 template <class T>
 static std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest) {
-    std::vector<T> res;
+
+    std::list<T> res;
     dijkstra(g,origin);
     Vertex<T> *vertex = g->findVertex(dest);
-    while (vertex!=g->findVertex(origin)){
-        res.push_back(vertex->getInfo());
+
+    while (vertex != g->findVertex(origin)){
+        res.push_front(vertex->getInfo());
         vertex = vertex->getPath()->getOrig();
     }
-    res.push_back(vertex->getInfo());
-    reverse(res.begin(),res.end());
-    return res;
+
+    res.push_front(vertex->getInfo());
+
+    return std::vector<T>(res.begin(), res.end());
 }
 
 /// TESTS ///
@@ -87,7 +87,7 @@ static void checkSinglePath(std::vector<int> path, std::string expected) {
     EXPECT_EQ(expected, ss.str());
 }
 
-/*TEST(TP3_Ex4, test_dijkstra) {
+TEST(TP3_Ex4, test_dijkstra) {
     Graph<int> myGraph;
 
     for(int i = 1; i <= 7; i++)
@@ -119,4 +119,4 @@ static void checkSinglePath(std::vector<int> path, std::string expected) {
 
     dijkstra(&myGraph, 7);
     checkSinglePath(getPath(&myGraph, 7, 1), "7 6 4 3 1 ");
-}*/
+}
