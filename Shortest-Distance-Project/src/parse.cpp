@@ -50,9 +50,9 @@ bool parse(Graph<T>* g, std::string vertexFiles, std::string edgesFile) {
 #include <gtest/gtest.h>
 
 TEST(GraphLoadingTest, TestParsing) {
-    Graph<int>* myGraph;
+    Graph<int> myGraph;
     std::string vertexFiles = "../graph_data/Locations.csv";
     std::string edgesFile = "../graph_data/Distances.csv";
 
-    EXPECT_TRUE(parse(myGraph, vertexFiles, edgesFile));  // Expect the graph to load successfully
+    EXPECT_TRUE(parse(&myGraph, vertexFiles, edgesFile));  // Expect the graph to load successfully
 }

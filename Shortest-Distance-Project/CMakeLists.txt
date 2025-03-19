@@ -12,11 +12,14 @@ include_directories(src)
 set( CMAKE_BUILD_TYPE ${CMAKE_BUILD_TYPE_TMP} )
 
 add_executable(Shortest-Distance-Project
-        data_structures/UFDS.cpp
+        data_structures/Graph.h
+        data_structures/MutablePriorityQueue.h
         src/parse.cpp
         src/dijkstra.cpp
         src/terminal.cpp
         src/driving.cpp
+        src/driving-walking.cpp
+        src/global.h
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug
