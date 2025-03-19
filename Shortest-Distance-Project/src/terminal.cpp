@@ -91,7 +91,19 @@ void terminal(){
  } //falta restrições, funçoes de controlo e frases;
 //fazer parsing de um ficheiro
 
+bool parsingReadingFiles(string filepath) {
+    ifstream inputFile(filepath);
+    if (!inputFile.is_open()) return false;
+    string line;
+    getline(inputFile, line);
 
+    while(getline(inputFile, line)) {
+        size_t pos = line.find(":")+1;
+        string mode = line.substr(pos);
+    }
+    inputFile.close();
+
+}
 
 int main(){
      terminal();
