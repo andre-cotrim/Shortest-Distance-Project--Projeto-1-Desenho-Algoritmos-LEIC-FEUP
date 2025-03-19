@@ -7,27 +7,19 @@
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
 
-template <class T>
-void eliminateUntilParkingBFS(Graph<T> * g, const int &origin, const bool &eliminateWalkingEdges);
-
-template <class T>
-void eliminateBiggerWalks(Graph<T> * g, const int &origin, const double &maxWalkDist);
-
 using namespace std;
+
+// This Djikstra algo will only be applied to the driving or walking edges depending on the bool isWalk
 template <class T>
-void environmentalDijkstra(Graph<T> * g, const int &origin, const int& dest) {
-
-    // from start node i wanna erase the walking edges
-    eliminateUntilParkingBFS(g, origin, true);
-
-    // from end node i wanna erase the driving edges
-    eliminateUntilParkingBFS(g, dest, false);
-
-    g->reset();
+void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWalk) {
 
     MutablePriorityQueue<Vertex<T>> q;
 
     for (Vertex<T> *v : g->getVertexSet()) {
+        v->setDist(INF);
+        v->setPath(nullptr);
+        v->setVisited(false);
+        v->setProcessing(false);
         q.insert(v);
     }
 
@@ -43,7 +35,7 @@ void environmentalDijkstra(Graph<T> * g, const int &origin, const int& dest) {
 
         for (Edge<T> *edge : vertex->getAdj()) {
             Vertex<T> *dest = edge->getDest();
-            if (!dest->isVisited() && relax(edge)) {
+            if (isWalk == edge->isWalk() && !dest->isVisited() && relax(edge)) {
 
                 dest->setDist(edge->getWeight() + vertex->getDist());
                 dest->setPath(edge);
@@ -51,126 +43,6 @@ void environmentalDijkstra(Graph<T> * g, const int &origin, const int& dest) {
             }
         }
     }
-}
-
-// this method will eliminate the walking edges from origin
-// until all Parking Spots, in a BFS manner if
-// eliminateWalkingEdges is true,
-// if false, then it will eliminate the driving
-template <class T>
-void eliminateUntilParkingBFS(Graph<T> * g, const int &origin, const bool &eliminateWalkingEdges) {
-
-    g->reset();
-
-    queue<Vertex<T>*> q;
-
-    Vertex<T> *vertex = g->findVertex(origin);
-
-    if (!vertex) return;
-
-    q.push(vertex);
-
-    vertex->setVisited(true);
-
-    list<Edge<T> *> wantErased;
-
-    while (!q.empty()){
-        vertex = q.front();
-        q.pop();
-
-        if(vertex->isParking()) {
-            continue;
-        }
-
-        vector<Edge<T>*> edges = vertex->getAdj();
-
-        for (Edge<T> *edge : edges) {
-
-            Vertex<T> *dest = edge->getDest();
-
-            if (!dest->isVisited() && eliminateWalkingEdges == edge->isWalk()) {
-                wantErased.push_back(edge);
-                dest->setVisited(true);
-                q.push(dest);
-            }
-        }
-    }
-
-    for(Edge<T> *edge : wantErased) {
-        g->removeBidirectionalEdge(edge);
-    }
-}
-
-// I will do a disjkstra from the point orig, where i will delete all the walks (edges) where WalkDist > maxWalkDist
-template <class T>
-void eliminateBiggerWalks(Graph<T> * g, const int &origin, const double &maxWalkDist) {
-
-    g->reset();
-
-    // FIRST WE DO A DJIKSTRA
-
-    MutablePriorityQueue<Vertex<T>> q;
-
-    for (Vertex<T> *v : g->getVertexSet()) {
-        q.insert(v);
-    }
-
-    Vertex<T> *vertex = g->findVertex(origin);
-
-    if (!vertex) return;
-    vertex->setDist(0);
-    q.decreaseKey(vertex);
-
-    while (!q.empty()){
-        vertex = q.extractMin();
-        vertex->setVisited(true);
-
-        for (Edge<T> *edge : vertex->getAdj()) {
-
-            Vertex<T> *dest = edge->getDest();
-
-            if (!dest->isVisited() && relax(edge) && edge->isWalk()) {
-                dest->setDist(edge->getWeight() + vertex->getDist());
-                dest->setPath(edge);
-                q.decreaseKey(dest);
-            }
-        }
-    }
-
-    list<Edge<T> *> wantErased;
-
-    queue<Vertex<T>*> que;
-
-    g->resetVisited();
-
-    vertex = g->findVertex(origin);
-
-    if(!vertex) return;
-
-    que.push(vertex);
-
-    while (!que.empty()){
-        vertex = que.front();
-        que.pop();
-
-        vector<Edge<T>*> edges = vertex->getAdj();
-
-        for (Edge<T> *edge : edges) {
-
-            Vertex<T> *dest = edge->getDest();
-
-            if (!dest->isVisited()) {
-
-                dest->setVisited(true);
-                que.push(dest);
-
-                if(dest->getDist() > maxWalkDist) {
-                    wantErased.push_back(edge);
-                }
-            }
-        }
-    }
-
 }
 
 template <class T>
