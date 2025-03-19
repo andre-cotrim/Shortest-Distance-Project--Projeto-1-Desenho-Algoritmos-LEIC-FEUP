@@ -58,6 +58,9 @@ public:
     bool getIsParking();
     void setIsParking(bool isParked);
 
+    bool getShouldBeAvoided() const;
+    void setShouldBeAvoided(bool shouldBeAvoided);
+
     friend class MutablePriorityQueue<Vertex>;
 protected:
     T info;                // info node // can be info
@@ -81,6 +84,8 @@ protected:
     std::string code = "";
 
     bool isParking = false;
+
+    bool shouldBeAvoided = false;
 
     void deleteEdge(Edge<T> *edge);
 };
@@ -107,6 +112,9 @@ public:
     bool getIsWalk() const;
     void setIsWalk(bool isWalk);
 
+    bool getShouldBeAvoided() const;
+    void setShouldBeAvoided(bool shouldBeAvoided);
+
 protected:
     Vertex<T> * dest; // destination vertex
     double weight;
@@ -121,6 +129,8 @@ protected:
     double flow; // for flow-related problems
 
     bool isWalk = true; // if isWalk is false, then the Edge is for Driving
+
+    bool shouldBeAvoided = false;
 };
 
 /********************** Graph  ****************************/
@@ -129,14 +139,18 @@ template <class T>
 class Graph {
 public:
     ~Graph();
+
     /*
     * Auxiliary function to find a vertex with a given the content.
     */
+
     Vertex<T> *findVertex(const T &in) const;
+
     /*
      *  Adds a vertex with a given content or info (in) to a graph (this).
      *  Returns true if successful, and false if a vertex with that content already exists.
      */
+
     bool addVertex(std::string location, const T &in, std::string code, bool isParking);
     bool removeVertex(const T &in);
 
@@ -145,17 +159,21 @@ public:
      * destination vertices and the edge weight (w).
      * Returns true if successful, and false if the source or destination vertex does not exist.
      */
+
     // bool addEdge(const T &sourc, const T &dest, double w);
-    bool addEdge(const T &sourc, const T &dest, double w, bool isWalk);
     bool removeEdge(const T &source, const T &dest);
-    bool removeBidirectionalEdge(const T &source, const T &dest);
-    bool addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk);
+    bool addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk, bool shouldBeAvoided);
 
     int getNumVertex() const;
 
     std::vector<Vertex<T> *> getVertexSet() const;
     Vertex<T> * getVertex(std::string Code);
     void reset();
+    void resetDist();
+    void resetProcessing();
+    void resetVisited();
+    void resetPath();
+    void resetShouldBeAvoided();
 
 protected:
 
@@ -164,11 +182,12 @@ protected:
     double ** distMatrix = nullptr;   // dist matrix for Floyd-Warshall
     int **pathMatrix = nullptr;   // path matrix for Floyd-Warshall
 
+    bool addEdge(const T &sourc, const T &dest, double w, bool isWalk);
+
     /*
      * Finds the index of the vertex with a given content.
      */
     int findVertexIdx(const T &in) const;
-    bool addEdge(const T &sourc, const T &dest, double w);
     /**
     * Auxiliary function to set the "path" field to make a spanning tree.
     */
@@ -370,6 +389,16 @@ void Vertex<T>::deleteEdge(Edge<T> *edge) {
     delete edge;
 }
 
+template<class T>
+bool Vertex<T>::getShouldBeAvoided() const {
+    return this->shouldBeAvoided;
+}
+
+template<class T>
+void Vertex<T>::setShouldBeAvoided(bool shouldBeAvoided) {
+    this->shouldBeAvoided = shouldBeAvoided;
+}
+
 /********************** Edge  ****************************/
 
 template <class T>
@@ -428,6 +457,16 @@ bool Edge<T>::getIsWalk() const {
 template<class T>
 void Edge<T>::setIsWalk(bool isWalk) {
     this->isWalk = isWalk;
+}
+
+template<class T>
+bool Edge<T>::getShouldBeAvoided() const {
+    return this->shouldBeAvoided;
+}
+
+template<class T>
+void Edge<T>::setShouldBeAvoided(bool shouldBeAvoided) {
+    this->shouldBeAvoided = shouldBeAvoided;
 }
 
 /********************** Graph  ****************************/
@@ -557,7 +596,7 @@ bool Graph<T>::removeEdge(const T &sourc, const T &dest) {
 }
 
 template <class T>
-bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk) {
+bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk, bool shouldBeAvoided) {
     auto v1 = findVertex(sourc);
     auto v2 = findVertex(dest);
     if (v1 == nullptr || v2 == nullptr)
@@ -566,58 +605,9 @@ bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w, boo
     auto e2 = v2->addEdge(v1, w, isWalk);
     e1->setReverse(e2);
     e2->setReverse(e1);
+    e1->setShouldBeAvoided(shouldBeAvoided);
+    e2->setShouldBeAvoided(shouldBeAvoided);
     return true;
-}
-
-// NOT TESTED YET
-template<class T>
-bool Graph<T>::removeBidirectionalEdge(const T &source, const T &dest) {
-
-    bool exists = false;
-
-    Vertex<T> * vertex = findVertex(source);
-
-    if(vertex == nullptr) {
-        return false;
-    }
-
-    for(Edge<T>* adj : vertex->getAdj()) {
-        Vertex<T> *v = adj->getDest();
-        if(v->getInfo() == dest) {
-            exists = true;
-        }
-    }
-
-    if(!exists) {
-        return false;
-    }
-
-    vertex = findVertex(dest);
-
-    if(vertex == nullptr) {
-        return false;
-    }
-
-    for(Edge<T>* adj : vertex->getAdj()) {
-        Vertex<T> *v = adj->getDest();
-        if(v->getInfo() == source) {
-            exists = true;
-        }
-    }
-
-    if(!exists) {
-        return false;
-    }
-
-    bool sucess = removeEdge(source, dest);
-
-    if(!sucess) {
-        return false;
-    }
-
-    sucess = removeEdge(dest, source);
-
-    return sucess;
 }
 
 inline void deleteMatrix(int **m, int n) {
@@ -647,6 +637,44 @@ void Graph<T>::reset() {
         v->setPath(nullptr);
         v->setLow(0);
         v->setNum(0);
+    }
+}
+
+template <class T>
+void Graph<T>::resetShouldBeAvoided() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setShouldBeAvoided(false);
+        for(Edge<T>* e : v->getAdj()) {
+            e->setShouldBeAvoided(false);
+        }
+    }
+}
+
+template <class T>
+void Graph<T>::resetDist() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setDist(INF);
+    }
+}
+
+template <class T>
+void Graph<T>::resetProcessing() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setProcessing(false);
+    }
+}
+
+template <class T>
+void Graph<T>::resetVisited() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setVisited(false);
+    }
+}
+
+template <class T>
+void Graph<T>::resetPath() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setPath(nullptr);
     }
 }
 
