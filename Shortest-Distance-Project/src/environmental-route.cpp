@@ -35,7 +35,8 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWal
 
         for (Edge<T> *edge : vertex->getAdj()) {
             Vertex<T> *dest = edge->getDest();
-            if (isWalk == edge->isWalk() && !dest->isVisited() && relax(edge)) {
+
+            if (!edge->getShouldBeAvoided() && !dest->shouldBeAvoided() && isWalk == edge->isWalk() && !dest->isVisited() && relax(edge)) {
 
                 dest->setDist(edge->getWeight() + vertex->getDist());
                 dest->setPath(edge);

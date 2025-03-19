@@ -58,6 +58,9 @@ public:
     bool getIsParking();
     void setIsParking(bool isParked);
 
+    bool getShouldBeAvoided() const;
+    void setShouldBeAvoided(bool shouldBeAvoided);
+
     friend class MutablePriorityQueue<Vertex>;
 protected:
     T info;                // info node // can be info
@@ -81,6 +84,8 @@ protected:
     std::string code = "";
 
     bool isParking = false;
+
+    bool shouldBeAvoided = false;
 
     void deleteEdge(Edge<T> *edge);
 };
@@ -107,6 +112,9 @@ public:
     bool getIsWalk() const;
     void setIsWalk(bool isWalk);
 
+    bool getShouldBeAvoided() const;
+    void setShouldBeAvoided(bool shouldBeAvoided);
+
 protected:
     Vertex<T> * dest; // destination vertex
     double weight;
@@ -121,6 +129,8 @@ protected:
     double flow; // for flow-related problems
 
     bool isWalk = true; // if isWalk is false, then the Edge is for Driving
+
+    bool shouldBeAvoided = false;
 };
 
 /********************** Graph  ****************************/
@@ -146,8 +156,6 @@ public:
      * Returns true if successful, and false if the source or destination vertex does not exist.
      */
     // bool addEdge(const T &sourc, const T &dest, double w);
-    bool addEdge(const T &sourc, const T &dest, double w, bool isWalk);
-    bool removeEdge(const T &source, const T &dest);
     bool removeBidirectionalEdge(const T &source, const T &dest);
     bool addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk);
 
@@ -172,7 +180,9 @@ protected:
      * Finds the index of the vertex with a given content.
      */
     int findVertexIdx(const T &in) const;
-    bool addEdge(const T &sourc, const T &dest, double w);
+
+    bool addEdge(const T &sourc, const T &dest, double w, bool isWalk);
+    bool removeEdge(const T &source, const T &dest);
     /**
     * Auxiliary function to set the "path" field to make a spanning tree.
     */
@@ -374,6 +384,16 @@ void Vertex<T>::deleteEdge(Edge<T> *edge) {
     delete edge;
 }
 
+template<class T>
+bool Vertex<T>::getShouldBeAvoided() const {
+    return this->shouldBeAvoided;
+}
+
+template<class T>
+void Vertex<T>::setShouldBeAvoided(bool shouldBeAvoided) {
+    this->shouldBeAvoided = shouldBeAvoided;
+}
+
 /********************** Edge  ****************************/
 
 template <class T>
@@ -432,6 +452,16 @@ bool Edge<T>::getIsWalk() const {
 template<class T>
 void Edge<T>::setIsWalk(bool isWalk) {
     this->isWalk = isWalk;
+}
+
+template<class T>
+bool Edge<T>::getShouldBeAvoided() const {
+    return this->shouldBeAvoided;
+}
+
+template<class T>
+void Edge<T>::setShouldBeAvoided(bool shouldBeAvoided) {
+    this->shouldBeAvoided = shouldBeAvoided;
 }
 
 /********************** Graph  ****************************/
