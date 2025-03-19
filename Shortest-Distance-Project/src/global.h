@@ -7,6 +7,7 @@
 #include <fstream>
 #include <sstream>
 #include "../data_structures/Graph.h"
+#include "../data_structures/MutablePriorityQueue.h"
 #include <string>
 #include <iostream>
 #include <algorithm>
@@ -23,6 +24,8 @@ static std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest);
 
 template<class T>
 bool parse(Graph<T>* g, std::string vertexFiles, std::string edgesFile);
+
+// TESTS
 
 template <class T>
 static void checkAllPaths(Graph<T> &g, std::string expected);

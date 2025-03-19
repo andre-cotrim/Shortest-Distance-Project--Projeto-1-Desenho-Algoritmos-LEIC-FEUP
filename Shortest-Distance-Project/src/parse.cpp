@@ -47,7 +47,9 @@ bool parse(Graph<T>* g, std::string vertexFiles, std::string edgesFile) {
     return true;
 }
 
+// TESTS
 #include <gtest/gtest.h>
+#include <chrono>
 
 TEST(GraphLoadingTest, TestParsing) {
     Graph<int> myGraph;
