@@ -16,6 +16,7 @@ add_executable(Shortest-Distance-Project
         data_structures/MutablePriorityQueue.h
         src/parse.cpp
         src/specific-edge-type-dijkstra.cpp
+        src/terminal.cpp
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug
