@@ -1,7 +1,9 @@
+#include <limits.h>
+#include <list>
 #include "global.h"
 
 using namespace std;
-
+  
 template <class T>
 bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
     return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
@@ -41,10 +43,10 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWal
 }
 
 template <class T>
-static std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest) {
+std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest) {
 
     std::list<T> res;
-    dijkstra(g,origin);
+    dijkstra(g,origin, dest);
     Vertex<T> *vertex = g->findVertex(dest);
 
     while (vertex != g->findVertex(origin)){
