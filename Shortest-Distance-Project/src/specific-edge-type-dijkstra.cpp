@@ -1,31 +1,30 @@
 // Original code by Gonçalo Leão
 // Updated by DA 2024/2025 Team
 
-#include <limits.h>
+#include <climits>
 #include <list>
 
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
 
 using namespace std;
+
+// This Djikstra algo will only be applied to the driving or walking edges depending on the bool isWalk
 template <class T>
-void dijkstra(Graph<T> * g, const int &origin) {
+void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWalk) {
+
+    g->reset();
 
     MutablePriorityQueue<Vertex<T>> q;
-
-    for (Vertex<T> *v : g->getVertexSet()) {
-        v->setDist(INF);
-        v->setPath(nullptr);
-        v->setVisited(false);
-        v->setProcessing(false);
-        q.insert(v);
-    }
 
     Vertex<T> *vertex = g->findVertex(origin);
 
     if (!vertex) return;
     vertex->setDist(0);
-    q.decreaseKey(vertex);
+
+    for (Vertex<T> *v : g->getVertexSet()) {
+        q.insert(v);
+    }
 
     while (!q.empty()){
         vertex = q.extractMin();
@@ -33,7 +32,8 @@ void dijkstra(Graph<T> * g, const int &origin) {
 
         for (Edge<T> *edge : vertex->getAdj()) {
             Vertex<T> *dest = edge->getDest();
-            if (!dest->isVisited() && relax(edge)) {
+
+            if (!edge->getShouldBeAvoided() && !dest->shouldBeAvoided() && isWalk == edge->isWalk() && !dest->isVisited() && relax(edge)) {
 
                 dest->setDist(edge->getWeight() + vertex->getDist());
                 dest->setPath(edge);
@@ -107,16 +107,16 @@ TEST(TP3_Ex4, test_dijkstra) {
     myGraph.addEdge(6, 4, 3);
     myGraph.addEdge(7, 6, 4);
 
-    dijkstra(&myGraph, 3);
+    environmentalDijkstra(&myGraph, 3);
     checkAllPaths(myGraph, "1<-3|2<-1|3<-|4<-2|5<-4|6<-3|7<-5|");
 
-    dijkstra(&myGraph, 1);
+    environmentalDijkstra(&myGraph, 1);
     checkAllPaths(myGraph, "1<-|2<-1|3<-4|4<-2|5<-4|6<-4|7<-5|");
     checkSinglePath(getPath(&myGraph, 1, 7), "1 2 4 5 7 ");
 
-    dijkstra(&myGraph,5);
+    environmentalDijkstra(&myGraph,5);
     checkSinglePath(getPath(&myGraph, 5, 6), "5 7 6 ");
 
-    dijkstra(&myGraph, 7);
+    environmentalDijkstra(&myGraph, 7);
     checkSinglePath(getPath(&myGraph, 7, 1), "7 6 4 3 1 ");
 }

@@ -14,11 +14,8 @@ set( CMAKE_BUILD_TYPE ${CMAKE_BUILD_TYPE_TMP} )
 add_executable(Shortest-Distance-Project
         data_structures/Graph.h
         data_structures/MutablePriorityQueue.h
-        data_structures/UFDS.cpp
-        data_structures/UFDS.h
         src/parse.cpp
-        src/dijkstra.cpp
-        src/environmental-route.cpp
+        src/specific-edge-type-dijkstra.cpp
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug
