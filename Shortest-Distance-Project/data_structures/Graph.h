@@ -572,51 +572,38 @@ bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w, boo
 // NOT TESTED YET
 template<class T>
 bool Graph<T>::removeBidirectionalEdge(const T &source, const T &dest) {
-
     bool exists = false;
-
     Vertex<T> * vertex = findVertex(source);
-
     if(vertex == nullptr) {
         return false;
     }
-
     for(Edge<T>* adj : vertex->getAdj()) {
         Vertex<T> *v = adj->getDest();
         if(v->getInfo() == dest) {
             exists = true;
         }
     }
-
     if(!exists) {
         return false;
     }
-
     vertex = findVertex(dest);
-
     if(vertex == nullptr) {
         return false;
     }
-
     for(Edge<T>* adj : vertex->getAdj()) {
         Vertex<T> *v = adj->getDest();
         if(v->getInfo() == source) {
             exists = true;
         }
     }
-
     if(!exists) {
         return false;
     }
-
     bool sucess = removeEdge(source, dest);
-
     if(!sucess) {
         return false;
     }
-
     sucess = removeEdge(dest, source);
-
     return sucess;
 }
 
