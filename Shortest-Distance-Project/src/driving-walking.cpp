@@ -1,0 +1,45 @@
+// Original code by Gonçalo Leão
+// Updated by DA 2024/2025 Team
+
+#include <climits>
+#include <list>
+#include "global.h"
+#include "../data_structures/Graph.h"
+#include "../data_structures/MutablePriorityQueue.h"
+#include "global.h"
+
+using namespace std;
+
+// TEST(TP3_Ex4, test_dijkstra) {
+//     Graph<int> myGraph;
+//
+//     for(int i = 1; i <= 7; i++)
+//         myGraph.addVertex(i);
+//
+//     myGraph.addEdge(1, 2, 2);
+//     myGraph.addEdge(1, 4, 7);
+//     myGraph.addEdge(2, 4, 3);
+//     myGraph.addEdge(2, 5, 5);
+//     myGraph.addEdge(3, 1, 2);
+//     myGraph.addEdge(3, 6, 5);
+//     myGraph.addEdge(4, 3, 1);
+//     myGraph.addEdge(4, 5, 1);
+//     myGraph.addEdge(4, 6, 6);
+//     myGraph.addEdge(4, 7, 4);
+//     myGraph.addEdge(5, 7, 2);
+//     myGraph.addEdge(6, 4, 3);
+//     myGraph.addEdge(7, 6, 4);
+//
+//     environmentalDijkstra(&myGraph, 3);
+//     checkAllPaths(myGraph, "1<-3|2<-1|3<-|4<-2|5<-4|6<-3|7<-5|");
+//
+//     environmentalDijkstra(&myGraph, 1);
+//     checkAllPaths(myGraph, "1<-|2<-1|3<-4|4<-2|5<-4|6<-4|7<-5|");
+//     checkSinglePath(getPath(&myGraph, 1, 7), "1 2 4 5 7 ");
+//
+//     environmentalDijkstra(&myGraph,5);
+//     checkSinglePath(getPath(&myGraph, 5, 6), "5 7 6 ");
+//
+//     environmentalDijkstra(&myGraph, 7);
+//     checkSinglePath(getPath(&myGraph, 7, 1), "7 6 4 3 1 ");
+// }
