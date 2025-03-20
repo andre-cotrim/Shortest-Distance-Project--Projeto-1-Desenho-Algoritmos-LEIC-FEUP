@@ -92,8 +92,6 @@ void terminal(){
  } //falta restrições, funçoes de controlo e frases;
 //fazer parsing de um ficheiro
 
-
-
 /*int main(){
      terminal();
  }*/

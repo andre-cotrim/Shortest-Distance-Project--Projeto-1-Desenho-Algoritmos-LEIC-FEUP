@@ -711,7 +711,6 @@ void Graph<T>::reset() {
         v->setVisited(false);
         v->setProcessing(false);
         v->setPath(nullptr);
-        v->set();
     }
 }
 
