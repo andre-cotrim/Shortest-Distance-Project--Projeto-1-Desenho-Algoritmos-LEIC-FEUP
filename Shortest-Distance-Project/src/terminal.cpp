@@ -11,9 +11,10 @@ struct readEdges{
     int dest;
 };
 
-void parseDriving() {
+template <class T>
+void parseDriving(Graph<T> *g){
     string nodesLine;
-    vector<int> avoidNodes;
+    Vertex<T> avoidNode;
     vector<readEdges> avoidSegments;
     int includeNode;
 
@@ -22,7 +23,8 @@ void parseDriving() {
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
     while (std::getline(parseAvoidNodes, nodes, ',')) {
-        avoidNodes.push_back(stoi(nodes));
+         avoidNode = g->findVertex(stoi(nodes));
+        avoidNode->set
     }
 
     cout << "AvoidSegments: ";
@@ -70,7 +72,9 @@ void terminal(){
     string mode;
     int source;
     int destination;
-    cout << "(Independent or Restricted)" << endl;
+    cout << "Choose mode (number)" << endl;
+    cout << "1.Independent" << endl;
+    cout << "2.Restruicted" << endl;
     cin >> routePlaning;
 
     cout << "Mode: ";
