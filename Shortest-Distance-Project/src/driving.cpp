@@ -10,8 +10,8 @@ bool driving(Graph<T> * g, const int &origin, const int &dest){
 
     int countedje = 0;
 
-    for (auto v : g->getVertexSet()) {
-        for (auto e : v->getAdj()) countedje++;
+    for (Vertex<T>* v : g->getVertexSet()) {
+        for (Edge<T>* e : v->getAdj()) countedje++;
     }
     std::cout << "edges count" << countedje << std::endl;
 
@@ -31,11 +31,10 @@ bool driving(Graph<T> * g, const int &origin, const int &dest){
     return true;
 }
 
-
 int main() {
-    Graph<int>* myGraph = new Graph<int>;
+    Graph<int> myGraph;
     std::string vertexFiles = "../graph_data/Locations.csv";
     std::string edgesFile = "../graph_data/Distances.csv";
-    parse(myGraph, vertexFiles, edgesFile);
-    driving(myGraph, 577, 374);
+    parse(&myGraph, vertexFiles, edgesFile);
+    driving(&myGraph, 577, 374);
 }

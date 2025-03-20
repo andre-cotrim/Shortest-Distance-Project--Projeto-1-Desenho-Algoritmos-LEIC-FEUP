@@ -25,7 +25,6 @@ bool parse(Graph<T>* g, std::string vertexFiles, std::string edgesFile) {
     }
     input.close();
 
-
     input = ifstream(edgesFile);
     if (!input.is_open()) return false;
     getline(input, line);
@@ -39,9 +38,9 @@ bool parse(Graph<T>* g, std::string vertexFiles, std::string edgesFile) {
         //check if there is a vertex with which of the codes
         if (g->getVertex(tokens[0]) == nullptr && g->getVertex(tokens[1]) == nullptr) return false;
         //for the driving edges
-        if (tokens[2] != "X") g->addBidirectionalEdge(g->getVertex(tokens[0])->getInfo(), g->getVertex(tokens[1])->getInfo(), stod(tokens[2]), false);
+        if (tokens[2] != "X") g->addBidirectionalEdge(g->getVertex(tokens[0])->getInfo(), g->getVertex(tokens[1])->getInfo(), stod(tokens[2]), false, false);
         //for the walking edges
-        if (tokens[3] != "X") g->addBidirectionalEdge(g->getVertex(tokens[0])->getInfo(), g->getVertex(tokens[1])->getInfo(), stod(tokens[3]), true);
+        if (tokens[3] != "X") g->addBidirectionalEdge(g->getVertex(tokens[0])->getInfo(), g->getVertex(tokens[1])->getInfo(), stod(tokens[3]), true, false);
     }
     input.close();
     return true;
