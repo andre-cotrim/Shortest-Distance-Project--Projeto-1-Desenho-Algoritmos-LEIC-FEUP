@@ -31,6 +31,7 @@ public:
     bool isProcessing() const;
     unsigned int getIndegree() const;
     unsigned int getOutdegree() const;
+    double getDist() const;
     Edge<T> *getPath() const;
     std::vector<Edge<T> *> getIncoming() const;
 
@@ -46,6 +47,7 @@ public:
 
     void setIndegree(unsigned int indegree);
     void setOutdegree(unsigned int outdegree);
+    void setDist(double dist);
     void setPath(Edge<T> *path);
 
     Vertex(std::string location, T in, std::string code, bool isParking);
@@ -56,18 +58,8 @@ public:
     bool getIsParking();
     void setIsParking(bool isParked);
 
-    double getWalkingDist() const;
-    double getDrivingDist() const;
-    void setWalkingDist(double walkingDist);
-    void setDrivingDist(double drivingDist);
-
     bool getShouldBeAvoided() const;
     void setShouldBeAvoided(bool shouldBeAvoided);
-
-    bool getCurrSeeingWalking() const;
-    void setCurrSeeingWalking(bool currSeeingWalking);
-    double getDist() const;
-    void setDist(double dist);
 
     friend class MutablePriorityQueue<Vertex>;
 protected:
@@ -80,8 +72,7 @@ protected:
     int low = -1, num = -1; // used by SCC Tarjan
     unsigned int indegree = 0; // used by topsort
     unsigned int outdegree = 0;
-    double walkingDist = 0;
-    double drivingDist = 0;
+    double dist = 0;
     Edge<T> *path = nullptr;
 
     std::vector<Edge<T> *> incoming; // incoming edges
@@ -95,11 +86,6 @@ protected:
     bool isParking = false;
 
     bool shouldBeAvoided = false;
-
-    // used to know if we are doing a
-    // pathfinding with the walk or the
-    // driving edge
-    bool currSeeingWalking = false;
 
     void deleteEdge(Edge<T> *edge);
 };
@@ -183,9 +169,11 @@ public:
     std::vector<Vertex<T> *> getVertexSet() const;
     Vertex<T> * getVertex(std::string Code);
     void reset();
+    void resetDist();
+    void resetProcessing();
+    void resetVisited();
+    void resetPath();
     void resetShouldBeAvoided();
-
-    void setCurrSeeingWalking(bool currSeeingWalking);
 
 protected:
 
@@ -209,6 +197,7 @@ protected:
 void deleteMatrix(int **m, int n);
 void deleteMatrix(double **m, int n);
 
+
 /************************* Vertex  **************************/
 
 template <class T>
@@ -231,7 +220,6 @@ Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w, bool isWalk) {
  * from a vertex (this).
  * Returns true if successful, and false if such edge does not exist.
  */
-
 template <class T>
 bool Vertex<T>::removeEdge(T in) {
     bool removedEdge = false;
@@ -277,7 +265,7 @@ void Vertex<T>::removeOutgoingEdges() {
 
 template <class T>
 bool Vertex<T>::operator<(Vertex<T> & vertex) const {
-    return this->getDist() < vertex.getDist();
+    return this->dist < vertex.dist;
 }
 
 template <class T>
@@ -331,43 +319,8 @@ unsigned int Vertex<T>::getIndegree() const {
 }
 
 template <class T>
-double Vertex<T>::getWalkingDist() const {
-    return this->walkingDist;
-}
-
-template <class T>
-void Vertex<T>::setWalkingDist(double walkingDist) {
-    this->walkingDist = walkingDist;
-}
-
-template <class T>
-void Vertex<T>::setDrivingDist(double drivingDist) {
-    this->drivingDist = drivingDist;
-}
-
-template <class T>
-double Vertex<T>::getDrivingDist() const {
-    return this->drivingDist;
-}
-
-template <class T>
 double Vertex<T>::getDist() const {
-    if(currSeeingWalking) {
-        return this->walkingDist;
-    }
-    else {
-        return this->drivingDist;
-    }
-}
-
-template <class T>
-void Vertex<T>::setDist(double dist) {
-    if(currSeeingWalking) {
-        this->walkingDist = dist;
-    }
-    else {
-        this->drivingDist = dist;
-    }
+    return this->dist;
 }
 
 template <class T>
@@ -411,6 +364,11 @@ void Vertex<T>::setOutdegree(unsigned int outdegree) {
 }
 
 template <class T>
+void Vertex<T>::setDist(double dist) {
+    this->dist = dist;
+}
+
+template <class T>
 void Vertex<T>::setPath(Edge<T> *path) {
     this->path = path;
 }
@@ -439,16 +397,6 @@ bool Vertex<T>::getShouldBeAvoided() const {
 template<class T>
 void Vertex<T>::setShouldBeAvoided(bool shouldBeAvoided) {
     this->shouldBeAvoided = shouldBeAvoided;
-}
-
-template<class T>
-bool Vertex<T>::getCurrSeeingWalking() const {
-    return this->currSeeingWalking;
-}
-
-template<class T>
-void Vertex<T>::setCurrSeeingWalking(bool currSeeingWalking) {
-    this->currSeeingWalking = currSeeingWalking;
 }
 
 /********************** Edge  ****************************/
@@ -683,12 +631,12 @@ inline void deleteMatrix(double **m, int n) {
 template <class T>
 void Graph<T>::reset() {
     for(Vertex<T>* v : getVertexSet()) {
-        v->setWalkingDist(INF);
-        v->setDrivingDist(INF);
+        v->setDist(INF);
         v->setVisited(false);
         v->setProcessing(false);
         v->setPath(nullptr);
-        v->set();
+        v->setLow(0);
+        v->setNum(0);
     }
 }
 
@@ -703,9 +651,30 @@ void Graph<T>::resetShouldBeAvoided() {
 }
 
 template <class T>
-void Graph<T>::setCurrSeeingWalking(bool currSeeingWalking) {
-    for(Vertex<T>* v : this->getVertexSet()) {
-        v->setSeeingWalking(currSeeingWalking);
+void Graph<T>::resetDist() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setDist(INF);
+    }
+}
+
+template <class T>
+void Graph<T>::resetProcessing() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setProcessing(false);
+    }
+}
+
+template <class T>
+void Graph<T>::resetVisited() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setVisited(false);
+    }
+}
+
+template <class T>
+void Graph<T>::resetPath() {
+    for(Vertex<T>* v : getVertexSet()) {
+        v->setPath(nullptr);
     }
 }
 

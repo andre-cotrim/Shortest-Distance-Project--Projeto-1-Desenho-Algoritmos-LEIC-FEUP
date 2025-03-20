@@ -14,8 +14,6 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWal
 
     g->reset();
 
-    g->setCurrSeeingWalking(isWalk);
-
     MutablePriorityQueue<Vertex<T>> q;
 
     Vertex<T> *vertex = g->findVertex(origin);
