@@ -15,16 +15,16 @@ template <class T>
 void parseDriving(Graph<T> *g){
     string nodesLine;
     Vertex<T> avoidNode;
-    vector<readEdges> avoidSegments;
     int includeNode;
+    Vertex<T> avoidEdgeOrig, avoidEdgeDest;
 
     cout << "AvoidNodes: ";
     getline(cin, nodesLine);
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
     while (std::getline(parseAvoidNodes, nodes, ',')) {
-         avoidNode = g->findVertex(stoi(nodes));
-        avoidNode->set
+        avoidNode = g->findVertex(stoi(nodes));
+        avoidNode->setShouldBeAvoided(true);
     }
 
     cout << "AvoidSegments: ";
@@ -32,19 +32,28 @@ void parseDriving(Graph<T> *g){
     getline(cin, nodesLine);
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
-    while (parseAvoidNodes >> ignore >> origin >> ignore >> dest >>ignore) {
-        avoidSegments.push_back({stoi(origin),stoi(dest)});
+    while (parseAvoidSegments >> ignore >> origin >> ignore >> dest >>ignore) {
+        avoidEdgeOrig = g->findVertex(origin);
+        avoidEdgeDest = g->findVertex(dest);
+        for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+            if (edge->getDest()==avoidEdgeDest) {
+                edge->setShouldBeAvoided(true);
+                edge->getReverse()->setShouldBeAvoided(true);
+            }
+        }
     }
 
-    cout << "IncludeNone: ";
+    cout << "IncludeNode: ";
     cin >> includeNode;
 }
 
-void parseDrivingWalking() {
+template <class T>
+void parseDrivingWalking(Graph<T> *g){
     int maxTimeWalk;
     string nodesLine;
-    vector<int> avoidNodes;
-    vector<readEdges> avoidSegments;
+    Vertex<T> avoidNode;
+    Vertex<T> avoidEdgeOrig;
+    Vertex<T> avoidEdgeDest;
 
     cout << "MaxTimeWalking: ";
     cin >> maxTimeWalk;
@@ -54,7 +63,8 @@ void parseDrivingWalking() {
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
     while (std::getline(parseAvoidNodes, nodes, ',')) {
-        avoidNodes.push_back(stoi(nodes));
+        avoidNode = g->findVertex(stoi(nodes));
+        avoidNode->setShouldBeAvoided(true);
     }
 
     cout << "AvoidSegments: ";
@@ -63,21 +73,28 @@ void parseDrivingWalking() {
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
     while (parseAvoidNodes >> ignore >> origin >> ignore >> dest >>ignore) {
-        avoidSegments.push_back({stoi(origin),stoi(dest)});
+        avoidEdgeOrig = g->findVertex(origin);
+        avoidEdgeDest = g->findVertex(dest);
+        for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+            if (edge->getDest()==avoidEdgeDest) {
+                edge->setShouldBeAvoided(true);
+                edge->getReverse()->setShouldBeAvoided(true);
+            }
+        }
     }
 }
 
-void terminal(){
+//melhorar depois e restriçoes
+template <class T>
+void terminal(Graph<T> *g){
     string routePlaning;
     string mode;
     int source;
     int destination;
-    cout << "Choose mode (number)" << endl;
-    cout << "1.Independent" << endl;
-    cout << "2.Restruicted" << endl;
+    cout << "Independent or Restricted" << endl;
     cin >> routePlaning;
 
-    cout << "Mode: ";
+    cout << "Mode: (driving or walking)";
     cin >> mode;
     cout << "Source ";
     cin >> source;
@@ -85,9 +102,9 @@ void terminal(){
     cin >> destination;
 
     if (mode == "driving") {
-        parseDriving();
+        parseDriving(g);
     }else if (mode == "driving-walking") {
-        parseDrivingWalking();
+        parseDrivingWalking(g);
     }else{
         cout << "Invalid option";
      }
@@ -95,20 +112,72 @@ void terminal(){
  } //falta restrições, funçoes de controlo e frases;
 //fazer parsing de um ficheiro
 
-bool parsingReadingFiles(string filepath) {
+template <class T>
+bool parsingReadingFiles(Graph<T> *g) {
+    string routePlaning, filepath,option,mode,ignore;
+    int source,destination,pos,includeNode, maxWalkTime, avoidNode, nodeOrigin, nodeDest;
+    Vertex<T> avoidEdgeOrig, avoidEdgeDest;
+
+    Vertex<T> avoidVertex;
+    bool firstReading=true;
+
+    cout << "Filepath: ";
+    cin >> filepath;
+
+    cout << "Independent or Restricted" << endl;
+    cin >> routePlaning;
+
     ifstream inputFile(filepath);
     if (!inputFile.is_open()) return false;
     string line;
     getline(inputFile, line);
-
+    //tenho que fazer parar e chamar funçao para calcular
     while(getline(inputFile, line)) {
-        size_t pos = line.find(":")+1;
-        string mode = line.substr(pos);
+        pos = line.find(":");
+        option= line.substr(0,pos);
+        if (option=="Mode" && firstReading) {
+            mode= line.substr(pos+1);
+            firstReading=false;
+        }else if (option=="Mode" && !firstReading){
+                //chamar a funçao para resolver
+                //continuar para novo ciclo
+        }else if (option=="Source") {
+            pos = line.find(":");
+            source= stoi(line.substr(pos+1));
+        }else if (option=="Destination") {
+            pos = line.find(":");
+            destination= stoi(line.substr(pos+1));
+        }else if (option=="AvoidNodes") {
+            pos = line.find(":");
+            stringstream ss(line);
+            string node;
+            while (getline(ss, node, ',')) {
+                avoidNode = stoi(node);
+                avoidVertex = g->findVertex(avoidNode);
+                avoidVertex->setShouldBeAvoided(true);
+            }
+        }else if (option=="AvoidSegments") {
+            stringstream ss(line);
+            while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
+                avoidEdgeOrig = g->findVertex(nodeOrigin);
+                avoidEdgeDest = g->findVertex(nodeDest);
+                for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+                    if (edge->getDest()==avoidEdgeDest) {
+                        edge->setShouldBeAvoided(true);
+                        edge->getReverse()->setShouldBeAvoided(true);
+                    }
+                }
+            }
+
+        }else if(option=="IncludeNode") {
+            pos = line.find(":");
+            includeNode= stoi(line.substr(pos+1));
+        }else if (option=="MaxWalkTime") {
+            pos = line.find(":");
+            maxWalkTime= stoi(line.substr(pos+1));
+        }
     }
     inputFile.close();
 
 }
 
-int main(){
-     terminal();
- }
