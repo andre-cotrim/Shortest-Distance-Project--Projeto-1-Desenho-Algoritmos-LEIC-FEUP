@@ -68,6 +68,8 @@ public:
     void setCurrSeeingWalking(bool currSeeingWalking);
     double getDist() const;
     void setDist(double dist);
+    Edge<T>* getWalkingPath() const;
+    Edge<T>* getDrivingPath() const;
 
     friend class MutablePriorityQueue<Vertex>;
 protected:
@@ -82,7 +84,8 @@ protected:
     unsigned int outdegree = 0;
     double walkingDist = 0;
     double drivingDist = 0;
-    Edge<T> *path = nullptr;
+    Edge<T> * drivingPath = nullptr;
+    Edge<T> * walkingPath = nullptr;
 
     std::vector<Edge<T> *> incoming; // incoming edges
 
@@ -361,6 +364,16 @@ double Vertex<T>::getDist() const {
 }
 
 template <class T>
+Edge<T>* Vertex<T>::getWalkingPath() const {
+    return this->walkingPath;
+}
+
+template <class T>
+Edge<T>* Vertex<T>::getDrivingPath() const {
+    return this->drivingPath;
+}
+
+template <class T>
 void Vertex<T>::setDist(double dist) {
     if(currSeeingWalking) {
         this->walkingDist = dist;
@@ -372,7 +385,12 @@ void Vertex<T>::setDist(double dist) {
 
 template <class T>
 Edge<T> *Vertex<T>::getPath() const {
-    return this->path;
+    if(currSeeingWalking) {
+        return this->walkingPath;
+    }
+    else {
+        return this->drivingPath;
+    }
 }
 
 template <class T>
@@ -412,7 +430,12 @@ void Vertex<T>::setOutdegree(unsigned int outdegree) {
 
 template <class T>
 void Vertex<T>::setPath(Edge<T> *path) {
-    this->path = path;
+    if(currSeeingWalking) {
+        this->walkingPath = path;
+    }
+    else {
+        this->drivingPath = path;
+    }
 }
 
 template <class T>
