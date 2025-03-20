@@ -22,15 +22,90 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWal
 template <class T>
 static std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest);
 
-template<class T>
-bool parse(Graph<T>* g, std::string vertexFiles, std::string edgesFile);
-
 // TESTS
 
-template <class T>
-static void checkAllPaths(Graph<T> &g, std::string expected);
+// template <class T>
+// static void checkAllPaths(Graph<T> &g, std::string expected);
+//
+// template <class T>
+// static void checkSinglePath(std::vector<T> path, std::string expected);
 
 template <class T>
-static void checkSinglePath(std::vector<T> path, std::string expected);
+bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
+    return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
+}
+
+template<class T>
+void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWalk) {
+
+    g->reset();
+
+    MutablePriorityQueue<Vertex<T>> q;
+
+    Vertex<T> *vertex = g->findVertex(origin);
+
+    if (!vertex) return;
+    vertex->setDist(0);
+
+    for (Vertex<T> *v : g->getVertexSet()) {
+        q.insert(v);
+    }
+
+    while (!q.empty()){
+        vertex = q.extractMin();
+        vertex->setVisited(true);
+
+        for (Edge<T> *edge : vertex->getAdj()) {
+            Vertex<T> *dest = edge->getDest();
+
+            if (!edge->getShouldBeAvoided() && !dest->getShouldBeAvoided() && isWalk == edge->getIsWalk() && !dest->isVisited() && relax(edge)) {
+
+                dest->setDist(edge->getWeight() + vertex->getDist());
+                dest->setPath(edge);
+                q.decreaseKey(dest);
+            }
+        }
+    }
+}
+
+template <class T>
+std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest) {
+
+    std::list<T> res;
+    dijkstra(g,origin, dest);
+    Vertex<T> *vertex = g->findVertex(dest);
+
+    while (vertex != g->findVertex(origin)){
+        res.push_front(vertex->getInfo());
+        vertex = vertex->getPath()->getOrig();
+    }
+
+    res.push_front(vertex->getInfo());
+
+    return std::vector<T>(res.begin(), res.end());
+}
+
+// template <class T>
+// static void checkAllPaths(Graph<T> &g, std::string expected) {
+//     std::stringstream ss;
+//     std::vector<Vertex<T> *> vs = g.getVertexSet();
+//     for(unsigned int i = 0; i < vs.size(); i++) {
+//         ss << vs[i]->getInfo() << "<-";
+//         if ( vs[i]->getPath() != nullptr ) {
+//             ss << vs[i]->getPath()->getOrig()->getInfo();
+//         }
+//         ss << "|";
+//     }
+//     EXPECT_EQ(expected, ss.str());
+// }
+
+// template <class T>
+// static void checkSinglePath(std::vector<T> path, std::string expected) {
+//     std::stringstream ss;
+//     for(unsigned int i = 0; i < path.size(); i++) {
+//         ss << path[i] << " ";
+//     }
+//     EXPECT_EQ(expected, ss.str());
+// }
 
 #endif //GLOBAL_H

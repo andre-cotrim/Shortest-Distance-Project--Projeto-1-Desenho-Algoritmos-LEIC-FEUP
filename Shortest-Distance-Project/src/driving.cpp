@@ -4,6 +4,7 @@
 #include <iostream>
 #include "../data_structures/Graph.h"
 #include "global.h"
+#include "parse.h"
 
 template<class T>
 bool driving(Graph<T> * g, const int &origin, const int &dest){
@@ -24,7 +25,7 @@ bool driving(Graph<T> * g, const int &origin, const int &dest){
         std::cout << seeing->getInfo() << '-';
         for (int i = 0; i < 2; i++) {
             std::cout << seeing->getInfo() << '-';
-            if (seeing->getPath() == nullptr)std::cout << "no pad forward";
+            if (seeing->getPath() == nullptr) std::cout << "no pad forward";
             else seeing = seeing->getPath()->getOrig();
         }
     }

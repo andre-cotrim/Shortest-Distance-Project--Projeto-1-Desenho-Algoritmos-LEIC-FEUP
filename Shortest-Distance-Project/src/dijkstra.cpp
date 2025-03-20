@@ -3,61 +3,61 @@
 #include "global.h"
 
 using namespace std;
-  
-template <class T>
-bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
-    return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
-}
-
-template<class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWalk) {
-
-    g->reset();
-
-    MutablePriorityQueue<Vertex<T>> q;
-
-    Vertex<T> *vertex = g->findVertex(origin);
-
-    if (!vertex) return;
-    vertex->setDist(0);
-
-    for (Vertex<T> *v : g->getVertexSet()) {
-        q.insert(v);
-    }
-
-    while (!q.empty()){
-        vertex = q.extractMin();
-        vertex->setVisited(true);
-
-        for (Edge<T> *edge : vertex->getAdj()) {
-            Vertex<T> *dest = edge->getDest();
-
-            if (!edge->getShouldBeAvoided() && !dest->shouldBeAvoided() && isWalk == edge->isWalk() && !dest->isVisited() && relax(edge)) {
-
-                dest->setDist(edge->getWeight() + vertex->getDist());
-                dest->setPath(edge);
-                q.decreaseKey(dest);
-            }
-        }
-    }
-}
-
-template <class T>
-std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest) {
-
-    std::list<T> res;
-    dijkstra(g,origin, dest);
-    Vertex<T> *vertex = g->findVertex(dest);
-
-    while (vertex != g->findVertex(origin)){
-        res.push_front(vertex->getInfo());
-        vertex = vertex->getPath()->getOrig();
-    }
-
-    res.push_front(vertex->getInfo());
-
-    return std::vector<T>(res.begin(), res.end());
-}
+//
+// template <class T>
+// bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
+//     return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
+// }
+//
+// template<class T>
+// void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWalk) {
+//
+//     g->reset();
+//
+//     MutablePriorityQueue<Vertex<T>> q;
+//
+//     Vertex<T> *vertex = g->findVertex(origin);
+//
+//     if (!vertex) return;
+//     vertex->setDist(0);
+//
+//     for (Vertex<T> *v : g->getVertexSet()) {
+//         q.insert(v);
+//     }
+//
+//     while (!q.empty()){
+//         vertex = q.extractMin();
+//         vertex->setVisited(true);
+//
+//         for (Edge<T> *edge : vertex->getAdj()) {
+//             Vertex<T> *dest = edge->getDest();
+//
+//             if (!edge->getShouldBeAvoided() && !dest->shouldBeAvoided() && isWalk == edge->isWalk() && !dest->isVisited() && relax(edge)) {
+//
+//                 dest->setDist(edge->getWeight() + vertex->getDist());
+//                 dest->setPath(edge);
+//                 q.decreaseKey(dest);
+//             }
+//         }
+//     }
+// }
+//
+// template <class T>
+// std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest) {
+//
+//     std::list<T> res;
+//     dijkstra(g,origin, dest);
+//     Vertex<T> *vertex = g->findVertex(dest);
+//
+//     while (vertex != g->findVertex(origin)){
+//         res.push_front(vertex->getInfo());
+//         vertex = vertex->getPath()->getOrig();
+//     }
+//
+//     res.push_front(vertex->getInfo());
+//
+//     return std::vector<T>(res.begin(), res.end());
+// }
 
 /// TESTS ///
 #include <gtest/gtest.h>
