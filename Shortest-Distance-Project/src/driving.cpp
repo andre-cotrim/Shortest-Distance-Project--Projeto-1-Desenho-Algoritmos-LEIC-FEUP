@@ -15,7 +15,7 @@ bool driving(Graph<T> * g, const int &origin, const int &dest){
     }
     std::cout << "edges count" << countedje << std::endl;
 
-    specificEdgeTypeDijkstra(g, origin, false);
+    specificEdgeTypeDijkstra(g, origin, dest);
 
     Vertex<T> * seeing = g->findVertex(dest);
     if (seeing == nullptr) std::cout << "not valid end" << std::endl;
