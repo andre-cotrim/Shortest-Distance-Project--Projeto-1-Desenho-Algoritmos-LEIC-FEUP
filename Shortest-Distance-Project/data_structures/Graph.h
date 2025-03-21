@@ -68,13 +68,13 @@ public:
     void setCurrSeeingWalking(bool currSeeingWalking);
     double getDist() const;
     void setDist(double dist);
-    Edge<T>* getWalkingPath() const;
-    Edge<T>* getDrivingPath() const;
+    Edge<T>* getWalkingEdgePath() const;
+    Edge<T>* getDrivingEdgePath() const;
 
     friend class MutablePriorityQueue<Vertex>;
 protected:
-    T info;                // info node // can be info
-    std::vector<Edge<T> *> adj;  // outgoing edges
+    T info; // info node // can be info
+    std::vector<Edge<T> *> adj; // outgoing edges
 
     // auxiliary fields
     bool visited = false; // used by DFS, BFS, Prim ...
@@ -84,12 +84,12 @@ protected:
     unsigned int outdegree = 0;
     double walkingDist = 0;
     double drivingDist = 0;
-    Edge<T> * drivingPath = nullptr;
-    Edge<T> * walkingPath = nullptr;
+    Edge<T> * drivingEdgePath = nullptr;
+    Edge<T> * walkingEdgePath = nullptr;
 
     std::vector<Edge<T> *> incoming; // incoming edges
 
-    int queueIndex = 0; 		// required by MutablePriorityQueue and UFDS
+    int queueIndex = 0; // required by MutablePriorityQueue and UFDS
 
     std::string location = "";
 
@@ -364,13 +364,13 @@ double Vertex<T>::getDist() const {
 }
 
 template <class T>
-Edge<T>* Vertex<T>::getWalkingPath() const {
-    return this->walkingPath;
+Edge<T>* Vertex<T>::getWalkingEdgePath() const {
+    return this->walkingEdgePath;
 }
 
 template <class T>
-Edge<T>* Vertex<T>::getDrivingPath() const {
-    return this->drivingPath;
+Edge<T>* Vertex<T>::getDrivingEdgePath() const {
+    return this->drivingEdgePath;
 }
 
 template <class T>
@@ -386,10 +386,10 @@ void Vertex<T>::setDist(double dist) {
 template <class T>
 Edge<T> *Vertex<T>::getPath() const {
     if(currSeeingWalking) {
-        return this->walkingPath;
+        return this->walkingEdgePath;
     }
     else {
-        return this->drivingPath;
+        return this->drivingEdgePath;
     }
 }
 
@@ -431,10 +431,10 @@ void Vertex<T>::setOutdegree(unsigned int outdegree) {
 template <class T>
 void Vertex<T>::setPath(Edge<T> *path) {
     if(currSeeingWalking) {
-        this->walkingPath = path;
+        this->walkingEdgePath = path;
     }
     else {
-        this->drivingPath = path;
+        this->drivingEdgePath = path;
     }
 }
 

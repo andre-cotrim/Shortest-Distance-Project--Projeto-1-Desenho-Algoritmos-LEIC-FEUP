@@ -7,7 +7,7 @@
 #include "parse.h"
 
 template<class T>
-bool driving(Graph<T> * g, const int &origin, const int &dest){
+bool driving(Graph<T> * g, const T& origin, const T& dest){
 
     int countedje = 0;
 

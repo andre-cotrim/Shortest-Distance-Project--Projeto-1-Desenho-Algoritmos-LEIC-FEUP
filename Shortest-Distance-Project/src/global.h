@@ -17,10 +17,10 @@ template <class T>
 bool relax(Edge<T> *edge);
 
 template <class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWalk);
+void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& isWalk);
 
 template <class T>
-static std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest);
+static std::vector<T> getPath(Graph<T> * g, const T &origin, const T &dest);
 
 // TESTS
 
@@ -36,7 +36,7 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
 }
 
 template<class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWalk) {
+void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& isWalk) {
 
     g->reset();
 
@@ -68,14 +68,41 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const int &origin, const bool& isWal
     }
 }
 
+// template <class T>
+// std::vector<T> getAndSetPathReversed(Graph<T> * g, const T &origin, const T &dest) {
+//
+//     std::list<T> res;
+//     Vertex<T> *vertex = g->findVertex(dest);
+//
+//     Vertex<T>* orig = g->findVertex(origin);
+//
+//     Vertex<T>* prev;
+//
+//     Vertex<T>* next;
+//
+//     while (vertex != orig){
+//         res.push_back(vertex->getInfo());
+//         vertex->getPath();
+//         next = vertex->getPath()->getOrig();
+//         prev = vertex;
+//         vertex = vertex->getPath()->getOrig();
+//         // now i need to reverse this path
+//     }
+//
+//     res.push_back(vertex->getInfo());
+//
+//     return std::vector<T>(res.begin(), res.end());
+// }
+
 template <class T>
-std::vector<T> getPath(Graph<T> * g, const int &origin, const int &dest) {
+std::vector<T> getPath(Graph<T> * g, const T &origin, const T &dest) {
 
     std::list<T> res;
-    dijkstra(g,origin, dest);
     Vertex<T> *vertex = g->findVertex(dest);
 
-    while (vertex != g->findVertex(origin)){
+    Vertex<T>* orig = g->findVertex(origin);
+
+    while (vertex != orig){
         res.push_front(vertex->getInfo());
         vertex = vertex->getPath()->getOrig();
     }

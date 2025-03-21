@@ -6,9 +6,28 @@
 #include "global.h"
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
-#include "global.h"
 
 using namespace std;
+
+template<class T>
+void drivingWalking(Graph<T>* g, const T& orig, const T& dest) {
+
+    // Djikstra that starts at orig and only traverses driving edges
+    specificEdgeTypeDijkstra(g, orig, false);
+
+    // Djikstra that starts at dest and only traverses walking edges
+    // This gives us the possible solution, since all edges are bidirectional
+    specificEdgeTypeDijkstra(g, dest, true);
+
+    // Now i will want to do 2 getPaths(), where in the last dijkstra with the negative nodes
+    // i want to get the inverse Path (reverse Edge)
+
+    getPath(g, orig, dest);
+}
+
+/// TESTS ///
+#include <gtest/gtest.h>
+#include <chrono>
 
 // TEST(TP3_Ex4, test_dijkstra) {
 //     Graph<int> myGraph;
