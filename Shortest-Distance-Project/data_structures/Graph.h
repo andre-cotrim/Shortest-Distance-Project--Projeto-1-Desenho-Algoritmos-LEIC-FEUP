@@ -102,7 +102,7 @@ protected:
     // used to know if we are doing a
     // pathfinding with the walk or the
     // driving edge
-    bool currSeeingWalking = false;
+    bool currSeeingWalking = true;
 
     void deleteEdge(Edge<T> *edge);
 };
@@ -117,6 +117,9 @@ public:
 
     Vertex<T> * getDest() const;
     double getWeight() const;
+    void setWeight(double weight);
+    double getDrivingWeight() const;
+    double getWalkingWeight() const;
     bool isSelected() const;
     Vertex<T> * getOrig() const;
     Edge<T> *getReverse() const;
@@ -126,15 +129,16 @@ public:
     void setReverse(Edge<T> *reverse);
     void setFlow(double flow);
 
-    bool getIsWalk() const;
-    void setIsWalk(bool isWalk);
-
     bool getShouldBeAvoided() const;
     void setShouldBeAvoided(bool shouldBeAvoided);
 
+    bool getCurrSeeingWalking() const;
+    void setCurrSeeingWalking(bool currSeeingWalking);
+
 protected:
     Vertex<T> * dest; // destination vertex
-    double weight;
+    double drivingWeight;
+    double walkingWeight;
 
     // auxiliary fields
     bool selected = false;
@@ -145,9 +149,12 @@ protected:
 
     double flow; // for flow-related problems
 
-    bool isWalk = true; // if isWalk is false, then the Edge is for Driving
-
     bool shouldBeAvoided = false;
+
+    // used to know if we are doing a
+    // pathfinding with the walk or the
+    // driving edge
+    bool currSeeingWalking = true;
 };
 
 /********************** Graph  ****************************/
@@ -266,7 +273,6 @@ template <class T>
 void Vertex<T>::setIsParking(bool isParked){
     isParking = isParked;
 }
-
 
 template <class T>
 void Vertex<T>::removeOutgoingEdges() {
@@ -486,7 +492,22 @@ Vertex<T> * Edge<T>::getDest() const {
 
 template <class T>
 double Edge<T>::getWeight() const {
-    return this->weight;
+    if(currSeeingWalking) {
+        return walkingWeight;
+    }
+    else {
+        return drivingWeight;
+    }
+}
+
+template <class T>
+void Edge<T>::setWeight(double weight) {
+    if(currSeeingWalking) {
+        this->walkingWeight = weight;
+    }
+    else {
+        this->drivingWeight = weight;
+    }
 }
 
 template <class T>
@@ -525,13 +546,23 @@ void Edge<T>::setFlow(double flow) {
 }
 
 template<class T>
-bool Edge<T>::getIsWalk() const {
-    return this->isWalk;
+bool Edge<T>::getCurrSeeingWalking() const {
+    return this->currSeeingWalking;
 }
 
 template<class T>
-void Edge<T>::setIsWalk(bool isWalk) {
-    this->isWalk = isWalk;
+void Edge<T>::setCurrSeeingWalking(bool currSeeingWalking) {
+    this->currSeeingWalking = currSeeingWalking;
+}
+
+template<class T>
+double Edge<T>::getDrivingWeight() const {
+    return this->drivingWeight;
+}
+
+template<class T>
+double Edge<T>::getWalkingWeight() const {
+    return this->walkingWeight;
 }
 
 template<class T>
@@ -552,8 +583,6 @@ Vertex<T> * Graph<T>::getVertex(std::string Code) {
     }
     return nullptr;
 }
-
-
 
 template <class T>
 int Graph<T>::getNumVertex() const {
