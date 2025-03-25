@@ -88,7 +88,7 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
 // }
 
 template <class T>
-std::vector< Edge<T>* > getPath(Graph<T> * g, const T &origin, const T &dest) {
+std::vector< Edge<T>* >& getPath(Graph<T> * g, const T &origin, const T &dest) {
 
     std::list<Edge<T>* > res;
     Vertex<T> *vertex = g->findVertex(dest);

@@ -3,30 +3,71 @@
 
 #include <climits>
 #include <list>
+#include <vector>
 #include "global.h"
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
 
 using namespace std;
 
+struct parkingVertex {
+    Vertex<T>* vertex;
+    double drivingDistance;
+    double walkingDistance;
+};
+
 template<class T>
-void drivingWalking(Graph<T>* g, const T& orig, const T& dest) {
+void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& maxWalk) {
+
+    list<Vertex<T> *> parkingVertices;
+
+    for(Vertex<T>* v : g->getVertices()) {
+        if(v->getIsParking()) {
+            parkingVertices.push_back(v);
+        }
+    }
+
+    T originInfo = orig->getInfo();
 
     // Djikstra that starts at orig and only traverses driving edges
     specificEdgeTypeDijkstra(g, orig, false);
 
     // need to save this
+    // AGORA QUERO GUARDAR ISTO
+
+    list<vector<Edge<T> * >> drivingRes;
+
+    for(Vertex<T>* v : parkingVertices) {
+        drivingRes.push_back(getPath(g, originInfo, v->getInfo()));
+    }
 
     // Djikstra that starts at dest and only traverses walking edges
     // This gives us the possible solution, since all edges are bidirectional
     specificEdgeTypeDijkstra(g, dest, true);
 
+    list<vector<Edge<T> * >> walkingRes;
+
+    for(Vertex<T>* v : parkingVertices) {
+        walkingRes.push_back(getPath(g, originInfo, v->getInfo()));
+    }
+
+    for(auto parkingIt = parkingVertices.begin(), walkingIt = walkingRes.begin(), drivingIt = drivingRes.begin();
+        parkingIt != parkingVertices.end(), walkingIt != walkingRes.end(), drivingIt != drivingRes.end();
+        parkingIt++, walkingIt++, drivingIt++) {
+
+        if(walkingIt[walkingRes.size() - 1]->getDest()->getDist() > maxWalk) {
+            continue;
+        }
+        else {
+
+        }
+
+    }
+
     // need to check this with what was saved before
 
     // Now i will want to do 2 getPaths(), where in the last dijkstra with the negative nodes
     // i want to get the inverse Path (reverse Edge)
-
-    getPath(g, orig, dest);
 
     // Now i should search to get the dists
 }
