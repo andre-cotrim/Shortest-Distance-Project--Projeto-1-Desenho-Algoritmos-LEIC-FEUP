@@ -41,7 +41,6 @@ void parseDriving(Graph<T> *g){
             }
         }
     }
-
     cout << "IncludeNode: ";
     cin >> includeNode;
 }
@@ -52,11 +51,9 @@ void parseDrivingWalking(Graph<T> *g){
     string nodesLine;
     Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
 
-    cout<<"Menu Interface"<< endl;
     cout << "MaxTimeWalking: ";
     cin >> maxTimeWalk;
 
-    cout<<"Menu Interface"<< endl;
     cout << "AvoidNodes: ";
     getline(cin, nodesLine);
     stringstream parseAvoidNodes(nodesLine);
@@ -66,7 +63,6 @@ void parseDrivingWalking(Graph<T> *g){
         avoidNode->setShouldBeAvoided(true);
     }
 
-    cout<<"Menu Interface"<< endl;
     cout << "AvoidSegments: ";
 
     getline(cin, nodesLine);
@@ -84,7 +80,40 @@ void parseDrivingWalking(Graph<T> *g){
     }
 }
 
-//dividir em funçoes e adicionar user interface em todos e numeros em todos
+template <class T>
+void inputMode(Graph<T> *g) {
+    string routePlaning,mode;
+    int source;
+    int destination;
+
+    cout<<"Menu Interface"<< endl;
+    cout << "1. Independent Route Planning" << endl;
+    cout <<"2. Restricted Route Planning"<< endl;
+    cout << "3. Environmentally-Friendly Route Planning"<< endl;
+    cin >> routePlaning;
+
+    cout<<"Menu Interface"<< endl;
+    cout << "Mode:"<< endl;
+    cout << "1.Driving"<< endl;
+    cout << "2.Driving-walking" << endl;
+    cin >> mode;
+    cout<<"Menu Interface"<< endl;
+    cout << "Source:";
+    cin >> source;
+    cout << "Destination:";
+    cin >> destination;
+
+    if (stoi(routePlaning)==1) {
+        driving(g,source,destination);
+    }else if (stoi(routePlaning)==2) { //confirmar isto->deve tar mal
+        parseDriving(g);
+    }else if (stoi(routePlaning)==3) {
+        parseDrivingWalking(g);
+    }
+}
+
+//dividir em funçoes e numeros em todos
+//fazer com routes e nao com nodes
 template <class T>
 bool batchmode(Graph<T> *g) {
     string routePlaning, filepath,option,mode,ignore;
@@ -92,7 +121,6 @@ bool batchmode(Graph<T> *g) {
     Vertex<T> *avoidEdgeOrig, *avoidEdgeDest;
     bool firstRead=true;
     Vertex<T> *avoidVertex;
-    bool firstReading=true;
     cout<<"Menu Interface"<< endl;
     cout << "Filepath: ";
     cin >> filepath;
@@ -117,26 +145,17 @@ bool batchmode(Graph<T> *g) {
                 source= stoi(line.substr(pos+1));
             }else if (option=="Destination") {
                 destination= stoi(line.substr(pos+1));
-            }else if (option=="Mode" && !firstRead) {
                 driving(g,source,destination);
-            }else if (option=="Mode" && firstRead){
-                firstRead=false;
             }
         }
-        driving(g,source,destination);
     }if (routePlaning=="2"){
         while(getline(inputFile, line)) {
-            cout<<"Menu Interface"<< endl;
             pos = line.find(":");
             option= line.substr(0,pos);
             if (option=="Source") {
                 source= stoi(line.substr(pos+1));
             }else if (option=="Destination") {
                 destination= stoi(line.substr(pos+1));
-            }else if (option=="Mode" && !firstRead) {
-                //chamar driving-walking
-            }else if (option=="Mode" && firstRead){
-                firstRead=false;
             }else if (option=="AvoidNodes") {
                 pos = line.find(":");
                 stringstream ss(line);
@@ -161,6 +180,8 @@ bool batchmode(Graph<T> *g) {
             }else if(option=="IncludeNode") {
                 pos = line.find(":");
                 includeNode= stoi(line.substr(pos+1));
+                //falta acabar aqui
+                driving(g,source,destination);
             }
         }
     }else if (routePlaning=="3") {
@@ -205,39 +226,7 @@ bool batchmode(Graph<T> *g) {
     }
     inputFile.close();
 }
-template <class T>
-void inputMode(Graph<T> *g) {
-    string routePlaning,mode;
-    int source;
-    int destination;
 
-    cout<<"Menu Interface"<< endl;
-    cout << "1. Independent Route Planning" << endl;
-    cout <<"2. Restricted Route Planning"<< endl;
-    cout << "3. Environmentally-Friendly Route Planning"<< endl;
-    cin >> routePlaning;
-
-    cout<<"Menu Interface"<< endl;
-    cout << "Mode:";
-    cout << "1.Driving";
-    cout << "2.Driving-walking";
-    cin >> mode;
-    cout<<"Menu Interface"<< endl;
-    cout << "Source ";
-    cin >> source;
-    cout<<"Menu Interface"<< endl;
-    cout << "Destination ";
-    cin >> destination;
-
-    if (mode == "1") {
-        parseDriving(g);
-    }else if (mode == "2") {
-        parseDrivingWalking(g);
-    }else{
-        cout << "Invalid option";
-    }
-
-}
 //melhorar depois e restriçoes
 template <class T>
 void terminal(Graph<T> *g){

@@ -2,6 +2,8 @@
 // Created by Manuel Pedro on 18/03/2025.
 //
 #include <iostream>
+#include <stack>
+
 #include "../data_structures/Graph.h"
 #include "global.h"
 #include "parse.h"
@@ -9,26 +11,63 @@
 
 template<class T>
 bool driving(Graph<T> * g, const T& origin, const T& dest){
-
-    /*for (Vertex<T>* v : g->getVertexSet()) {
-       cout << v->getInfo() << " " << v->getPath() << " " << v->getDrivingDist() << endl;
-    }*/
-
-
+    stack<int> res;
+    int nodeStack;
     specificEdgeTypeDijkstra(g, origin, false);
     cout << "Source:" << origin << endl;
     cout << "Destination:"<<dest<< endl;
 
     Vertex<T> *node=g->findVertex(dest);
+    if (node->getDist()==INF) {
+        cout << "none" << endl;
+        return false;
+    }
     int time= node->getDist();
     cout<<"Best Driving Route:";
     while (node->getInfo()!=origin) {
-        cout << node->getInfo() << " ";
+        res.push( node->getInfo());
         node = node->getPath()->getOrig();
     }
-    cout <<"("<< time <<")"<< endl;
-    //se for none o fim, nao ha path
-    //meter numa stack e inverter
+    cout << origin<<",";
+    while (res.size()>1) {
+        nodeStack = res.top();
+        cout << nodeStack << ",";
+        res.pop();
+        g->findVertex(nodeStack)->setShouldBeAvoided(true);
+    }
+    cout << res.top();
+    cout<< "(" << time <<")" << endl;
+    alternativeRoute(g,origin,dest);
+    return true;
+}
+
+template <class T>
+bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
+    stack<int> res;
+    int nodeStack;
+    specificEdgeTypeDijkstra(g, origin, false);
+    cout<<"Alternative Driving Route:";
+    Vertex<T> *node=g->findVertex(dest);
+    if (node->getDist()==INF) {
+        cout << "none" << endl;
+        return false;
+    }
+    int time= node->getDist();
+    while (node->getInfo()!=origin) {
+        res.push(node->getInfo());
+        node = node->getPath()->getOrig();
+    }
+    cout << origin<<",";
+    while (res.size()>1) {
+        nodeStack = res.top();
+        cout << nodeStack << ",";
+        res.pop();
+    }
+
+    cout << res.top();
+    cout<< "(" << time <<")" << endl;
+    g->resetShouldBeAvoided();
+    return true;
 }
 
 //main function
