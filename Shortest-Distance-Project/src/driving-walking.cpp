@@ -20,75 +20,35 @@ using namespace std;
 template<class T>
 void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& maxWalk) {
 
-    list<parkingVertex<T>> parkingVertices;
+    parkingVertex<T>* bestParking;
 
-    for(Vertex<T>* v : g->getVertices()) {
-        if(v->getIsParking()) {
-            parkingVertices.push_back({v, 0, 0});
-        }
+    specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
+
+    // If, then i wanna get this value and return it
+    // i wanna get this path
+    if(bestParking != nullptr) {
     }
-
-    T originInfo = orig->getInfo();
-
-    // Dijkstra that starts at orig and only traverses driving edges
-    specificEdgeTypeDijkstra(g, orig, false);
-
-    // need to save this
-    // AGORA QUERO GUARDAR ISTO
-
-    for(parkingVertex<T>& v : parkingVertices) {
-        v.drivingDistance = v.vertex->getDist();
-    }
-
-    // Djikstra that starts at dest and only traverses walking edges
-    // This gives us the possible solution, since all edges are bidirectional
-    specificEdgeTypeDijkstra(g, dest, true);
-
-    for(parkingVertex<T>& v : parkingVertices) {
-        v.walkingDistance = v.vertex->getDist();
-    }
-
-    parkingVertex<T>* bestParking = nullptr;
-
-    for(const parkingVertex<T>& v : parkingVertices) {
-        if(v.walkingDistance > maxWalk) {
-            continue;
-        }
-        else if(bestParking == nullptr || relaxParking(v, bestParking)) {
-            bestParking = &v;
-        }
-    }
-
-    if(bestParking == nullptr) {
-        // THEN THERE IS NO OTHER BEST PARK AND WE MUST DO THE OTHER ALGO
-        // WE MUST RESET THE AVOIDS
-        g->resetShouldBeAvoided();
-        // after this, i want to see the one
-
-        // calculate the first and second to first ways
-
-        specificEdgeTypeDijkstra(g, orig, false);
-
-        list<Edge<T> *> path = getPath(g, orig->getInfo, bestParking);
-
-        specificEdgeTypeDijkstra(g, dest, true);
-
-        list<Edge<T> *> path2 = getPath(g, dest->getInfo(), bestParking);
-
-    }
-
     else {
-        // calculate the djikstra dn get that vertex
+        // every node and edge will be set to false
+        g->resetShouldBeAvoided(false);
 
-        specificEdgeTypeDijkstra(g, orig, false);
+        specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
 
-        list<Edge<T> *> path = getPath(g, orig->getInfo, bestParking);
+        list<Edge<T> *> paths = getPath(g, orig, dest);
 
-        specificEdgeTypeDijkstra(g, dest, true);
+        // Now that we have the best that goes against the rules,
+        // we need the second best
+        // time to call for yenAlgorithm()
 
-        list<Edge<T> *> path2 = getPath(g, dest->getInfo(), bestParking);
+        yenAlgorithm(g, paths, maxWalk, bestParking);
 
-        path.splice(path.end(), path2);
+        // AT THE END OF THIS I WILL KNOW THE BEST PARKING
+        // SO I WILL ONLY NEED TO RECALL FOR THE GET PATH METHOD
+        // I WANNA USE THE DJIKSTRA FOR THAT PARKING SO THAT I CAN THEN GET THE PATH
+
+        specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
+
+        list<Edge<T> *> answerPath = getPath(g, orig, dest);
 
     }
 
@@ -102,19 +62,33 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
 
 // bestPath will be the kth path found until now (2nd best path that does not interfere with the best path (1st))
 //
+
 template<class T>
-void yenAlgorithm(Graph<T>* g, list<Edge<T> *> paths, parkingVertex<T>* bestParking, const double& maxWalk) {
+void yenAlgorithm(Graph<T>* g, list<Edge<T> *> paths, const double& maxWalk, parkingVertex<T>* bestParking) {
 
     // So i will want to avoid the curr edge and perform a djikstra
     // then change the bestParking vertex if there is a better solution :)
 
+    g->reset();
+
+    if(paths.empty()) {
+        return;
+    }
+
     parkingVertex<T>* currParking = bestParking;
+
+    Vertex<T> * origInfo = (*paths.begin())->getOrig()->getInfo();
+
+    Vertex<T> * destInfo = (*paths.rbegin())->getDest()->getInfo();
 
     for(Edge<T> *path : paths) {
 
         path->setShouldBeAvoided(true);
 
         // CALL FOR THE DJIKSTRA METHOD THAT WILL ALREADY GET THE BEST PARKING VERTEX AND WILL RETURN IT
+        // I WILL HAVE TO CALL IT WITH THE CURRPARKING
+
+        specificEdgeTypeParkingDijkstra(g, origInfo, destInfo, maxWalk, currParking);
 
         if(relaxParking(currParking, bestParking)) {
             bestParking = currParking;

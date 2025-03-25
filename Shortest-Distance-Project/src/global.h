@@ -29,10 +29,9 @@ struct parkingVertex {
 };
 
 template <class T>
-bool relaxParking(parkingVertex<T>* curr, parkingVertex<T>* best) { // d[u] + w(u,v) < d[v]
+bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) { // d[u] + w(u,v) < d[v]
     return curr->drivingDistance + curr->walkingDistance < best->drivingDistance + best->walkingDistance;
 }
-
 
 template <class T>
 bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
@@ -72,6 +71,59 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
             }
         }
     }
+}
+
+// This method will find the best parking spot, and will call on the previous djikstra method
+template<class T>
+void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end, const double& maxWalk, parkingVertex<T>* bestParking) {
+
+    g->reset();
+
+    std::list<parkingVertex<T>> parkingVertices;
+
+    Vertex<T> * orig = g->findVertex(origin);
+
+    Vertex<T> * dest = g->findVertex(end);
+
+    if(!orig || !dest) return;
+
+    for(Vertex<T>* v : g->getVertices()) {
+        if(v->getIsParking()) {
+            parkingVertices.push_back({v, INF, INF});
+        }
+    }
+
+    T originInfo = orig->getInfo();
+
+    // Dijkstra that starts at orig and only traverses driving edges
+    specificEdgeTypeDijkstra(g, orig, false);
+
+    // need to save this
+    // AGORA QUERO GUARDAR ISTO
+
+    for(parkingVertex<T>& v : parkingVertices) {
+        v.drivingDistance = v.vertex->getDist();
+    }
+
+    g->reset();
+
+    // Djikstra that starts at dest and only traverses walking edges
+    // This gives us the possible solution, since all edges are bidirectional
+    specificEdgeTypeDijkstra(g, dest, true);
+
+    for(parkingVertex<T>& v : parkingVertices) {
+        v.walkingDistance = v.vertex->getDist();
+    }
+
+    for(const parkingVertex<T>& v : parkingVertices) {
+        if(v.walkingDistance > maxWalk) {
+            continue;
+        }
+        else if(bestParking == nullptr || relaxParking(&v, bestParking)) {
+            bestParking = &v;
+        }
+    }
+
 }
 
 // template <class T>
