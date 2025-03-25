@@ -59,7 +59,6 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin) {
             Vertex<T> *dest = edge->getDest();
 
             if (!edge->getShouldBeAvoided() && !dest->getShouldBeAvoided() && !dest->isVisited() && relax(edge)) {
-
                 dest->setDist(edge->getWeight() + vertex->getDist());
                 dest->setPath(edge);
                 q.decreaseKey(dest);

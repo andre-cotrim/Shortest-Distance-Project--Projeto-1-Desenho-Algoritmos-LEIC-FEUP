@@ -1,7 +1,6 @@
-
-
+#ifndef TERMINAL
+#define TERMINAL
 #include <iostream>
-#include <vector>
 #include <fstream>
 #include <sstream>
 #include "../data_structures/Graph.h"
@@ -15,9 +14,8 @@ struct readEdges{
 template <class T>
 void parseDriving(Graph<T> *g){
     string nodesLine;
-    Vertex<T> avoidNode;
+    Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
     int includeNode;
-    Vertex<T> avoidEdgeOrig, avoidEdgeDest;
 
     cout << "AvoidNodes: ";
     getline(cin, nodesLine);
@@ -34,9 +32,9 @@ void parseDriving(Graph<T> *g){
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
     while (parseAvoidSegments >> ignore >> origin >> ignore >> dest >>ignore) {
-        avoidEdgeOrig = g->findVertex(origin);
-        avoidEdgeDest = g->findVertex(dest);
-        for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+        avoidEdgeOrig = g->findVertex(stoi(origin));
+        avoidEdgeDest = g->findVertex(stoi(dest));
+        for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
             if (edge->getDest()==avoidEdgeDest) {
                 edge->setShouldBeAvoided(true);
                 edge->getReverse()->setShouldBeAvoided(true);
@@ -52,13 +50,13 @@ template <class T>
 void parseDrivingWalking(Graph<T> *g){
     int maxTimeWalk;
     string nodesLine;
-    Vertex<T> avoidNode;
-    Vertex<T> avoidEdgeOrig;
-    Vertex<T> avoidEdgeDest;
+    Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
 
+    cout<<"Menu Interface"<< endl;
     cout << "MaxTimeWalking: ";
     cin >> maxTimeWalk;
 
+    cout<<"Menu Interface"<< endl;
     cout << "AvoidNodes: ";
     getline(cin, nodesLine);
     stringstream parseAvoidNodes(nodesLine);
@@ -68,15 +66,16 @@ void parseDrivingWalking(Graph<T> *g){
         avoidNode->setShouldBeAvoided(true);
     }
 
+    cout<<"Menu Interface"<< endl;
     cout << "AvoidSegments: ";
 
     getline(cin, nodesLine);
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
     while (parseAvoidNodes >> ignore >> origin >> ignore >> dest >>ignore) {
-        avoidEdgeOrig = g->findVertex(origin);
-        avoidEdgeDest = g->findVertex(dest);
-        for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+        avoidEdgeOrig = g->findVertex(stoi(origin));
+        avoidEdgeDest = g->findVertex(stoi(dest));
+        for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
             if (edge->getDest()==avoidEdgeDest) {
                 edge->setShouldBeAvoided(true);
                 edge->getReverse()->setShouldBeAvoided(true);
@@ -90,10 +89,9 @@ template <class T>
 bool batchmode(Graph<T> *g) {
     string routePlaning, filepath,option,mode,ignore;
     int source,destination,pos,includeNode, maxWalkTime, avoidNode, nodeOrigin, nodeDest;
-    Vertex<T> avoidEdgeOrig, avoidEdgeDest;
+    Vertex<T> *avoidEdgeOrig, *avoidEdgeDest;
     bool firstRead=true;
-
-    Vertex<T> avoidVertex;
+    Vertex<T> *avoidVertex;
     bool firstReading=true;
     cout<<"Menu Interface"<< endl;
     cout << "Filepath: ";
@@ -105,10 +103,10 @@ bool batchmode(Graph<T> *g) {
     cout << "3. Environmentally-Friendly Route Planning"<< endl;
     cin >> routePlaning;
 
-    ifstream inputFile(filepath);
-    if (!inputFile.is_open()) return false;
+    ifstream inputFile("../input/"+filepath);
+
+    if (!inputFile.is_open()) return -1;
     string line;
-    getline(inputFile, line);
     //tenho que fazer parar e chamar funçao para calcular
     if (routePlaning=="1") {
         //em vez de fazer em while, fazer seguido
@@ -120,13 +118,15 @@ bool batchmode(Graph<T> *g) {
             }else if (option=="Destination") {
                 destination= stoi(line.substr(pos+1));
             }else if (option=="Mode" && !firstRead) {
-                //chamar a funçao para calcular
+                driving(g,source,destination);
             }else if (option=="Mode" && firstRead){
                 firstRead=false;
             }
         }
+        driving(g,source,destination);
     }if (routePlaning=="2"){
         while(getline(inputFile, line)) {
+            cout<<"Menu Interface"<< endl;
             pos = line.find(":");
             option= line.substr(0,pos);
             if (option=="Source") {
@@ -134,7 +134,7 @@ bool batchmode(Graph<T> *g) {
             }else if (option=="Destination") {
                 destination= stoi(line.substr(pos+1));
             }else if (option=="Mode" && !firstRead) {
-                //chamar a funçao para calcular
+                //chamar driving-walking
             }else if (option=="Mode" && firstRead){
                 firstRead=false;
             }else if (option=="AvoidNodes") {
@@ -151,7 +151,7 @@ bool batchmode(Graph<T> *g) {
                 while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
                     avoidEdgeOrig = g->findVertex(nodeOrigin);
                     avoidEdgeDest = g->findVertex(nodeDest);
-                    for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+                    for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
                         if (edge->getDest()==avoidEdgeDest) {
                             edge->setShouldBeAvoided(true);
                             edge->getReverse()->setShouldBeAvoided(true);
@@ -165,6 +165,7 @@ bool batchmode(Graph<T> *g) {
         }
     }else if (routePlaning=="3") {
         while(getline(inputFile, line)) {
+            cout<<"Menu Interface"<< endl;
             pos = line.find(":");
             option= line.substr(0,pos);
             if (option=="Source") {
@@ -192,7 +193,7 @@ bool batchmode(Graph<T> *g) {
                 while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
                     avoidEdgeOrig = g->findVertex(nodeOrigin);
                     avoidEdgeDest = g->findVertex(nodeDest);
-                    for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+                    for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
                         if (edge->getDest()==avoidEdgeDest) {
                             edge->setShouldBeAvoided(true);
                             edge->getReverse()->setShouldBeAvoided(true);
@@ -206,7 +207,6 @@ bool batchmode(Graph<T> *g) {
 }
 template <class T>
 void inputMode(Graph<T> *g) {
-
     string routePlaning,mode;
     int source;
     int destination;
@@ -218,7 +218,9 @@ void inputMode(Graph<T> *g) {
     cin >> routePlaning;
 
     cout<<"Menu Interface"<< endl;
-    cout << "Mode: (driving or driving-walking)";
+    cout << "Mode:";
+    cout << "1.Driving";
+    cout << "2.Driving-walking";
     cin >> mode;
     cout<<"Menu Interface"<< endl;
     cout << "Source ";
@@ -227,9 +229,9 @@ void inputMode(Graph<T> *g) {
     cout << "Destination ";
     cin >> destination;
 
-    if (mode == "driving") {
+    if (mode == "1") {
         parseDriving(g);
-    }else if (mode == "driving-walking") {
+    }else if (mode == "2") {
         parseDrivingWalking(g);
     }else{
         cout << "Invalid option";
@@ -249,3 +251,4 @@ void terminal(Graph<T> *g){
     else inputMode(g);
  } //falta restrições, funçoes de controlo e frases;
 
+#endif

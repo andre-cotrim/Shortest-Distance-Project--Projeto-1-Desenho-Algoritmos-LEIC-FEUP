@@ -5,37 +5,36 @@
 #include "../data_structures/Graph.h"
 #include "global.h"
 #include "parse.h"
+#include "terminal.h"
 
 template<class T>
 bool driving(Graph<T> * g, const T& origin, const T& dest){
 
-    int countedje = 0;
-
-    for (Vertex<T>* v : g->getVertexSet()) {
-        for (Edge<T>* e : v->getAdj()) countedje++;
-    }
-    std::cout << "edges count" << countedje << std::endl;
+    /*for (Vertex<T>* v : g->getVertexSet()) {
+       cout << v->getInfo() << " " << v->getPath() << " " << v->getDrivingDist() << endl;
+    }*/
 
     specificEdgeTypeDijkstra(g, origin);
+    cout << "Source:" << origin << endl;
+    cout << "Destination:"<<dest<< endl;
 
-    Vertex<T> * seeing = g->findVertex(dest);
-    if (seeing == nullptr) std::cout << "not valid end" << std::endl;
-    else {
-        std::cout << "seeing is valid" << std::endl;
-        std::cout << seeing->getInfo() << '-';
-        for (int i = 0; i < 2; i++) {
-            std::cout << seeing->getInfo() << '-';
-            if (seeing->getPath() == nullptr) std::cout << "no pad forward";
-            else seeing = seeing->getPath()->getOrig();
-        }
+    Vertex<T> *node=g->findVertex(dest);
+    int time= node->getDist();
+    cout<<"Best Driving Route:";
+    while (node->getInfo()!=origin) {
+        cout << node->getInfo() << " ";
+        node = node->getPath()->getOrig();
     }
-    return true;
+    cout <<"("<< time <<")"<< endl;
+    //se for none o fim, nao ha path
+    //meter numa stack e inverter
 }
 
+//main function
 int main() {
     Graph<int> myGraph;
-    std::string vertexFiles = "../graph_data/Locations.csv";
-    std::string edgesFile = "../graph_data/Distances.csv";
+    std::string vertexFiles = "../graph_data/testingLocations.csv";
+    std::string edgesFile = "../graph_data/testingDistances.csv";
     parse(&myGraph, vertexFiles, edgesFile);
-    driving(&myGraph, 577, 374);
+    terminal(&myGraph);
 }
