@@ -377,7 +377,7 @@ void Vertex<T>::setDist(double dist) {
 }
 
 template <class T>
-Edge<T> *Vertex<T>::getPath() const {
+Edge<T> * Vertex<T>::getPath() const {
     return edgePath;
 }
 
@@ -733,7 +733,10 @@ void Graph<T>::resetShouldBeAvoided() {
 template <class T>
 void Graph<T>::setCurrSeeingWalking(bool currSeeingWalking) {
     for(Vertex<T>* v : this->getVertexSet()) {
-        v->setSeeingWalking(currSeeingWalking);
+        v->setCurrSeeingWalking(currSeeingWalking);
+        for(Edge<T>* e : v->getAdj()) {
+            e->setCurrSeeingWalking(currSeeingWalking);
+        }
     }
 }
 

@@ -3,26 +3,100 @@
 
 #include <climits>
 #include <list>
+#include <vector>
 #include "global.h"
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
 
 using namespace std;
 
+// template<class T>
+// struct parkingVertex {
+//     Vertex<T>* vertex;
+//     double drivingDistance;
+//     double walkingDistance;
+// };
+
 template<class T>
-void drivingWalking(Graph<T>* g, const T& orig, const T& dest) {
+void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& maxWalk) {
 
-    // Djikstra that starts at orig and only traverses driving edges
-    specificEdgeTypeDijkstra(g, orig, false);
+    parkingVertex<T>* bestParking;
 
-    // Djikstra that starts at dest and only traverses walking edges
-    // This gives us the possible solution, since all edges are bidirectional
-    specificEdgeTypeDijkstra(g, dest, true);
+    specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
+
+    // If, then i wanna get this value and return it
+    // i wanna get this path
+    if(bestParking != nullptr) {
+    }
+    else {
+        // every node and edge will be set to false
+        g->resetShouldBeAvoided(false);
+
+        specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
+
+        list<Edge<T> *> paths = getPath(g, orig, dest);
+
+        // Now that we have the best that goes against the rules,
+        // we need the second best
+        // time to call for yenAlgorithm()
+
+        yenAlgorithm(g, paths, maxWalk, bestParking);
+
+        // AT THE END OF THIS I WILL KNOW THE BEST PARKING
+        // SO I WILL ONLY NEED TO RECALL FOR THE GET PATH METHOD
+        // I WANNA USE THE DJIKSTRA FOR THAT PARKING SO THAT I CAN THEN GET THE PATH
+
+        specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
+
+        list<Edge<T> *> answerPath = getPath(g, orig, dest);
+
+    }
+
+    // need to check this with what was saved before
 
     // Now i will want to do 2 getPaths(), where in the last dijkstra with the negative nodes
     // i want to get the inverse Path (reverse Edge)
 
-    getPath(g, orig, dest);
+    // Now i should search to get the dists
+}
+
+// bestPath will be the kth path found until now (2nd best path that does not interfere with the best path (1st))
+//
+
+template<class T>
+void yenAlgorithm(Graph<T>* g, list<Edge<T> *> paths, const double& maxWalk, parkingVertex<T>* bestParking) {
+
+    // So i will want to avoid the curr edge and perform a djikstra
+    // then change the bestParking vertex if there is a better solution :)
+
+    g->reset();
+
+    if(paths.empty()) {
+        return;
+    }
+
+    parkingVertex<T>* currParking = bestParking;
+
+    Vertex<T> * origInfo = (*paths.begin())->getOrig()->getInfo();
+
+    Vertex<T> * destInfo = (*paths.rbegin())->getDest()->getInfo();
+
+    for(Edge<T> *path : paths) {
+
+        path->setShouldBeAvoided(true);
+
+        // CALL FOR THE DJIKSTRA METHOD THAT WILL ALREADY GET THE BEST PARKING VERTEX AND WILL RETURN IT
+        // I WILL HAVE TO CALL IT WITH THE CURRPARKING
+
+        specificEdgeTypeParkingDijkstra(g, origInfo, destInfo, maxWalk, currParking);
+
+        if(relaxParking(currParking, bestParking)) {
+            bestParking = currParking;
+        }
+
+        path->setShouldBeAvoided(false);
+    }
+
 }
 
 /// TESTS ///

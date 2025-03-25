@@ -13,15 +13,6 @@
 #include <algorithm>
 #include <list>
 
-template <class T>
-bool relax(Edge<T> *edge);
-
-template <class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin);
-
-template <class T>
-static std::vector<T> getPath(Graph<T> * g, const T &origin, const T &dest);
-
 // TESTS
 
 // template <class T>
@@ -30,15 +21,29 @@ static std::vector<T> getPath(Graph<T> * g, const T &origin, const T &dest);
 // template <class T>
 // static void checkSinglePath(std::vector<T> path, std::string expected);
 
+template<class T>
+struct parkingVertex {
+    Vertex<T>* vertex;
+    double drivingDistance;
+    double walkingDistance;
+};
+
+template <class T>
+bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) { // d[u] + w(u,v) < d[v]
+    return curr->drivingDistance + curr->walkingDistance < best->drivingDistance + best->walkingDistance;
+}
+
 template <class T>
 bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
     return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
 }
 
 template<class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin) {
+void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSeeingWalking) {
 
     g->reset();
+
+    g->setCurrSeeingWalking(currSeeingWalking);
 
     MutablePriorityQueue<Vertex<T>> q;
 
@@ -65,6 +70,59 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin) {
             }
         }
     }
+}
+
+// This method will find the best parking spot, and will call on the previous djikstra method
+template<class T>
+void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end, const double& maxWalk, parkingVertex<T>* bestParking) {
+
+    g->reset();
+
+    std::list<parkingVertex<T>> parkingVertices;
+
+    Vertex<T> * orig = g->findVertex(origin);
+
+    Vertex<T> * dest = g->findVertex(end);
+
+    if(!orig || !dest) return;
+
+    for(Vertex<T>* v : g->getVertices()) {
+        if(v->getIsParking()) {
+            parkingVertices.push_back({v, INF, INF});
+        }
+    }
+
+    T originInfo = orig->getInfo();
+
+    // Dijkstra that starts at orig and only traverses driving edges
+    specificEdgeTypeDijkstra(g, orig, false);
+
+    // need to save this
+    // AGORA QUERO GUARDAR ISTO
+
+    for(parkingVertex<T>& v : parkingVertices) {
+        v.drivingDistance = v.vertex->getDist();
+    }
+
+    g->reset();
+
+    // Djikstra that starts at dest and only traverses walking edges
+    // This gives us the possible solution, since all edges are bidirectional
+    specificEdgeTypeDijkstra(g, dest, true);
+
+    for(parkingVertex<T>& v : parkingVertices) {
+        v.walkingDistance = v.vertex->getDist();
+    }
+
+    for(const parkingVertex<T>& v : parkingVertices) {
+        if(v.walkingDistance > maxWalk) {
+            continue;
+        }
+        else if(bestParking == nullptr || relaxParking(&v, bestParking)) {
+            bestParking = &v;
+        }
+    }
+
 }
 
 // template <class T>
@@ -94,21 +152,21 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin) {
 // }
 
 template <class T>
-std::vector<T> getPath(Graph<T> * g, const T &origin, const T &dest) {
+std::list<Edge<T> *>& getPath(Graph<T> * g, const T &origin, const T &dest) {
 
-    std::list<T> res;
+    std::list<Edge<T> *> res;
     Vertex<T> *vertex = g->findVertex(dest);
 
-    Vertex<T>* orig = g->findVertex(origin);
+    Vertex<T> * orig = g->findVertex(origin);
 
     while (vertex != orig){
-        res.push_front(vertex->getInfo());
+        res.push_front(vertex->getPath());
         vertex = vertex->getPath()->getOrig();
     }
 
-    res.push_front(vertex->getInfo());
+    // res.push_front(vertex->getInfo());
 
-    return std::vector<T>(res.begin(), res.end());
+    return res;
 }
 
 // template <class T>

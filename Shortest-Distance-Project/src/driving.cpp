@@ -14,7 +14,8 @@ bool driving(Graph<T> * g, const T& origin, const T& dest){
        cout << v->getInfo() << " " << v->getPath() << " " << v->getDrivingDist() << endl;
     }*/
 
-    specificEdgeTypeDijkstra(g, origin);
+
+    specificEdgeTypeDijkstra(g, origin, false);
     cout << "Source:" << origin << endl;
     cout << "Destination:"<<dest<< endl;
 
