@@ -10,12 +10,12 @@
 
 using namespace std;
 
-template<class T>
-struct parkingVertex {
-    Vertex<T>* vertex;
-    double drivingDistance;
-    double walkingDistance;
-};
+// template<class T>
+// struct parkingVertex {
+//     Vertex<T>* vertex;
+//     double drivingDistance;
+//     double walkingDistance;
+// };
 
 template<class T>
 void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& maxWalk) {
@@ -53,8 +53,9 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
     for(const parkingVertex<T>& v : parkingVertices) {
         if(v.walkingDistance > maxWalk) {
             continue;
-        }else if(bestParking == nullptr || bestParking->walkingDistance + bestParking->drivingDistance > v.walkingDistance + v.walkingDistance) {
-            *bestParking = v;
+        }
+        else if(bestParking == nullptr || relaxParking(v, bestParking)) {
+            bestParking = &v;
         }
     }
 
@@ -68,11 +69,11 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
 
         specificEdgeTypeDijkstra(g, orig, false);
 
-        list<T> path = getPath(g, orig->getInfo, bestParking);
+        list<Edge<T> *> path = getPath(g, orig->getInfo, bestParking);
 
         specificEdgeTypeDijkstra(g, dest, true);
 
-        list<T> path2 = getPath(g, dest->getInfo(), bestParking);
+        list<Edge<T> *> path2 = getPath(g, dest->getInfo(), bestParking);
 
     }
 
@@ -81,11 +82,11 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
 
         specificEdgeTypeDijkstra(g, orig, false);
 
-        list<T> path = getPath(g, orig->getInfo, bestParking);
+        list<Edge<T> *> path = getPath(g, orig->getInfo, bestParking);
 
         specificEdgeTypeDijkstra(g, dest, true);
 
-        list<T> path2 = getPath(g, dest->getInfo(), bestParking);
+        list<Edge<T> *> path2 = getPath(g, dest->getInfo(), bestParking);
 
         path.splice(path.end(), path2);
 
@@ -97,6 +98,31 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
     // i want to get the inverse Path (reverse Edge)
 
     // Now i should search to get the dists
+}
+
+// bestPath will be the kth path found until now (2nd best path that does not interfere with the best path (1st))
+//
+template<class T>
+void yenAlgorithm(Graph<T>* g, list<Edge<T> *> paths, parkingVertex<T>* bestParking, const double& maxWalk) {
+
+    // So i will want to avoid the curr edge and perform a djikstra
+    // then change the bestParking vertex if there is a better solution :)
+
+    parkingVertex<T>* currParking = bestParking;
+
+    for(Edge<T> *path : paths) {
+
+        path->setShouldBeAvoided(true);
+
+        // CALL FOR THE DJIKSTRA METHOD THAT WILL ALREADY GET THE BEST PARKING VERTEX AND WILL RETURN IT
+
+        if(relaxParking(currParking, bestParking)) {
+            bestParking = currParking;
+        }
+
+        path->setShouldBeAvoided(false);
+    }
+
 }
 
 /// TESTS ///

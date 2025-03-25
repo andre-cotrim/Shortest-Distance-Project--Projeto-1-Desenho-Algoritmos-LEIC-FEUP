@@ -21,6 +21,19 @@
 // template <class T>
 // static void checkSinglePath(std::vector<T> path, std::string expected);
 
+template<class T>
+struct parkingVertex {
+    Vertex<T>* vertex;
+    double drivingDistance;
+    double walkingDistance;
+};
+
+template <class T>
+bool relaxParking(parkingVertex<T>* curr, parkingVertex<T>* best) { // d[u] + w(u,v) < d[v]
+    return curr->drivingDistance + curr->walkingDistance < best->drivingDistance + best->walkingDistance;
+}
+
+
 template <class T>
 bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
     return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
@@ -88,9 +101,9 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
 // }
 
 template <class T>
-std::vector< Edge<T>* >& getPath(Graph<T> * g, const T &origin, const T &dest) {
+std::list<Edge<T> *>& getPath(Graph<T> * g, const T &origin, const T &dest) {
 
-    std::list<Edge<T>* > res;
+    std::list<Edge<T> *> res;
     Vertex<T> *vertex = g->findVertex(dest);
 
     Vertex<T> * orig = g->findVertex(origin);
@@ -102,7 +115,7 @@ std::vector< Edge<T>* >& getPath(Graph<T> * g, const T &origin, const T &dest) {
 
     // res.push_front(vertex->getInfo());
 
-    return std::vector<T>(res.begin(), res.end());
+    return res;
 }
 
 // template <class T>
