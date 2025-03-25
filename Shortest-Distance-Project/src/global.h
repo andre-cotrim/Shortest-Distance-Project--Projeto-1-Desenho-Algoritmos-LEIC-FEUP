@@ -169,6 +169,52 @@ std::list<Edge<T> *>& getPath(Graph<T> * g, const T &origin, const T &dest) {
     return res;
 }
 
+// STILL NEED TO FIX SOME BUGS RELATED TO THE EDGES ORDER
+// HAD TO USE THIS OPPOSITE / WEIRD ORDER SO THAT IN THE END THE EDGES ARE ORDERED
+template <class T>
+std::list<Edge<T> *>& dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isDriving) {
+
+    g->reset();
+
+    std::list<Edge<T> *> res;
+
+    Vertex<T> *vertex = g->findVertex(dest);
+
+    Vertex<T> * orig = g->findVertex(include);
+
+    if(!orig || !vertex) {
+        return res;
+    }
+
+    specificEdgeTypeDijkstra(g, origin, !isDriving);
+
+    while (vertex != orig){
+        res.push_front(vertex->getPath());
+        vertex = vertex->getPath()->getOrig();
+    }
+
+    g->reset();
+
+    // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
+    // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
+    specificEdgeTypeDijkstra(g, orig, false);
+
+    orig = g->findVertex(orig);
+
+    vertex = g->findVertex(include);
+
+    if(!orig || !vertex) {
+        return res;
+    }
+
+    while (vertex != orig){
+        res.push_front(vertex->getPath());
+        vertex = vertex->getPath()->getOrig();
+    }
+
+    return res;
+}
+
 // template <class T>
 // static void checkAllPaths(Graph<T> &g, std::string expected) {
 //     std::stringstream ss;
