@@ -12,18 +12,20 @@ struct readEdges{
     int dest;
 };
 
-void parseDriving() {
+template <class T>
+void parseDriving(Graph<T> *g){
     string nodesLine;
-    vector<int> avoidNodes;
-    vector<readEdges> avoidSegments;
+    Vertex<T> avoidNode;
     int includeNode;
+    Vertex<T> avoidEdgeOrig, avoidEdgeDest;
 
     cout << "AvoidNodes: ";
     getline(cin, nodesLine);
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
     while (std::getline(parseAvoidNodes, nodes, ',')) {
-        avoidNodes.push_back(stoi(nodes));
+        avoidNode = g->findVertex(stoi(nodes));
+        avoidNode->setShouldBeAvoided(true);
     }
 
     cout << "AvoidSegments: ";
@@ -31,19 +33,28 @@ void parseDriving() {
     getline(cin, nodesLine);
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
-    while (parseAvoidNodes >> ignore >> origin >> ignore >> dest >>ignore) {
-        avoidSegments.push_back({stoi(origin),stoi(dest)});
+    while (parseAvoidSegments >> ignore >> origin >> ignore >> dest >>ignore) {
+        avoidEdgeOrig = g->findVertex(origin);
+        avoidEdgeDest = g->findVertex(dest);
+        for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+            if (edge->getDest()==avoidEdgeDest) {
+                edge->setShouldBeAvoided(true);
+                edge->getReverse()->setShouldBeAvoided(true);
+            }
+        }
     }
 
-    cout << "IncludeNone: ";
+    cout << "IncludeNode: ";
     cin >> includeNode;
 }
 
-void parseDrivingWalking() {
+template <class T>
+void parseDrivingWalking(Graph<T> *g){
     int maxTimeWalk;
     string nodesLine;
-    vector<int> avoidNodes;
-    vector<readEdges> avoidSegments;
+    Vertex<T> avoidNode;
+    Vertex<T> avoidEdgeOrig;
+    Vertex<T> avoidEdgeDest;
 
     cout << "MaxTimeWalking: ";
     cin >> maxTimeWalk;
@@ -53,7 +64,8 @@ void parseDrivingWalking() {
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
     while (std::getline(parseAvoidNodes, nodes, ',')) {
-        avoidNodes.push_back(stoi(nodes));
+        avoidNode = g->findVertex(stoi(nodes));
+        avoidNode->setShouldBeAvoided(true);
     }
 
     cout << "AvoidSegments: ";
@@ -62,38 +74,178 @@ void parseDrivingWalking() {
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
     while (parseAvoidNodes >> ignore >> origin >> ignore >> dest >>ignore) {
-        avoidSegments.push_back({stoi(origin),stoi(dest)});
+        avoidEdgeOrig = g->findVertex(origin);
+        avoidEdgeDest = g->findVertex(dest);
+        for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+            if (edge->getDest()==avoidEdgeDest) {
+                edge->setShouldBeAvoided(true);
+                edge->getReverse()->setShouldBeAvoided(true);
+            }
+        }
     }
 }
 
-void terminal(){
-    string routePlaning;
-    string mode;
-    int source;
-    int destination;
-    cout << "(Independent or Restricted)" << endl;
+//dividir em funçoes e adicionar user interface em todos e numeros em todos
+template <class T>
+bool batchmode(Graph<T> *g) {
+    string routePlaning, filepath,option,mode,ignore;
+    int source,destination,pos,includeNode, maxWalkTime, avoidNode, nodeOrigin, nodeDest;
+    Vertex<T> avoidEdgeOrig, avoidEdgeDest;
+    bool firstRead=true;
+
+    Vertex<T> avoidVertex;
+    bool firstReading=true;
+    cout<<"Menu Interface"<< endl;
+    cout << "Filepath: ";
+    cin >> filepath;
+
+    cout<<"Menu Interface"<< endl;
+    cout << "1. Independent Route Planning" << endl;
+    cout <<"2. Restricted Route Planning"<< endl;
+    cout << "3. Environmentally-Friendly Route Planning"<< endl;
     cin >> routePlaning;
 
-    cout << "Mode: ";
+    ifstream inputFile(filepath);
+    if (!inputFile.is_open()) return false;
+    string line;
+    getline(inputFile, line);
+    //tenho que fazer parar e chamar funçao para calcular
+    if (routePlaning=="1") {
+        //em vez de fazer em while, fazer seguido
+        while(getline(inputFile, line)) {
+            pos = line.find(":");
+            option= line.substr(0,pos);
+            if (option=="Source") {
+                source= stoi(line.substr(pos+1));
+            }else if (option=="Destination") {
+                destination= stoi(line.substr(pos+1));
+            }else if (option=="Mode" && !firstRead) {
+                //chamar a funçao para calcular
+            }else if (option=="Mode" && firstRead){
+                firstRead=false;
+            }
+        }
+    }if (routePlaning=="2"){
+        while(getline(inputFile, line)) {
+            pos = line.find(":");
+            option= line.substr(0,pos);
+            if (option=="Source") {
+                source= stoi(line.substr(pos+1));
+            }else if (option=="Destination") {
+                destination= stoi(line.substr(pos+1));
+            }else if (option=="Mode" && !firstRead) {
+                //chamar a funçao para calcular
+            }else if (option=="Mode" && firstRead){
+                firstRead=false;
+            }else if (option=="AvoidNodes") {
+                pos = line.find(":");
+                stringstream ss(line);
+                string node;
+                while (getline(ss, node, ',')) {
+                    avoidNode = stoi(node);
+                    avoidVertex = g->findVertex(avoidNode);
+                    avoidVertex->setShouldBeAvoided(true);
+                }
+            }else if (option=="AvoidSegments") {
+                stringstream ss(line);
+                while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
+                    avoidEdgeOrig = g->findVertex(nodeOrigin);
+                    avoidEdgeDest = g->findVertex(nodeDest);
+                    for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+                        if (edge->getDest()==avoidEdgeDest) {
+                            edge->setShouldBeAvoided(true);
+                            edge->getReverse()->setShouldBeAvoided(true);
+                        }
+                    }
+                }
+            }else if(option=="IncludeNode") {
+                pos = line.find(":");
+                includeNode= stoi(line.substr(pos+1));
+            }
+        }
+    }else if (routePlaning=="3") {
+        while(getline(inputFile, line)) {
+            pos = line.find(":");
+            option= line.substr(0,pos);
+            if (option=="Source") {
+                source= stoi(line.substr(pos+1));
+            }else if (option=="Destination") {
+                destination= stoi(line.substr(pos+1));
+            }else if (option=="Mode" && !firstRead) {
+                //chamar a funçao para calcular
+            }else if (option=="Mode" && firstRead){
+                firstRead=false;
+            }else if (option=="MaxWalkTime") {
+                pos = line.find(":");
+                maxWalkTime= stoi(line.substr(pos+1));
+            }else if (option=="AvoidNodes") {
+                pos = line.find(":");
+                stringstream ss(line);
+                string node;
+                while (getline(ss, node, ',')) {
+                    avoidNode = stoi(node);
+                    avoidVertex = g->findVertex(avoidNode);
+                    avoidVertex->setShouldBeAvoided(true);
+                }
+            }else if (option=="AvoidSegments") {
+                stringstream ss(line);
+                while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
+                    avoidEdgeOrig = g->findVertex(nodeOrigin);
+                    avoidEdgeDest = g->findVertex(nodeDest);
+                    for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+                        if (edge->getDest()==avoidEdgeDest) {
+                            edge->setShouldBeAvoided(true);
+                            edge->getReverse()->setShouldBeAvoided(true);
+                        }
+                    }
+                }
+            }
+    }
+    }
+    inputFile.close();
+}
+template <class T>
+void inputMode(Graph<T> *g) {
+
+    string routePlaning,mode;
+    int source;
+    int destination;
+
+    cout<<"Menu Interface"<< endl;
+    cout << "1. Independent Route Planning" << endl;
+    cout <<"2. Restricted Route Planning"<< endl;
+    cout << "3. Environmentally-Friendly Route Planning"<< endl;
+    cin >> routePlaning;
+
+    cout<<"Menu Interface"<< endl;
+    cout << "Mode: (driving or driving-walking)";
     cin >> mode;
+    cout<<"Menu Interface"<< endl;
     cout << "Source ";
     cin >> source;
+    cout<<"Menu Interface"<< endl;
     cout << "Destination ";
     cin >> destination;
 
     if (mode == "driving") {
-        parseDriving();
+        parseDriving(g);
     }else if (mode == "driving-walking") {
-        parseDrivingWalking();
+        parseDrivingWalking(g);
     }else{
         cout << "Invalid option";
-     }
+    }
 
+}
+//melhorar depois e restriçoes
+template <class T>
+void terminal(Graph<T> *g){
+    int terminalMode;
+
+    cout<<"Menu Interface"<< endl;
+    cout<<"1. Input mode"<< endl;
+    cout<<"2. Batch mode"<<endl;
+    cin >> terminalMode;
+    if (terminalMode==2) batchmode(g);
+    else inputMode(g);
  } //falta restrições, funçoes de controlo e frases;
 //fazer parsing de um ficheiro
-
-
-
-/*int main(){
-     terminal();
- }*/
