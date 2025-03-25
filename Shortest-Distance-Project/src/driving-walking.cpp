@@ -15,14 +15,20 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest) {
     // Djikstra that starts at orig and only traverses driving edges
     specificEdgeTypeDijkstra(g, orig, false);
 
+    // need to save this
+
     // Djikstra that starts at dest and only traverses walking edges
     // This gives us the possible solution, since all edges are bidirectional
     specificEdgeTypeDijkstra(g, dest, true);
+
+    // need to check this with what was saved before
 
     // Now i will want to do 2 getPaths(), where in the last dijkstra with the negative nodes
     // i want to get the inverse Path (reverse Edge)
 
     getPath(g, orig, dest);
+
+    // Now i should search to get the dists
 }
 
 /// TESTS ///

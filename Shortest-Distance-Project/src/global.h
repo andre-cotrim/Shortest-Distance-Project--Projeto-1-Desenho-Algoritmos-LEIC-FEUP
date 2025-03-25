@@ -13,15 +13,6 @@
 #include <algorithm>
 #include <list>
 
-template <class T>
-bool relax(Edge<T> *edge);
-
-template <class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin);
-
-template <class T>
-static std::vector<T> getPath(Graph<T> * g, const T &origin, const T &dest);
-
 // TESTS
 
 // template <class T>
@@ -36,9 +27,11 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
 }
 
 template<class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin) {
+void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSeeingWalking) {
 
     g->reset();
+
+    g->setCurrSeeingWalking(currSeeingWalking);
 
     MutablePriorityQueue<Vertex<T>> q;
 
@@ -95,19 +88,19 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin) {
 // }
 
 template <class T>
-std::vector<T> getPath(Graph<T> * g, const T &origin, const T &dest) {
+std::vector< Edge<T>* > getPath(Graph<T> * g, const T &origin, const T &dest) {
 
-    std::list<T> res;
+    std::list<Edge<T>* > res;
     Vertex<T> *vertex = g->findVertex(dest);
 
-    Vertex<T>* orig = g->findVertex(origin);
+    Vertex<T> * orig = g->findVertex(origin);
 
     while (vertex != orig){
-        res.push_front(vertex->getInfo());
+        res.push_front(vertex->getPath());
         vertex = vertex->getPath()->getOrig();
     }
 
-    res.push_front(vertex->getInfo());
+    // res.push_front(vertex->getInfo());
 
     return std::vector<T>(res.begin(), res.end());
 }
