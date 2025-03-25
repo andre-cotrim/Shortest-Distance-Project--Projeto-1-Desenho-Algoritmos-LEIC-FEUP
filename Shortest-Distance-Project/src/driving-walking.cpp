@@ -27,6 +27,7 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
     // If, then i wanna get this value and return it
     // i wanna get this path
     if(bestParking != nullptr) {
+        // THIS IS THE BEST PATH, WE WANT TO DISPLAY IT
     }
     else {
         // every node and edge will be set to false
