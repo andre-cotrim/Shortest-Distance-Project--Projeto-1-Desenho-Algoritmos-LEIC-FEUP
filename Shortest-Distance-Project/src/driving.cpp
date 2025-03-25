@@ -70,6 +70,35 @@ bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
     return true;
 }
 
+template <class T>
+bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T &dest) {
+    stack<int> res;
+    int nodeStack;
+    dijkstraIncludeVertex(g,origin,include,dest,true);//miguel
+    cout << "Source:" << origin << endl;
+    cout << "Destination:"<<dest<< endl;
+
+    Vertex<T> *node=g->findVertex(dest);
+    if (node->getDist()==INF) {
+        cout << "none" << endl;
+        return false;
+    }
+    int time= node->getDist();
+    cout<<"DistrictDrivingRoute:";
+    while (node->getInfo()!=origin) {
+        res.push( node->getInfo());
+        node = node->getPath()->getOrig();
+    }
+    cout << origin<<",";
+    while (res.size()>1) {
+        nodeStack = res.top();
+        cout << nodeStack << ",";
+        res.pop();
+        g->findVertex(nodeStack)->setShouldBeAvoided(true);
+    }
+    cout << res.top();
+    cout<< "(" << time <<")" << endl;
+}
 //main function
 int main() {
     Graph<int> myGraph;

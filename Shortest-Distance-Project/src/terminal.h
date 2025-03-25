@@ -181,7 +181,7 @@ bool batchmode(Graph<T> *g) {
                 pos = line.find(":");
                 includeNode= stoi(line.substr(pos+1));
                 //falta acabar aqui
-                driving(g,source,destination);
+                drivingRestricted(g,source,includeNode,destination);
             }
         }
     }else if (routePlaning=="3") {
