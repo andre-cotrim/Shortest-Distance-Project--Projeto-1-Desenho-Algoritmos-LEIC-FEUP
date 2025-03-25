@@ -84,37 +84,9 @@ void parseDrivingWalking(Graph<T> *g){
     }
 }
 
-//melhorar depois e restriçoes
-//rever tudo depois de considerar as 3
+//dividir em funçoes e adicionar user interface em todos e numeros em todos
 template <class T>
-void terminal(Graph<T> *g){
-    string routePlaning;
-    string mode;
-    int source;
-    int destination;
-    cout << "Independent or Restricted or Friendly" << endl;
-    cin >> routePlaning;
-
-    cout << "Mode: (driving or driving-walking)";
-    cin >> mode;
-    cout << "Source ";
-    cin >> source;
-    cout << "Destination ";
-    cin >> destination;
-
-    if (mode == "driving") {
-        parseDriving(g);
-    }else if (mode == "driving-walking") {
-        parseDrivingWalking(g);
-    }else{
-        cout << "Invalid option";
-     }
-
- } //falta restrições, funçoes de controlo e frases;
-//fazer parsing de um ficheiro
-
-template <class T>
-bool parsingReadingFiles(Graph<T> *g) {
+bool batchmode(Graph<T> *g) {
     string routePlaning, filepath,option,mode,ignore;
     int source,destination,pos,includeNode, maxWalkTime, avoidNode, nodeOrigin, nodeDest;
     Vertex<T> avoidEdgeOrig, avoidEdgeDest;
@@ -122,11 +94,14 @@ bool parsingReadingFiles(Graph<T> *g) {
 
     Vertex<T> avoidVertex;
     bool firstReading=true;
-
+    cout<<"Menu Interface"<< endl;
     cout << "Filepath: ";
     cin >> filepath;
 
-    cout << "Independent or Restricted or Friendly" << endl; //confirmar souto
+    cout<<"Menu Interface"<< endl;
+    cout << "1. Independent Route Planning" << endl;
+    cout <<"2. Restricted Route Planning"<< endl;
+    cout << "3. Environmentally-Friendly Route Planning"<< endl;
     cin >> routePlaning;
 
     ifstream inputFile(filepath);
@@ -134,7 +109,7 @@ bool parsingReadingFiles(Graph<T> *g) {
     string line;
     getline(inputFile, line);
     //tenho que fazer parar e chamar funçao para calcular
-    if (routePlaning=="Independent") {
+    if (routePlaning=="1") {
         //em vez de fazer em while, fazer seguido
         while(getline(inputFile, line)) {
             pos = line.find(":");
@@ -149,7 +124,7 @@ bool parsingReadingFiles(Graph<T> *g) {
                 firstRead=false;
             }
         }
-    }if (routePlaning=="Restricted"){
+    }if (routePlaning=="2"){
         while(getline(inputFile, line)) {
             pos = line.find(":");
             option= line.substr(0,pos);
@@ -187,7 +162,7 @@ bool parsingReadingFiles(Graph<T> *g) {
                 includeNode= stoi(line.substr(pos+1));
             }
         }
-    }else if (routePlaning=="Friendly") {
+    }else if (routePlaning=="3") {
         while(getline(inputFile, line)) {
             pos = line.find(":");
             option= line.substr(0,pos);
@@ -228,4 +203,50 @@ bool parsingReadingFiles(Graph<T> *g) {
     }
     inputFile.close();
 }
+template <class T>
+void inputMode(Graph<T> *g) {
+
+    string routePlaning,mode;
+    int source;
+    int destination;
+
+    cout<<"Menu Interface"<< endl;
+    cout << "1. Independent Route Planning" << endl;
+    cout <<"2. Restricted Route Planning"<< endl;
+    cout << "3. Environmentally-Friendly Route Planning"<< endl;
+    cin >> routePlaning;
+
+    cout<<"Menu Interface"<< endl;
+    cout << "Mode: (driving or driving-walking)";
+    cin >> mode;
+    cout<<"Menu Interface"<< endl;
+    cout << "Source ";
+    cin >> source;
+    cout<<"Menu Interface"<< endl;
+    cout << "Destination ";
+    cin >> destination;
+
+    if (mode == "driving") {
+        parseDriving(g);
+    }else if (mode == "driving-walking") {
+        parseDrivingWalking(g);
+    }else{
+        cout << "Invalid option";
+    }
+
+}
+//melhorar depois e restriçoes
+template <class T>
+void terminal(Graph<T> *g){
+    int terminalMode;
+
+    cout<<"Menu Interface"<< endl;
+    cout<<"1. Input mode"<< endl;
+    cout<<"2. Batch mode"<<endl;
+    cin >> terminalMode;
+    if (terminalMode==2) batchmode(g);
+    else inputMode(g);
+ } //falta restrições, funçoes de controlo e frases;
+//fazer parsing de um ficheiro
+
 
