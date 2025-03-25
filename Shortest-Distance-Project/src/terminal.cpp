@@ -85,16 +85,17 @@ void parseDrivingWalking(Graph<T> *g){
 }
 
 //melhorar depois e restriçoes
+//rever tudo depois de considerar as 3
 template <class T>
 void terminal(Graph<T> *g){
     string routePlaning;
     string mode;
     int source;
     int destination;
-    cout << "Independent or Restricted" << endl;
+    cout << "Independent or Restricted or Friendly" << endl;
     cin >> routePlaning;
 
-    cout << "Mode: (driving or walking)";
+    cout << "Mode: (driving or driving-walking)";
     cin >> mode;
     cout << "Source ";
     cin >> source;
@@ -117,6 +118,7 @@ bool parsingReadingFiles(Graph<T> *g) {
     string routePlaning, filepath,option,mode,ignore;
     int source,destination,pos,includeNode, maxWalkTime, avoidNode, nodeOrigin, nodeDest;
     Vertex<T> avoidEdgeOrig, avoidEdgeDest;
+    bool firstRead=true;
 
     Vertex<T> avoidVertex;
     bool firstReading=true;
@@ -124,7 +126,7 @@ bool parsingReadingFiles(Graph<T> *g) {
     cout << "Filepath: ";
     cin >> filepath;
 
-    cout << "Independent or Restricted" << endl;
+    cout << "Independent or Restricted or Friendly" << endl; //confirmar souto
     cin >> routePlaning;
 
     ifstream inputFile(filepath);
@@ -132,52 +134,98 @@ bool parsingReadingFiles(Graph<T> *g) {
     string line;
     getline(inputFile, line);
     //tenho que fazer parar e chamar funçao para calcular
-    while(getline(inputFile, line)) {
-        pos = line.find(":");
-        option= line.substr(0,pos);
-        if (option=="Mode" && firstReading) {
-            mode= line.substr(pos+1);
-            firstReading=false;
-        }else if (option=="Mode" && !firstReading){
-                //chamar a funçao para resolver
-                //continuar para novo ciclo
-        }else if (option=="Source") {
+    if (routePlaning=="Independent") {
+        //em vez de fazer em while, fazer seguido
+        while(getline(inputFile, line)) {
             pos = line.find(":");
-            source= stoi(line.substr(pos+1));
-        }else if (option=="Destination") {
-            pos = line.find(":");
-            destination= stoi(line.substr(pos+1));
-        }else if (option=="AvoidNodes") {
-            pos = line.find(":");
-            stringstream ss(line);
-            string node;
-            while (getline(ss, node, ',')) {
-                avoidNode = stoi(node);
-                avoidVertex = g->findVertex(avoidNode);
-                avoidVertex->setShouldBeAvoided(true);
+            option= line.substr(0,pos);
+            if (option=="Source") {
+                source= stoi(line.substr(pos+1));
+            }else if (option=="Destination") {
+                destination= stoi(line.substr(pos+1));
+            }else if (option=="Mode" && !firstRead) {
+                //chamar a funçao para calcular
+            }else if (option=="Mode" && firstRead){
+                firstRead=false;
             }
-        }else if (option=="AvoidSegments") {
-            stringstream ss(line);
-            while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
-                avoidEdgeOrig = g->findVertex(nodeOrigin);
-                avoidEdgeDest = g->findVertex(nodeDest);
-                for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
-                    if (edge->getDest()==avoidEdgeDest) {
-                        edge->setShouldBeAvoided(true);
-                        edge->getReverse()->setShouldBeAvoided(true);
+        }
+    }if (routePlaning=="Restricted"){
+        while(getline(inputFile, line)) {
+            pos = line.find(":");
+            option= line.substr(0,pos);
+            if (option=="Source") {
+                source= stoi(line.substr(pos+1));
+            }else if (option=="Destination") {
+                destination= stoi(line.substr(pos+1));
+            }else if (option=="Mode" && !firstRead) {
+                //chamar a funçao para calcular
+            }else if (option=="Mode" && firstRead){
+                firstRead=false;
+            }else if (option=="AvoidNodes") {
+                pos = line.find(":");
+                stringstream ss(line);
+                string node;
+                while (getline(ss, node, ',')) {
+                    avoidNode = stoi(node);
+                    avoidVertex = g->findVertex(avoidNode);
+                    avoidVertex->setShouldBeAvoided(true);
+                }
+            }else if (option=="AvoidSegments") {
+                stringstream ss(line);
+                while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
+                    avoidEdgeOrig = g->findVertex(nodeOrigin);
+                    avoidEdgeDest = g->findVertex(nodeDest);
+                    for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+                        if (edge->getDest()==avoidEdgeDest) {
+                            edge->setShouldBeAvoided(true);
+                            edge->getReverse()->setShouldBeAvoided(true);
+                        }
+                    }
+                }
+            }else if(option=="IncludeNode") {
+                pos = line.find(":");
+                includeNode= stoi(line.substr(pos+1));
+            }
+        }
+    }else if (routePlaning=="Friendly") {
+        while(getline(inputFile, line)) {
+            pos = line.find(":");
+            option= line.substr(0,pos);
+            if (option=="Source") {
+                source= stoi(line.substr(pos+1));
+            }else if (option=="Destination") {
+                destination= stoi(line.substr(pos+1));
+            }else if (option=="Mode" && !firstRead) {
+                //chamar a funçao para calcular
+            }else if (option=="Mode" && firstRead){
+                firstRead=false;
+            }else if (option=="MaxWalkTime") {
+                pos = line.find(":");
+                maxWalkTime= stoi(line.substr(pos+1));
+            }else if (option=="AvoidNodes") {
+                pos = line.find(":");
+                stringstream ss(line);
+                string node;
+                while (getline(ss, node, ',')) {
+                    avoidNode = stoi(node);
+                    avoidVertex = g->findVertex(avoidNode);
+                    avoidVertex->setShouldBeAvoided(true);
+                }
+            }else if (option=="AvoidSegments") {
+                stringstream ss(line);
+                while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
+                    avoidEdgeOrig = g->findVertex(nodeOrigin);
+                    avoidEdgeDest = g->findVertex(nodeDest);
+                    for (Edge<T> *edge : avoidEdgeOrig.getAdj()){
+                        if (edge->getDest()==avoidEdgeDest) {
+                            edge->setShouldBeAvoided(true);
+                            edge->getReverse()->setShouldBeAvoided(true);
+                        }
                     }
                 }
             }
-
-        }else if(option=="IncludeNode") {
-            pos = line.find(":");
-            includeNode= stoi(line.substr(pos+1));
-        }else if (option=="MaxWalkTime") {
-            pos = line.find(":");
-            maxWalkTime= stoi(line.substr(pos+1));
-        }
+    }
     }
     inputFile.close();
-
 }
 
