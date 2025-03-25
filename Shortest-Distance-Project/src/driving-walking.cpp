@@ -10,6 +10,7 @@
 
 using namespace std;
 
+template<class T>
 struct parkingVertex {
     Vertex<T>* vertex;
     double drivingDistance;
@@ -19,48 +20,74 @@ struct parkingVertex {
 template<class T>
 void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& maxWalk) {
 
-    list<Vertex<T> *> parkingVertices;
+    list<parkingVertex<T>> parkingVertices;
 
     for(Vertex<T>* v : g->getVertices()) {
         if(v->getIsParking()) {
-            parkingVertices.push_back(v);
+            parkingVertices.push_back({v, 0, 0});
         }
     }
 
     T originInfo = orig->getInfo();
 
-    // Djikstra that starts at orig and only traverses driving edges
+    // Dijkstra that starts at orig and only traverses driving edges
     specificEdgeTypeDijkstra(g, orig, false);
 
     // need to save this
     // AGORA QUERO GUARDAR ISTO
 
-    list<vector<Edge<T> * >> drivingRes;
-
-    for(Vertex<T>* v : parkingVertices) {
-        drivingRes.push_back(getPath(g, originInfo, v->getInfo()));
+    for(parkingVertex<T>& v : parkingVertices) {
+        v.drivingDistance = v.vertex->getDist();
     }
 
     // Djikstra that starts at dest and only traverses walking edges
     // This gives us the possible solution, since all edges are bidirectional
     specificEdgeTypeDijkstra(g, dest, true);
 
-    list<vector<Edge<T> * >> walkingRes;
-
-    for(Vertex<T>* v : parkingVertices) {
-        walkingRes.push_back(getPath(g, originInfo, v->getInfo()));
+    for(parkingVertex<T>& v : parkingVertices) {
+        v.walkingDistance = v.vertex->getDist();
     }
 
-    for(auto parkingIt = parkingVertices.begin(), walkingIt = walkingRes.begin(), drivingIt = drivingRes.begin();
-        parkingIt != parkingVertices.end(), walkingIt != walkingRes.end(), drivingIt != drivingRes.end();
-        parkingIt++, walkingIt++, drivingIt++) {
+    parkingVertex<T>* bestParking = nullptr;
 
-        if(walkingIt[walkingRes.size() - 1]->getDest()->getDist() > maxWalk) {
+    for(const parkingVertex<T>& v : parkingVertices) {
+        if(v.walkingDistance > maxWalk) {
             continue;
+        }else if(bestParking == nullptr || bestParking->walkingDistance + bestParking->drivingDistance > v.walkingDistance + v.walkingDistance) {
+            *bestParking = v;
         }
-        else {
+    }
 
-        }
+    if(bestParking == nullptr) {
+        // THEN THERE IS NO OTHER BEST PARK AND WE MUST DO THE OTHER ALGO
+        // WE MUST RESET THE AVOIDS
+        g->resetShouldBeAvoided();
+        // after this, i want to see the one
+
+        // calculate the first and second to first ways
+
+        specificEdgeTypeDijkstra(g, orig, false);
+
+        list<T> path = getPath(g, orig->getInfo, bestParking);
+
+        specificEdgeTypeDijkstra(g, dest, true);
+
+        list<T> path2 = getPath(g, dest->getInfo(), bestParking);
+
+    }
+
+    else {
+        // calculate the djikstra dn get that vertex
+
+        specificEdgeTypeDijkstra(g, orig, false);
+
+        list<T> path = getPath(g, orig->getInfo, bestParking);
+
+        specificEdgeTypeDijkstra(g, dest, true);
+
+        list<T> path2 = getPath(g, dest->getInfo(), bestParking);
+
+        path.splice(path.end(), path2);
 
     }
 
