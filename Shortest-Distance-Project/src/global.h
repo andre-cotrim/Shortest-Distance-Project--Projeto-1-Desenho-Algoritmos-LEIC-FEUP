@@ -36,7 +36,7 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
 }
 
 template<class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& isWalk) {
+void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin) {
 
     g->reset();
 
@@ -58,7 +58,7 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& isWalk)
         for (Edge<T> *edge : vertex->getAdj()) {
             Vertex<T> *dest = edge->getDest();
 
-            if (!edge->getShouldBeAvoided() && !dest->getShouldBeAvoided() && isWalk == edge->getIsWalk() && !dest->isVisited() && relax(edge)) {
+            if (!edge->getShouldBeAvoided() && !dest->getShouldBeAvoided() && !dest->isVisited() && relax(edge)) {
 
                 dest->setDist(edge->getWeight() + vertex->getDist());
                 dest->setPath(edge);

@@ -50,7 +50,7 @@ public:
 
     Vertex(std::string location, T in, std::string code, bool isParking);
 
-    Edge<T> * addEdge(Vertex<T> *d, double w, bool isWalk);
+    Edge<T> * addEdge(Vertex<T> *d, double drivingWeight, double walkingWeight);
     bool removeEdge(T in);
     void removeOutgoingEdges();
     bool getIsParking();
@@ -68,8 +68,6 @@ public:
     void setCurrSeeingWalking(bool currSeeingWalking);
     double getDist() const;
     void setDist(double dist);
-    Edge<T>* getWalkingEdgePath() const;
-    Edge<T>* getDrivingEdgePath() const;
 
     friend class MutablePriorityQueue<Vertex>;
 protected:
@@ -84,8 +82,7 @@ protected:
     unsigned int outdegree = 0;
     double walkingDist = 0;
     double drivingDist = 0;
-    Edge<T> * drivingEdgePath = nullptr;
-    Edge<T> * walkingEdgePath = nullptr;
+    Edge<T> * edgePath = nullptr;
 
     std::vector<Edge<T> *> incoming; // incoming edges
 
@@ -113,9 +110,9 @@ template <class T>
 class Edge {
 public:
 
-    Edge(Vertex<T> *orig, Vertex<T> *dest, double walk_weight, bool isWalk = true);
+    Edge(Vertex<T> *orig, Vertex<T> *dest, double drivingWeight, double walkingWeight);
 
-    Vertex<T> * getDest() const;
+    Vertex<T>* getDest() const;
     double getWeight() const;
     void setWeight(double weight);
     double getDrivingWeight() const;
@@ -204,7 +201,7 @@ protected:
     double ** distMatrix = nullptr;   // dist matrix for Floyd-Warshall
     int **pathMatrix = nullptr;   // path matrix for Floyd-Warshall
 
-    bool addEdge(const T &sourc, const T &dest, double w, bool isWalk);
+    bool addEdge(const T &sourc, const T &dest, double drivingWeight,  double walkingWeight);
 
     /*
      * Finds the index of the vertex with a given content.
@@ -229,8 +226,8 @@ Vertex<T>::Vertex(std::string location, T in, std::string code, bool isParking):
  * with a given destination vertex (d) and edge weight (w).
  */
 template <class T>
-Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double w, bool isWalk) {
-    auto newEdge = new Edge<T>(this, d, w, isWalk);
+Edge<T> * Vertex<T>::addEdge(Vertex<T> *d, double drivingWeight, double walkingWeight) {
+    auto newEdge = new Edge<T>(this, d, drivingWeight, walkingWeight);
     adj.push_back(newEdge);
     d->incoming.push_back(newEdge);
     return newEdge;
@@ -370,16 +367,6 @@ double Vertex<T>::getDist() const {
 }
 
 template <class T>
-Edge<T>* Vertex<T>::getWalkingEdgePath() const {
-    return this->walkingEdgePath;
-}
-
-template <class T>
-Edge<T>* Vertex<T>::getDrivingEdgePath() const {
-    return this->drivingEdgePath;
-}
-
-template <class T>
 void Vertex<T>::setDist(double dist) {
     if(currSeeingWalking) {
         this->walkingDist = dist;
@@ -391,12 +378,7 @@ void Vertex<T>::setDist(double dist) {
 
 template <class T>
 Edge<T> *Vertex<T>::getPath() const {
-    if(currSeeingWalking) {
-        return this->walkingEdgePath;
-    }
-    else {
-        return this->drivingEdgePath;
-    }
+    return edgePath;
 }
 
 template <class T>
@@ -436,12 +418,7 @@ void Vertex<T>::setOutdegree(unsigned int outdegree) {
 
 template <class T>
 void Vertex<T>::setPath(Edge<T> *path) {
-    if(currSeeingWalking) {
-        this->walkingEdgePath = path;
-    }
-    else {
-        this->drivingEdgePath = path;
-    }
+    this->edgePath = path;
 }
 
 template <class T>
@@ -483,7 +460,7 @@ void Vertex<T>::setCurrSeeingWalking(bool currSeeingWalking) {
 /********************** Edge  ****************************/
 
 template <class T>
-Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double weight, bool isWalk): orig(orig), dest(dest), weight(weight), isWalk(isWalk) {}
+Edge<T>::Edge(Vertex<T> *orig, Vertex<T> *dest, double drivingWeight, double walkingWeight): orig(orig), dest(dest), drivingWeight(drivingWeight), walkingWeight(walkingWeight) {}
 
 template <class T>
 Vertex<T> * Edge<T>::getDest() const {
@@ -657,12 +634,12 @@ bool Graph<T>::removeVertex(const T &in) {
  * Returns true if successful, and false if the source or destination vertex does not exist.
  */
 template <class T>
-bool Graph<T>::addEdge(const T &sourc, const T &dest, double w, bool isWalk) {
+bool Graph<T>::addEdge(const T &sourc, const T &dest, double drivingWeight,  double walkingWeight) {
     auto v1 = findVertex(sourc);
     auto v2 = findVertex(dest);
     if (v1 == nullptr || v2 == nullptr)
         return false;
-    v1->addEdge(v2, w, isWalk);
+    v1->addEdge(v2, drivingWeight, walkingWeight);
     v2->setIndegree(v2->getIncoming().size());
     v1->setOutdegree(v1->getAdj().size());
     return true;
@@ -700,13 +677,13 @@ bool Graph<T>::removeEdge(const T &sourc, const T &dest) {
 }
 
 template <class T>
-bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk, bool shouldBeAvoided) {
+bool Graph<T>::addBidirectionalEdge(const T &sourc, const T &dest, double drivingWeight, double walkingWeight, bool shouldBeAvoided) {
     auto v1 = findVertex(sourc);
     auto v2 = findVertex(dest);
     if (v1 == nullptr || v2 == nullptr)
         return false;
-    auto e1 = v1->addEdge(v2, w, isWalk);
-    auto e2 = v2->addEdge(v1, w, isWalk);
+    auto e1 = v1->addEdge(v2, drivingWeight, walkingWeight);
+    auto e2 = v2->addEdge(v1, drivingWeight, walkingWeight);
     e1->setReverse(e2);
     e2->setReverse(e1);
     e1->setShouldBeAvoided(shouldBeAvoided);
