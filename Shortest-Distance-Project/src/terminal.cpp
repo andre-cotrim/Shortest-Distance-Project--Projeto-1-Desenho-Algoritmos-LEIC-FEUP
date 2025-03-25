@@ -248,4 +248,4 @@ void terminal(Graph<T> *g){
     if (terminalMode==2) batchmode(g);
     else inputMode(g);
  } //falta restrições, funçoes de controlo e frases;
-//fazer parsing de um ficheiro
+
