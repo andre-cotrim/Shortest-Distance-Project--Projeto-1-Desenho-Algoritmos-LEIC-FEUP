@@ -183,7 +183,7 @@ public:
 
     // bool addEdge(const T &sourc, const T &dest, double w);
     bool removeEdge(const T &source, const T &dest);
-    bool addBidirectionalEdge(const T &sourc, const T &dest, double w, bool isWalk, bool shouldBeAvoided);
+    bool addBidirectionalEdge(const T &sourc, const T &dest, double drivingWeight, double walkingWeight, bool shouldBeAvoided);
 
     int getNumVertex() const;
 

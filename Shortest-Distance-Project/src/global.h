@@ -17,7 +17,7 @@ template <class T>
 bool relax(Edge<T> *edge);
 
 template <class T>
-void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& isWalk);
+void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin);
 
 template <class T>
 static std::vector<T> getPath(Graph<T> * g, const T &origin, const T &dest);
