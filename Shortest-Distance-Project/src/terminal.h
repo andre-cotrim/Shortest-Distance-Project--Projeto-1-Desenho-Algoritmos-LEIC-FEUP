@@ -12,12 +12,12 @@ struct readEdges{
 };
 
 template <class T>
-void parseDriving(Graph<T> *g){
+void parseDriving(Graph<T> *g, int source, int destination){
     string nodesLine;
     Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
     int includeNode;
-
-    cout << "AvoidNodes:" << endl;
+    cout << "AvoidNodes:";
+    cin.ignore();
     getline(cin, nodesLine); //nao pode ser assim->continiuar aqui
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
@@ -27,7 +27,6 @@ void parseDriving(Graph<T> *g){
     }
 
     cout << "AvoidSegments: ";
-
     getline(cin, nodesLine);
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
@@ -40,9 +39,12 @@ void parseDriving(Graph<T> *g){
                 edge->getReverse()->setShouldBeAvoided(true);
             }
         }
+        parseAvoidSegments>>ignore;
     }
-    cout << "IncludeNode: ";
+    cout << "IncludeNode:";
     cin >> includeNode;
+    cout << source << " " << includeNode << " " << destination << endl;
+    drivingRestricted(g,source,includeNode,destination);
 }
 
 template <class T>
@@ -105,8 +107,8 @@ void inputMode(Graph<T> *g) {
 
     if (stoi(routePlaning)==1) {
         driving(g,source,destination);
-    }else if (stoi(routePlaning)==2) { //confirmar isto->deve tar mal
-        parseDriving(g);
+    }else if (stoi(routePlaning)==2) { //confirmar isto no futuro
+        parseDriving(g,source,destination);
     }else if (stoi(routePlaning)==3) {
         parseDrivingWalking(g);
     }
@@ -189,7 +191,7 @@ bool batchmode(Graph<T> *g) {
                     includeNode = stoi(include);
                     drivingRestricted(g,source,includeNode,destination);
                 }else {
-                    driving(g,source,destination); //para teste
+                    drivingRestricted(g,source,includeNode,destination);
                 }
             }
         }

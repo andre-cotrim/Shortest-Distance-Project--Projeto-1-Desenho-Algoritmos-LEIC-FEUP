@@ -133,7 +133,7 @@ void notFoundBestPath(Graph<T>* g, list<Edge<T> *>& paths, const double& maxWalk
 
     specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, &bestParking);
 
-    list<Edge<T> *> paths = getPath(g, orig, dest);
+    getPath(g, orig, dest,paths);
 
     // Now that we have the best that goes against the rules,
     // we need the second best

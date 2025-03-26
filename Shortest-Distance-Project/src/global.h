@@ -156,31 +156,40 @@ void getPath(Graph<T> * g, const T &origin, const T &dest,std::list<Edge<T> *>& 
 // STILL NEED TO FIX SOME BUGS RELATED TO THE EDGES ORDER
 // HAD TO USE THIS OPPOSITE / WEIRD ORDER SO THAT IN THE END THE EDGES ARE ORDERED
 template <class T>
-void dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
+int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
+    //no include
+    if (include==0) {
+        specificEdgeTypeDijkstra(g, origin, false);
+        getPath(g, origin, dest, path);
+        return g->findVertex(dest)->getDist();
+        g->reset();
+    }else {
+        g->reset();
 
-    g->reset();
+        std::list<Edge<T> *> path1;
 
-    std::list<Edge<T> *> path1;
+        specificEdgeTypeDijkstra(g, origin, false);
 
-    specificEdgeTypeDijkstra(g, origin, false);
+        getPath(g, origin, include, path1);
 
-    getPath(g, origin, include, path1);
+        int time= g->findVertex(include)->getDist();
+        g->reset();
 
-    g->reset();
+        std::list<Edge<T> *> path2;
 
-    std::list<Edge<T> *> path2;
+        // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
+        // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
 
-    // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
-    // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
+        specificEdgeTypeDijkstra(g, include, !isOnlyDriving);
 
-    specificEdgeTypeDijkstra(g, include, !isOnlyDriving);
+        getPath(g, include, dest, path2);
 
-    getPath(g, include, dest, path2);
+        path.splice(path.end(), path1);
 
-    path.splice(path.end(), path1);
-
-    path.splice(path.end(), path2);
-
+        path.splice(path.end(), path2);
+        time +=g->findVertex(dest)->getDist();
+        return time;
+    }
 }
 
 // template <class T>

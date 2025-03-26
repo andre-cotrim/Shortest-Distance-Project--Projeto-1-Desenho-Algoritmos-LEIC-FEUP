@@ -71,31 +71,22 @@ bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
 
 template <class T>
 bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T &dest) {
-    int nodeStack;
-    list<Edge<T>> res;
-    res = dijkstraIncludeVertex(g,origin,include,dest,true);//miguel
+
+    list<Edge<T> *> res;
+    int time = dijkstraIncludeVertex(g,origin,include,dest,true,res); // ta mal
+
     cout << "Source:" << origin << endl;
     cout << "Destination:"<<dest<< endl;
-    Vertex<T> *node=g->findVertex(dest);
 
     cout<<"RestrictDrivingRoute:";
-    if (node->getDist()==INF) {
+    if (res.empty()) {
         cout << "none" << endl;
         return false;
     }
-    int time= node->getDist();
-    while (node->getInfo()!=origin) {
-        res.push( node->getInfo());
-        node = node->getPath()->getOrig();
+    for (Edge<T> *edge : res) {
+        cout << edge->getOrig()->getInfo() <<",";
     }
-    cout << origin<<",";
-    while (res.size()>1) {
-        nodeStack = res.top();
-        cout << nodeStack << ",";
-        res.pop();
-        g->findVertex(nodeStack)->setShouldBeAvoided(true);
-    }
-    cout << res.top();
+    cout << res.back()->getDest()->getInfo();
     cout<< "(" << time <<")" << endl;
     g->resetShouldBeAvoided();
 }
