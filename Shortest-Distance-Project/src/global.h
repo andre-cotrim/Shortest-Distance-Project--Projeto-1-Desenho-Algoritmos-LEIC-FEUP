@@ -126,6 +126,21 @@ void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end
 
 }
 
+template<class T>
+void getPathVerticesInfo(std::list<Edge<T> *> path, std::list<T>& pathInfo) {
+
+    if(path.empty()) {
+        return;
+    }
+
+    pathInfo.push_back(path.front()->getOrig()->getInfo());
+
+    for(Edge<T> *e : path) {
+        pathInfo.push_back(e->getDest()->getInfo());
+    }
+
+}
+
 // template <class T>
 // std::vector<T> getAndSetPathReversed(Graph<T> * g, const T &origin, const T &dest) {
 //
