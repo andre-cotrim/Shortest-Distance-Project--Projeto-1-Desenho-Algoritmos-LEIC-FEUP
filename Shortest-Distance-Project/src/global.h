@@ -74,7 +74,7 @@ void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end
 
     g->reset();
 
-    std::list<parkingVertex<T>> parkingVertices;
+    std::list<parkingVertex<T>*> parkingVertices;
 
     Vertex<T> * orig = g->findVertex(origin);
 
@@ -96,8 +96,8 @@ void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end
     // need to save this
     // AGORA QUERO GUARDAR ISTO
 
-    for(parkingVertex<T>& v : parkingVertices) {
-        v.drivingDistance = v.vertex->getDist();
+    for(parkingVertex<T>* v : parkingVertices) {
+        v->drivingDistance = v->vertex->getDist();
     }
 
     g->reset();
@@ -106,12 +106,12 @@ void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end
     // This gives us the possible solution, since all edges are bidirectional
     specificEdgeTypeDijkstra(g, dest, true);
 
-    for(parkingVertex<T>& v : parkingVertices) {
-        v.walkingDistance = v.vertex->getDist();
+    for(parkingVertex<T>* v : parkingVertices) {
+        v->walkingDistance = v->vertex->getDist();
     }
 
-    for(const parkingVertex<T>& v : parkingVertices) {
-        if(v.walkingDistance > maxWalk) {
+    for(const parkingVertex<T>* v : parkingVertices) {
+        if(v->walkingDistance > maxWalk) {
             continue;
         }
         else if(bestParking == nullptr || relaxParking(&v, bestParking)) {
@@ -121,94 +121,66 @@ void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end
 
 }
 
-// template <class T>
-// std::vector<T> getAndSetPathReversed(Graph<T> * g, const T &origin, const T &dest) {
-//
-//     std::list<T> res;
-//     Vertex<T> *vertex = g->findVertex(dest);
-//
-//     Vertex<T>* orig = g->findVertex(origin);
-//
-//     Vertex<T>* prev;
-//
-//     Vertex<T>* next;
-//
-//     while (vertex != orig){
-//         res.push_back(vertex->getInfo());
-//         vertex->getPath();
-//         next = vertex->getPath()->getOrig();
-//         prev = vertex;
-//         vertex = vertex->getPath()->getOrig();
-//         // now i need to reverse this path
-//     }
-//
-//     res.push_back(vertex->getInfo());
-//
-//     return std::vector<T>(res.begin(), res.end());
-// }
+template<class T>
+void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
+    if(path.empty()) {
+        return;
+    }
+
+    pathInfo.push_back(path.front()->getOrig()->getInfo());
+
+    for(Edge<T> *e : path) {
+        pathInfo.push_back(e->getDest()->getInfo());
+    }
+}
 
 template <class T>
-std::list<Edge<T> *>& getPath(Graph<T> * g, const T &origin, const T &dest) {
+void getPath(Graph<T> * g, const T &origin, const T &dest,std::list<Edge<T> *>& path) {
 
-    std::list<Edge<T> *> res;
     Vertex<T> *vertex = g->findVertex(dest);
 
     Vertex<T> * orig = g->findVertex(origin);
 
+    if(!orig || !vertex) {
+        return;
+    }
+
     while (vertex != orig){
-        res.push_front(vertex->getPath());
+        path.push_front(vertex->getPath());
         vertex = vertex->getPath()->getOrig();
     }
 
     // res.push_front(vertex->getInfo());
-
-    return res;
 }
 
 // STILL NEED TO FIX SOME BUGS RELATED TO THE EDGES ORDER
 // HAD TO USE THIS OPPOSITE / WEIRD ORDER SO THAT IN THE END THE EDGES ARE ORDERED
 template <class T>
-std::list<Edge<T> *>& dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isDriving) {
+void dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
 
     g->reset();
 
-    std::list<Edge<T> *> res;
+    std::list<Edge<T> *> path1;
 
-    Vertex<T> *vertex = g->findVertex(dest);
+    specificEdgeTypeDijkstra(g, origin, false);
 
-    Vertex<T> * orig = g->findVertex(include);
-
-    if(!orig || !vertex) {
-        return res;
-    }
-
-    specificEdgeTypeDijkstra(g, origin, !isDriving);
-
-    while (vertex != orig){
-        res.push_front(vertex->getPath());
-        vertex = vertex->getPath()->getOrig();
-    }
+    getPath(g, origin, include, path1);
 
     g->reset();
+
+    std::list<Edge<T> *> path2;
 
     // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
     // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
-    specificEdgeTypeDijkstra(g, origin, false);
 
-    orig = g->findVertex(origin);
+    specificEdgeTypeDijkstra(g, include, !isOnlyDriving);
 
-    vertex = g->findVertex(include);
+    getPath(g, include, dest, path2);
 
-    if(!orig || !vertex) {
-        return res;
-    }
+    path.splice(path.end(), path1);
 
-    while (vertex != orig){
-        res.push_front(vertex->getPath());
-        vertex = vertex->getPath()->getOrig();
-    }
+    path.splice(path.end(), path2);
 
-    return res;
 }
 
 // template <class T>
