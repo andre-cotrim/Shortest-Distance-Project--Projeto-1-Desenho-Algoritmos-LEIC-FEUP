@@ -128,7 +128,6 @@ void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end
 
 template<class T>
 void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
-
     if(path.empty()) {
         return;
     }
@@ -168,9 +167,9 @@ void dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, cons
 
     std::list<Edge<T> *> path1;
 
-    specificEdgeTypeDijkstra(g, include, !isOnlyDriving);
+    specificEdgeTypeDijkstra(g, origin, false);
 
-    getPath(g, include, dest, path1);
+    getPath(g, origin, include, path1);
 
     g->reset();
 
@@ -178,9 +177,10 @@ void dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, cons
 
     // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
     // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
-    specificEdgeTypeDijkstra(g, origin, false);
 
-    getPath(g, origin, include, path2);
+    specificEdgeTypeDijkstra(g, include, !isOnlyDriving);
+
+    getPath(g, include, dest, path2);
 
     path.splice(path.end(), path1);
 
