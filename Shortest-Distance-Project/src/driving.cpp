@@ -3,7 +3,6 @@
 //
 #include <iostream>
 #include <stack>
-
 #include "../data_structures/Graph.h"
 #include "global.h"
 #include "parse.h"
@@ -17,13 +16,13 @@ bool driving(Graph<T> * g, const T& origin, const T& dest){
     cout << "Source:" << origin << endl;
     cout << "Destination:"<<dest<< endl;
 
+    cout<<"Best Driving Route:";
     Vertex<T> *node=g->findVertex(dest);
     if (node->getDist()==INF) {
         cout << "none" << endl;
         return false;
     }
     int time= node->getDist();
-    cout<<"Best Driving Route:";
     while (node->getInfo()!=origin) {
         res.push( node->getInfo());
         node = node->getPath()->getOrig();
@@ -72,19 +71,19 @@ bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
 
 template <class T>
 bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T &dest) {
-    stack<int> res;
     int nodeStack;
-    dijkstraIncludeVertex(g,origin,include,dest,true);//miguel
+    list<Edge<T>> res;
+    res = dijkstraIncludeVertex(g,origin,include,dest,true);//miguel
     cout << "Source:" << origin << endl;
     cout << "Destination:"<<dest<< endl;
-
     Vertex<T> *node=g->findVertex(dest);
+
+    cout<<"RestrictDrivingRoute:";
     if (node->getDist()==INF) {
         cout << "none" << endl;
         return false;
     }
     int time= node->getDist();
-    cout<<"DistrictDrivingRoute:";
     while (node->getInfo()!=origin) {
         res.push( node->getInfo());
         node = node->getPath()->getOrig();
@@ -98,6 +97,7 @@ bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T 
     }
     cout << res.top();
     cout<< "(" << time <<")" << endl;
+    g->resetShouldBeAvoided();
 }
 //main function
 int main() {

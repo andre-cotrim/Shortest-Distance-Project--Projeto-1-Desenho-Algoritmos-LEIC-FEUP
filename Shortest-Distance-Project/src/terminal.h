@@ -17,8 +17,8 @@ void parseDriving(Graph<T> *g){
     Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
     int includeNode;
 
-    cout << "AvoidNodes: ";
-    getline(cin, nodesLine);
+    cout << "AvoidNodes:" << endl;
+    getline(cin, nodesLine); //nao pode ser assim->continiuar aqui
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
     while (std::getline(parseAvoidNodes, nodes, ',')) {
@@ -116,7 +116,8 @@ void inputMode(Graph<T> *g) {
 //fazer com routes e nao com nodes
 template <class T>
 bool batchmode(Graph<T> *g) {
-    string routePlaning, filepath,option,mode,ignore;
+    char ignore;
+    string routePlaning, filepath,option,mode,include;
     int source,destination,pos,includeNode, maxWalkTime, avoidNode, nodeOrigin, nodeDest;
     Vertex<T> *avoidEdgeOrig, *avoidEdgeDest;
     bool firstRead=true;
@@ -133,7 +134,7 @@ bool batchmode(Graph<T> *g) {
 
     ifstream inputFile("../input/"+filepath);
 
-    if (!inputFile.is_open()) return -1;
+    if (!inputFile.is_open()) return 1;
     string line;
     //tenho que fazer parar e chamar funçao para calcular
     if (routePlaning=="1") {
@@ -148,7 +149,7 @@ bool batchmode(Graph<T> *g) {
                 driving(g,source,destination);
             }
         }
-    }if (routePlaning=="2"){
+    }if (routePlaning=="2"){ //so ta a ler o primeiro->nao sei se nao é por causa do continue// acho que afinal so ta a printar um
         while(getline(inputFile, line)) {
             pos = line.find(":");
             option= line.substr(0,pos);
@@ -157,8 +158,9 @@ bool batchmode(Graph<T> *g) {
             }else if (option=="Destination") {
                 destination= stoi(line.substr(pos+1));
             }else if (option=="AvoidNodes") {
-                pos = line.find(":");
-                stringstream ss(line);
+                string nodes = line.substr(pos + 1);
+                if (nodes.empty()) continue;
+                stringstream ss(nodes);
                 string node;
                 while (getline(ss, node, ',')) {
                     avoidNode = stoi(node);
@@ -166,7 +168,10 @@ bool batchmode(Graph<T> *g) {
                     avoidVertex->setShouldBeAvoided(true);
                 }
             }else if (option=="AvoidSegments") {
-                stringstream ss(line);
+                string edges = line.substr(pos + 1);
+                if (edges.empty()) continue;
+                stringstream ss(edges);
+
                 while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
                     avoidEdgeOrig = g->findVertex(nodeOrigin);
                     avoidEdgeDest = g->findVertex(nodeDest);
@@ -176,12 +181,16 @@ bool batchmode(Graph<T> *g) {
                             edge->getReverse()->setShouldBeAvoided(true);
                         }
                     }
+                    ss>>ignore;
                 }
             }else if(option=="IncludeNode") {
-                pos = line.find(":");
-                includeNode= stoi(line.substr(pos+1));
-                //falta acabar aqui
-                drivingRestricted(g,source,includeNode,destination);
+                include= line.substr(pos+1);
+                if (!include.empty()) {
+                    includeNode = stoi(include);
+                    drivingRestricted(g,source,includeNode,destination);
+                }else {
+                    driving(g,source,destination); //para teste
+                }
             }
         }
     }else if (routePlaning=="3") {

@@ -5,12 +5,8 @@
 #define GLOBAL_H
 
 #include <fstream>
-#include <sstream>
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
-#include <string>
-#include <iostream>
-#include <algorithm>
 #include <list>
 
 // TESTS
@@ -197,9 +193,9 @@ std::list<Edge<T> *>& dijkstraIncludeVertex(Graph<T> * g, const T &origin, const
 
     // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
     // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
-    specificEdgeTypeDijkstra(g, orig, false);
+    specificEdgeTypeDijkstra(g, origin, false);
 
-    orig = g->findVertex(orig);
+    orig = g->findVertex(origin);
 
     vertex = g->findVertex(include);
 
