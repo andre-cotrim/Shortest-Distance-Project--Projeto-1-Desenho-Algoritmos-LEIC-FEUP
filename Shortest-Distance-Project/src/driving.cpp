@@ -7,7 +7,7 @@
 #include "global.h"
 #include "parse.h"
 #include "terminal.h"
-
+/*
 template<class T>
 bool driving(Graph<T> * g, const T& origin, const T& dest){
     stack<int> res;
@@ -89,7 +89,7 @@ bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T 
     cout << res.back()->getDest()->getInfo();
     cout<< "(" << time <<")" << endl;
     g->resetShouldBeAvoided();
-}
+}*/
 //main function
 int main() {
     Graph<int> myGraph;
