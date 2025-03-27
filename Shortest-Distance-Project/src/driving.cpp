@@ -10,8 +10,8 @@
 /*
 template<class T>
 bool driving(Graph<T> * g, const T& origin, const T& dest){
-    stack<int> res;
-    int nodeStack;
+    list<Edge<T> *> res;
+    Vertex<T> *nodeRes;
     specificEdgeTypeDijkstra(g, origin, false);
     cout << "Source:" << origin << endl;
     cout << "Destination:"<<dest<< endl;
@@ -23,19 +23,13 @@ bool driving(Graph<T> * g, const T& origin, const T& dest){
         return false;
     }
     int time= node->getDist();
-    while (node->getInfo()!=origin) {
-        res.push( node->getInfo());
-        node = node->getPath()->getOrig();
+    getPath(g,origin,dest,res);
+    for (Edge<T> *edge : res) {
+        nodeRes= edge->getOrig();
+        nodeRes->setShouldBeAvoided(true);
+        cout << nodeRes->getInfo() << ",";
     }
-    cout << origin<<",";
-    while (res.size()>1) {
-        nodeStack = res.top();
-        cout << nodeStack << ",";
-        res.pop();
-        g->findVertex(nodeStack)->setShouldBeAvoided(true);
-    }
-    cout << res.top();
-    cout<< "(" << time <<")" << endl;
+    cout<< dest<< "(" << time <<")" << endl;
     alternativeRoute(g,origin,dest);
     return true;
 }
