@@ -18,9 +18,9 @@ void parseDriving(Graph<T> *g, int source, int destination){
     int includeNode;
     cout << "AvoidNodes:";
     getline(cin, nodesLine);
-    cin.ignore();
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
+    cout << nodesLine << endl;
     while (std::getline(parseAvoidNodes, nodes, ',')) {
         avoidNode = g->findVertex(stoi(nodes));
         avoidNode->setShouldBeAvoided(true);
@@ -28,7 +28,6 @@ void parseDriving(Graph<T> *g, int source, int destination){
 
     cout << "AvoidSegments:";
     getline(cin, nodesLine);
-    cin.ignore();
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
     while (parseAvoidSegments >> ignore >> origin >> ignore >> dest >>ignore) {
@@ -43,13 +42,8 @@ void parseDriving(Graph<T> *g, int source, int destination){
         parseAvoidSegments>>ignore;
     }
     cout << "IncludeNode:";
-    getline(cin, nodesLine);
-    if (!nodesLine.empty()) {
-        includeNode = stoi(nodesLine);
-        drivingRestricted(g,source,includeNode,destination);
-    }else {
-        drivingRestricted(g,source,includeNode,destination);
-    }
+    cin >> includeNode;
+    drivingRestricted(g,source,includeNode,destination);
 }
 
 template <class T>
