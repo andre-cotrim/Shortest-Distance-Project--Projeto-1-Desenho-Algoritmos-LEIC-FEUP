@@ -29,7 +29,7 @@ struct parkingVertex {
 };
 
 template <class T>
-bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) { // d[u] + w(u,v) < d[v]
+bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) {
     return curr->drivingDistance + curr->walkingDistance < best->drivingDistance + best->walkingDistance;
 }
 

@@ -122,8 +122,6 @@ void yenAlgorithm(Graph<T>* g, const list<Edge<T> *>& bestPath, list<Edge<T> *>&
 
 template<class T>
 void notFoundBestPath(Graph<T>* g, const T& orig, const T& dest, list<Edge<T> *>& bestPath, list<Edge<T> *> secondBestPath, const double& maxWalk) {
-    // every node and edge will be set to false
-    g->resetShouldBeAvoided(false);
 
     parkingVertex<T> bestParking;
 
