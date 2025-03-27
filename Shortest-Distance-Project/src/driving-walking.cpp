@@ -8,7 +8,7 @@
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
 
-bool isOnlyDriving;
+bool isOnlyDriving = false;
 
 using namespace std;
 
@@ -20,10 +20,7 @@ using namespace std;
 // };
 
 template<class T>
-void foundBestPath(list<Edge<T> *>& paths, std::list<T>& pathInfo);
-
-template<class T>
-void notFoundBestPath(Graph<T>* g, list<Edge<T> *>& paths, const double& maxWalk);
+void notFoundBestPath(Graph<T>* g, const T& orig, const T& dest, list<Edge<T> *>& bestPath, list<Edge<T> *> secondBestPath, const double& maxWalk);
 
 template<class T>
 void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& maxWalk) {
@@ -34,33 +31,38 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
 
     // If, then i wanna get this value and return it
     // i wanna get this path
+
+    list<T> bestPath;
+
     if(bestParking != nullptr) {
         // THIS IS THE BEST PATH, WE WANT TO DISPLAY IT
 
-        dijkstraIncludeVertex(g, orig, bestParking->vertex->getInfo(), dest, isOnlyDriving);
+        list<Edge<T> *> paths;
+
+        dijkstraIncludeVertex(g, orig, bestParking->vertex->getInfo(), dest, isOnlyDriving, paths);
+
+        getPathVerticesInfo(paths, bestPath);
+
+        // NOW I HAVE THE BEST PATH IN A LIST<T>
 
     }
     else {
-        // every node and edge will be set to false
-        g->resetShouldBeAvoided(false);
 
-        specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
+        // CHANGE NAMES
+        list<Edge<T> *> bestEdgePath;
 
-        list<Edge<T> *> paths = getPath(g, orig, dest);
+        list<Edge<T> *> secondBestEdgePath;
 
-        // Now that we have the best that goes against the rules,
-        // we need the second best
-        // time to call for yenAlgorithm()
+        // CALL FOR FOUND BEST PATH
+        notFoundBestPath(g, orig, dest, bestEdgePath, secondBestEdgePath, maxWalk);
 
-        yenAlgorithm(g, paths, maxWalk, bestParking);
+        getPathVerticesInfo(bestEdgePath, bestPath);
 
-        // AT THE END OF THIS I WILL KNOW THE BEST PARKING
-        // SO I WILL ONLY NEED TO RECALL FOR THE GET PATH METHOD
-        // I WANNA USE THE DJIKSTRA FOR THAT PARKING SO THAT I CAN THEN GET THE PATH
+        list<Edge<T> *> secondBestPath;
 
-        specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
+        getPathVerticesInfo(secondBestEdgePath, secondBestPath);
 
-        list<Edge<T> *> answerPath = getPath(g, orig, dest);
+        // Now we need to decide what to do with this
 
     }
 
@@ -76,28 +78,30 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
 //
 
 template<class T>
-void yenAlgorithm(Graph<T>* g, list<Edge<T> *>& paths, const double& maxWalk, parkingVertex<T>* bestParking) {
+void yenAlgorithm(Graph<T>* g, const list<Edge<T> *>& bestPath, list<Edge<T> *>& secondBestPath ,const double& maxWalk, parkingVertex<T>* bestParking) {
 
     // So i will want to avoid the curr edge and perform a djikstra
     // then change the bestParking vertex if there is a better solution :)
 
     g->reset();
 
-    if(paths.empty()) {
+    if(bestPath.empty()) {
         return;
     }
 
     parkingVertex<T>* currParking = bestParking;
 
-    Vertex<T> * origInfo = (*paths.begin())->getOrig()->getInfo();
+    secondBestPath = bestPath;
 
-    Vertex<T> * destInfo = (*paths.rbegin())->getDest()->getInfo();
+    Vertex<T> * origInfo = bestPath.front()->getOrig()->getInfo();
+
+    Vertex<T> * destInfo = bestPath.back()->getDest()->getInfo();
 
     if(!origInfo || !destInfo) {
         return;
     }
 
-    for(Edge<T> *path : paths) {
+    for(Edge<T> *path : bestPath) {
 
         path->setShouldBeAvoided(true);
 
@@ -108,6 +112,7 @@ void yenAlgorithm(Graph<T>* g, list<Edge<T> *>& paths, const double& maxWalk, pa
 
         if(relaxParking(currParking, bestParking)) {
             bestParking = currParking;
+            getPath(g, origInfo, destInfo, secondBestPath);
         }
 
         path->setShouldBeAvoided(false);
@@ -116,39 +121,28 @@ void yenAlgorithm(Graph<T>* g, list<Edge<T> *>& paths, const double& maxWalk, pa
 }
 
 template<class T>
-void foundBestPath(list<Edge<T> *>& paths, std::list<T>& pathInfo) {
-    getPathVerticesInfo(paths, pathInfo);
-}
-
-template<class T>
-void notFoundBestPath(Graph<T>* g, list<Edge<T> *>& paths, const double& maxWalk) {
+void notFoundBestPath(Graph<T>* g, const T& orig, const T& dest, list<Edge<T> *>& bestPath, list<Edge<T> *> secondBestPath, const double& maxWalk) {
     // every node and edge will be set to false
     g->resetShouldBeAvoided(false);
-
-    Vertex<T> * orig = paths.front()->getOrig()->getInfo();
-
-    Vertex<T> * dest = paths.back()->getDest()->getInfo();
 
     parkingVertex<T> bestParking;
 
     specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, &bestParking);
 
-    list<Edge<T> *> paths = getPath(g, orig, dest);
+    getPath(g, orig, dest, bestPath);
 
     // Now that we have the best that goes against the rules,
     // we need the second best
     // time to call for yenAlgorithm()
 
     // NEED TO CHANGE THIS, ITS WRONG
-    yenAlgorithm(g, paths, maxWalk, bestParking);
+    yenAlgorithm(g, bestPath , secondBestPath, maxWalk, bestParking);
 
     // AT THE END OF THIS I WILL KNOW THE BEST PARKING
     // SO I WILL ONLY NEED TO RECALL FOR THE GET PATH METHOD
     // I WANNA USE THE DJIKSTRA FOR THAT PARKING SO THAT I CAN THEN GET THE PATH
 
     specificEdgeTypeParkingDijkstra(g, orig, dest, maxWalk, bestParking);
-
-    list<Edge<T> *> answerPath = getPath(g, orig, dest);
 
 }
 

@@ -128,6 +128,7 @@ void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end
 
 template<class T>
 void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
+
     if(path.empty()) {
         return;
     }
@@ -140,7 +141,7 @@ void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
 }
 
 template <class T>
-void getPath(Graph<T> * g, const T &origin, const T &dest,std::list<Edge<T> *>& path) {
+void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>& path) {
 
     Vertex<T> *vertex = g->findVertex(dest);
 
