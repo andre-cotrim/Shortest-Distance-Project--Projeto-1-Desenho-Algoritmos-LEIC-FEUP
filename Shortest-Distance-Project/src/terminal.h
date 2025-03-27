@@ -17,8 +17,8 @@ void parseDriving(Graph<T> *g, int source, int destination){
     Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
     int includeNode;
     cout << "AvoidNodes:";
+    getline(cin, nodesLine);
     cin.ignore();
-    getline(cin, nodesLine); //nao pode ser assim->continiuar aqui
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
     while (std::getline(parseAvoidNodes, nodes, ',')) {
@@ -26,8 +26,9 @@ void parseDriving(Graph<T> *g, int source, int destination){
         avoidNode->setShouldBeAvoided(true);
     }
 
-    cout << "AvoidSegments: ";
+    cout << "AvoidSegments:";
     getline(cin, nodesLine);
+    cin.ignore();
     stringstream parseAvoidSegments(nodesLine);
     string origin,dest,ignore;
     while (parseAvoidSegments >> ignore >> origin >> ignore >> dest >>ignore) {
@@ -42,9 +43,13 @@ void parseDriving(Graph<T> *g, int source, int destination){
         parseAvoidSegments>>ignore;
     }
     cout << "IncludeNode:";
-    cin >> includeNode;
-    cout << source << " " << includeNode << " " << destination << endl;
-    drivingRestricted(g,source,includeNode,destination);
+    getline(cin, nodesLine);
+    if (!nodesLine.empty()) {
+        includeNode = stoi(nodesLine);
+        drivingRestricted(g,source,includeNode,destination);
+    }else {
+        drivingRestricted(g,source,includeNode,destination);
+    }
 }
 
 template <class T>
@@ -191,7 +196,7 @@ bool batchmode(Graph<T> *g) {
                     includeNode = stoi(include);
                     drivingRestricted(g,source,includeNode,destination);
                 }else {
-                    drivingRestricted(g,source,includeNode,destination);
+                    drivingRestricted(g,source,includeNode,destination); //provisorio
                 }
             }
         }
