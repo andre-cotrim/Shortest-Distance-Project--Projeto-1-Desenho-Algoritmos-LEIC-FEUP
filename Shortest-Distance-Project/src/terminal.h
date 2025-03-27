@@ -4,6 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include "../data_structures/Graph.h"
+#include "driving.h"
 using namespace std;
 
 struct readEdges{
@@ -13,26 +14,32 @@ struct readEdges{
 
 template <class T>
 void parseDriving(Graph<T> *g, int source, int destination){
-    string nodesLine;
     Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
-    int includeNode;
+    string nodesLine;
     cout << "AvoidNodes:";
+    cin.ignore();
     getline(cin, nodesLine);
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
-    cout << nodesLine << endl;
-    while (std::getline(parseAvoidNodes, nodes, ',')) {
+    while (getline(parseAvoidNodes, nodes,',')) {
         avoidNode = g->findVertex(stoi(nodes));
-        avoidNode->setShouldBeAvoided(true);
+        if (avoidNode != nullptr) {
+            avoidNode->setShouldBeAvoided(true);
+            cout << avoidNode->getInfo() << endl;
+        }
     }
 
-    cout << "AvoidSegments:";
+    cout << "AvoidSegments: (press twice to dont have any input)";
     getline(cin, nodesLine);
     stringstream parseAvoidSegments(nodesLine);
-    string origin,dest,ignore;
-    while (parseAvoidSegments >> ignore >> origin >> ignore >> dest >>ignore) {
-        avoidEdgeOrig = g->findVertex(stoi(origin));
-        avoidEdgeDest = g->findVertex(stoi(dest));
+    int origin,dest;
+    string pair;
+    char ignore;
+    while (parseAvoidSegments >> ignore >> origin>> ignore >> dest >>ignore){
+        stringstream ss(pair);
+        ss >> origin >> ignore >> dest;
+        avoidEdgeOrig = g->findVertex((origin));
+        avoidEdgeDest = g->findVertex((dest));
         for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
             if (edge->getDest()==avoidEdgeDest) {
                 edge->setShouldBeAvoided(true);
@@ -41,8 +48,11 @@ void parseDriving(Graph<T> *g, int source, int destination){
         }
         parseAvoidSegments>>ignore;
     }
+
+    int includeNode;
     cout << "IncludeNode:";
-    cin >> includeNode;
+    getline(cin, nodesLine);
+    if (!nodesLine.empty() && stoi(nodesLine)) includeNode = stoi(nodesLine);
     drivingRestricted(g,source,includeNode,destination);
 }
 
@@ -88,16 +98,12 @@ void inputMode(Graph<T> *g) {
     int destination;
 
     cout<<"Menu Interface"<< endl;
+    cout << "Mode:" << endl;
     cout << "1. Independent Route Planning" << endl;
     cout <<"2. Restricted Route Planning"<< endl;
     cout << "3. Environmentally-Friendly Route Planning"<< endl;
     cin >> routePlaning;
 
-    cout<<"Menu Interface"<< endl;
-    cout << "Mode:"<< endl;
-    cout << "1.Driving"<< endl;
-    cout << "2.Driving-walking" << endl;
-    cin >> mode;
     cout<<"Menu Interface"<< endl;
     cout << "Source:";
     cin >> source;
@@ -241,11 +247,12 @@ bool batchmode(Graph<T> *g) {
 template <class T>
 void terminal(Graph<T> *g){
     int terminalMode;
-
-    cout<<"Menu Interface"<< endl;
-    cout<<"1. Input mode"<< endl;
-    cout<<"2. Batch mode"<<endl;
-    cin >> terminalMode;
+    do {
+        cout<<"Menu Interface"<< endl;
+        cout<<"1. Input mode"<< endl;
+        cout<<"2. Batch mode"<<endl;
+        cin >> terminalMode;
+    } while (terminalMode != 1 && terminalMode != 2);
     if (terminalMode==2) batchmode(g);
     else inputMode(g);
  } //falta restrições, funçoes de controlo e frases;
