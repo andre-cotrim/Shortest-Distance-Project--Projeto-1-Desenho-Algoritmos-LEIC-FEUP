@@ -85,10 +85,31 @@ bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T 
     g->resetShouldBeAvoided();
 }*/
 //main function
-int main() {
+int main(int argc, char* argv[]) {
+
+    if (argc != 5) {
+        std::cerr << "Uso incorreto. O formato correto é:\n";
+        std::cerr << argv[0] << " <tipo> <arquivo_vertices> <arquivo_arestas>\n";
+        return 1;
+    }
+
+    cout << argv[1] << endl;
+    string type = argv[1];
+    if (type=="independent") {
+        type ="1";
+    }else if (type=="restricted") {
+        type="2";
+    }else if (type == "environment-friendly") {
+        type="3";
+    }else {
+        cout<< "wrong routePlaning" << endl;
+        return 1;
+    }
+
     Graph<int> myGraph;
-    std::string vertexFiles = "../graph_data/testingLocations.csv";
-    std::string edgesFile = "../graph_data/testingDistances.csv";
+    std::string vertexFiles = "../graph_data/"+string(argv[2]);
+    std::string edgesFile = "../graph_data/"+string(argv[3]);
+    string inputFile = argv[4];
     parse(&myGraph, vertexFiles, edgesFile);
-    terminal(&myGraph);
+    terminal(&myGraph, type, inputFile);
 }

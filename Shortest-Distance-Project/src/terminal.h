@@ -122,22 +122,13 @@ void inputMode(Graph<T> *g) {
 //dividir em funçoes e numeros em todos
 //fazer com routes e nao com nodes
 template <class T>
-bool batchmode(Graph<T> *g) {
+bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
     char ignore;
-    string routePlaning, filepath,option,mode,include;
+    string option,mode,include;
+    bool firstRead = true;
     int source,destination,pos,includeNode, maxWalkTime, avoidNode, nodeOrigin, nodeDest;
     Vertex<T> *avoidEdgeOrig, *avoidEdgeDest;
-    bool firstRead=true;
     Vertex<T> *avoidVertex;
-    cout<<"Menu Interface"<< endl;
-    cout << "Filepath: ";
-    cin >> filepath;
-
-    cout<<"Menu Interface"<< endl;
-    cout << "1. Independent Route Planning" << endl;
-    cout <<"2. Restricted Route Planning"<< endl;
-    cout << "3. Environmentally-Friendly Route Planning"<< endl;
-    cin >> routePlaning;
 
     ifstream inputFile("../input/"+filepath);
 
@@ -245,16 +236,9 @@ bool batchmode(Graph<T> *g) {
 
 //melhorar depois e restriçoes
 template <class T>
-void terminal(Graph<T> *g){
-    int terminalMode;
-    do {
-        cout<<"Menu Interface"<< endl;
-        cout<<"1. Input mode"<< endl;
-        cout<<"2. Batch mode"<<endl;
-        cin >> terminalMode;
-    } while (terminalMode != 1 && terminalMode != 2);
-    if (terminalMode==2) batchmode(g);
-    else inputMode(g);
+void terminal(Graph<T> *g, string routePlaning, string filepath){
+    batchmode(g, routePlaning, filepath);
+    // else inputMode(g); ignorar por enquanto
  } //falta restrições, funçoes de controlo e frases;
 
 #endif
