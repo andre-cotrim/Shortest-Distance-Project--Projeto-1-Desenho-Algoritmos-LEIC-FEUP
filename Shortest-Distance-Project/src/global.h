@@ -36,22 +36,15 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
 
 template<class T>
 void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSeeingWalking) {
-
     g->reset();
-
     g->setCurrSeeingWalking(currSeeingWalking);
-
     MutablePriorityQueue<Vertex<T>> q;
-
     Vertex<T> *vertex = g->findVertex(origin);
-
     if (!vertex) return;
     vertex->setDist(0);
-
     for (Vertex<T> *v : g->getVertexSet()) {
         q.insert(v);
     }
-
     while (!q.empty()){
         vertex = q.extractMin();
         vertex->setVisited(true);
@@ -139,13 +132,10 @@ template <class T>
 void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>& path) {
 
     Vertex<T> *vertex = g->findVertex(dest);
-
     Vertex<T> * orig = g->findVertex(origin);
-
     if(!orig || !vertex) {
         return;
     }
-
     while (vertex != orig){
         path.push_front(vertex->getPath());
         vertex = vertex->getPath()->getOrig();
@@ -163,12 +153,11 @@ int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const
         specificEdgeTypeDijkstra(g, origin, false);
         getPath(g, origin, dest, path);
         return g->findVertex(dest)->getDist();
-        g->reset();
-    }else {
+    }
+    else{
         g->reset();
 
         std::list<Edge<T> *> path1;
-
         specificEdgeTypeDijkstra(g, origin, false);
 
         getPath(g, origin, include, path1);

@@ -25,34 +25,37 @@ void parseDriving(Graph<T> *g, int source, int destination){
         avoidNode = g->findVertex(stoi(nodes));
         if (avoidNode != nullptr) {
             avoidNode->setShouldBeAvoided(true);
-            cout << avoidNode->getInfo() << endl;
         }
     }
 
-    cout << "AvoidSegments: (press twice to dont have any input)";
+    cout << "AvoidSegments:";
     getline(cin, nodesLine);
     stringstream parseAvoidSegments(nodesLine);
-    int origin,dest;
-    string pair;
-    char ignore;
-    while (parseAvoidSegments >> ignore >> origin>> ignore >> dest >>ignore){
-        stringstream ss(pair);
-        ss >> origin >> ignore >> dest;
-        avoidEdgeOrig = g->findVertex((origin));
-        avoidEdgeDest = g->findVertex((dest));
-        for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
-            if (edge->getDest()==avoidEdgeDest) {
-                edge->setShouldBeAvoided(true);
-                edge->getReverse()->setShouldBeAvoided(true);
+    if (!nodesLine.empty()){
+        stringstream parseAvoidSegments(nodesLine);
+        int origin,dest;
+        string pair;
+        char ignore;
+        while (parseAvoidSegments >> ignore >> origin>> ignore >> dest >>ignore){
+            stringstream ss(pair);
+            ss >> origin >> ignore >> dest;
+            avoidEdgeOrig = g->findVertex((origin));
+            avoidEdgeDest = g->findVertex((dest));
+            for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
+                if (edge->getDest()==avoidEdgeDest) {
+                    edge->setShouldBeAvoided(true);
+                    edge->getReverse()->setShouldBeAvoided(true);
+                }
             }
+            parseAvoidSegments>>ignore;
         }
-        parseAvoidSegments>>ignore;
     }
 
     int includeNode;
     cout << "IncludeNode:";
     getline(cin, nodesLine);
     if (!nodesLine.empty() && stoi(nodesLine)) includeNode = stoi(nodesLine);
+    else includeNode = 0;
     drivingRestricted(g,source,includeNode,destination);
 }
 
