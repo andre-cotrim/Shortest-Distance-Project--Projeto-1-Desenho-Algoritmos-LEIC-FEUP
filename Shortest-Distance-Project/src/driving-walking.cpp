@@ -41,9 +41,7 @@ void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& max
 
         getBestRes(g, orig, dest, bestEdgePath, bestParking, res1);
 
-        list<Edge<T>*> secondBestPath;
-
-        yenAlgorithm(g, bestEdgePath, secondBestPath, newMaxWalk, bestParking);
+        yenAlgorithm(g, bestEdgePath, newMaxWalk, res1, res2);
 
         // NOW WE HAVE THE BEST, WE NEED TO GET THE SECOND BEST
 
