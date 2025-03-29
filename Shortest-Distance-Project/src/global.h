@@ -24,6 +24,13 @@ struct parkingVertex {
     double walkingDistance;
 };
 
+template<class T>
+struct drivingWalkingRes {
+    parkingVertex<T>* parkingVertex;
+    std::list<T> drivingPath;
+    std::list<T> walkingPath;
+};
+
 template <class T>
 bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) {
     return curr->drivingDistance + curr->walkingDistance < best->drivingDistance + best->walkingDistance;
@@ -148,7 +155,9 @@ void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>&
 // HAD TO USE THIS OPPOSITE / WEIRD ORDER SO THAT IN THE END THE EDGES ARE ORDERED
 template <class T>
 int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
-    //no include
+    // no include
+    // ISTO ESTA MAL NAO PODE SER ASSIM
+    // PODE GERAR ERROS
     if (include==0) {
         specificEdgeTypeDijkstra(g, origin, false);
         getPath(g, origin, dest, path);

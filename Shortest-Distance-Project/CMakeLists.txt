@@ -21,6 +21,7 @@ add_executable(Shortest-Distance-Project
         src/driving-walking.cpp
         src/global.h
         src/parse.h
+        src/driving-walking.h
 )
 #add_definitions(-D_ITERATOR_DEBUG_LEVEL=0)
 #set(CMAKE_CXX_FLAGS_DEBUG "/MDd")  # Para Debug

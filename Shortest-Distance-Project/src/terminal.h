@@ -34,8 +34,6 @@ int main(int argc, char* argv[]) {
 
     string locationsLineString;
 
-    State state = UNINITIALIZED;
-
     // COULD USE AN ENUM FOR LIKE LITTLE STATE MACHINE
     // THIS IS MORE FOR THE INPUT AND THE OUTPUT LATER
     // CAN END IT ALSO BASED ON THE STATE
