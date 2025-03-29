@@ -28,7 +28,6 @@ bool parse(Graph<T>* g, std::string vertexFiles, std::string edgesFile) {
         while(getline(ss, token, ',')) {
             tokens.push_back(token);
         }
-
         g->addVertex(tokens[0], stoi(tokens[1]), tokens[2], tokens[3] == "1");
     }
 

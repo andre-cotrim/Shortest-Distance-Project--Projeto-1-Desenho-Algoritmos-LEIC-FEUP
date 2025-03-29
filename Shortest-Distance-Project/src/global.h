@@ -45,7 +45,7 @@ template<class T>
 void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSeeingWalking) {
     g->reset();
     g->setCurrSeeingWalking(currSeeingWalking);
-    MutablePriorityQueue<Vertex<T>> q;
+    MutablePriorityQueue<Vertex<T> > q;
     Vertex<T> *vertex = g->findVertex(origin);
     if (!vertex) return;
     vertex->setDist(0);
@@ -84,7 +84,7 @@ void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end
 
     for(Vertex<T>* v : g->getVertices()) {
         if(v->getIsParking()) {
-            parkingVertices.push_back({v, INF, INF});
+            parkingVertices.push_back(parkingVertex<T>(v, INF, INF));
         }
     }
 
