@@ -5,12 +5,8 @@
 #define GLOBAL_H
 
 #include <fstream>
-#include <sstream>
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
-#include <string>
-#include <iostream>
-#include <algorithm>
 #include <list>
 
 // TESTS
@@ -40,22 +36,15 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
 
 template<class T>
 void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSeeingWalking) {
-
     g->reset();
-
     g->setCurrSeeingWalking(currSeeingWalking);
-
     MutablePriorityQueue<Vertex<T>> q;
-
     Vertex<T> *vertex = g->findVertex(origin);
-
     if (!vertex) return;
     vertex->setDist(0);
-
     for (Vertex<T> *v : g->getVertexSet()) {
         q.insert(v);
     }
-
     while (!q.empty()){
         vertex = q.extractMin();
         vertex->setVisited(true);
@@ -64,7 +53,6 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
             Vertex<T> *dest = edge->getDest();
 
             if (!edge->getShouldBeAvoided() && !dest->getShouldBeAvoided() && !dest->isVisited() && relax(edge)) {
-
                 dest->setDist(edge->getWeight() + vertex->getDist());
                 dest->setPath(edge);
                 q.decreaseKey(dest);
@@ -144,13 +132,10 @@ template <class T>
 void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>& path) {
 
     Vertex<T> *vertex = g->findVertex(dest);
-
     Vertex<T> * orig = g->findVertex(origin);
-
     if(!orig || !vertex) {
         return;
     }
-
     while (vertex != orig){
         path.push_front(vertex->getPath());
         vertex = vertex->getPath()->getOrig();
@@ -162,31 +147,39 @@ void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>&
 // STILL NEED TO FIX SOME BUGS RELATED TO THE EDGES ORDER
 // HAD TO USE THIS OPPOSITE / WEIRD ORDER SO THAT IN THE END THE EDGES ARE ORDERED
 template <class T>
-void dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
+int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
+    //no include
+    if (include==0) {
+        specificEdgeTypeDijkstra(g, origin, false);
+        getPath(g, origin, dest, path);
+        return g->findVertex(dest)->getDist();
+    }
+    else{
+        g->reset();
 
-    g->reset();
+        std::list<Edge<T> *> path1;
+        specificEdgeTypeDijkstra(g, origin, false);
 
-    std::list<Edge<T> *> path1;
+        getPath(g, origin, include, path1);
 
-    specificEdgeTypeDijkstra(g, origin, false);
+        int time= g->findVertex(include)->getDist();
+        g->reset();
 
-    getPath(g, origin, include, path1);
+        std::list<Edge<T> *> path2;
 
-    g->reset();
+        // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
+        // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
 
-    std::list<Edge<T> *> path2;
+        specificEdgeTypeDijkstra(g, include, !isOnlyDriving);
 
-    // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
-    // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
+        getPath(g, include, dest, path2);
 
-    specificEdgeTypeDijkstra(g, include, !isOnlyDriving);
+        path.splice(path.end(), path1);
 
-    getPath(g, include, dest, path2);
-
-    path.splice(path.end(), path1);
-
-    path.splice(path.end(), path2);
-
+        path.splice(path.end(), path2);
+        time +=g->findVertex(dest)->getDist();
+        return time;
+    }
 }
 
 // template <class T>
