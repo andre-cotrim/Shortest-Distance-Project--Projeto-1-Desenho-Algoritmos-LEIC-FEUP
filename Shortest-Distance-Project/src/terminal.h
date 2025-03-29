@@ -324,13 +324,20 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
     inputFile.close();
 }
 
-//melhorar depois e restriçoes
+/**
+ * @brief Escolhe o modo de execução do programa (input ou batch mode).
+ *
+ * @tparam T O tipo de dados usado no grafo.
+ * @param g Ponteiro para o grafo que será utilizado.
+ * @param routePlaning Define o modo de execução: "input" para modo interativo, qualquer outro valor para batch mode.
+ * @param filepath Caminho do arquivo a ser usado no modo batch.
+ */
 template <class T>
 void terminal(Graph<T> *g, string routePlaning, string filepath){
     if (routePlaning == "input") {
         inputMode(g);
     }
     else batchmode(g, routePlaning, filepath);
- } //falta restrições, funçoes de controlo e frases;
+ }
 
 #endif

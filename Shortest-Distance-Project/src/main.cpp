@@ -9,7 +9,12 @@
 #include "parse.h"
 #include "terminal.h"
 
-
+/**
+ * @brief Exibe uma mensagem de erro sobre o uso incorreto do programa.
+ *
+ * Informa o usuário sobre os formatos corretos de entrada, tanto para o modo
+ * batch quanto para o modo interativo (input mode).
+ */
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
     std::cerr << "./main batch <numero do tipo> <arquivo_vertices> <arquivo_arestas> <input-file>\n";
@@ -17,6 +22,13 @@ void erromensage() {
     std::cerr << "Ou\n./main input para input mode\n";
 }
 
+/**
+ * @brief Função principal que inicializa o programa.
+ *
+ * @param argc Número de argumentos da linha de comando.
+ * @param argv Vetor de strings contendo os argumentos da linha de comando.
+ * @return Retorna 0 se a execução for bem-sucedida, 1 se houver erro.
+ */
 int main(int argc, char* argv[]) {
     string vertexFiles, edgesFile, type, inputFile;
     bool correct = false;
@@ -51,12 +63,3 @@ int main(int argc, char* argv[]) {
     terminal(&myGraph, type, inputFile);
 }
 
-/*
-int main() {
-    Graph<int> myGraph;
-    std::string vertexFiles = "../graph_data/testingLocations.csv";
-    std::string edgesFile = "../graph_data/testingDistances.csv";
-    if (!parse(&myGraph, vertexFiles, edgesFile)) cout << "unable to load the files" << endl;
-    else terminal(&myGraph, "nada", "nada");
-}
-*/

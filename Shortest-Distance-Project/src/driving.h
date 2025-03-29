@@ -12,6 +12,19 @@
 #include "parse.h"
 #include "terminal.h"
 
+/**
+ * @brief Finds the best driving route from origin to destination using Dijkstra's algorithm.
+ *
+ * Only made for the problem where only driving is going to be used
+ * This function calculates the shortest path based on driving distance, prints the route, and marks the visited vertices.
+ * If no route is found, it prints "none".
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph.
+ * @param origin The starting vertex.
+ * @param dest The destination vertex.
+ * @return `true` if a route is found, `false` otherwise.
+ */
 template<class T>
 bool driving(Graph<T> * g, const T& origin, const T& dest){
     stack<int> res;
@@ -44,6 +57,18 @@ bool driving(Graph<T> * g, const T& origin, const T& dest){
     return true;
 }
 
+/**
+ * @brief Finds an alternative driving route after avoiding previously used vertices using a class variable called ShouldBeAvoided.
+ *
+ * This function recalculates the shortest path using Dijkstra’s algorithm while avoiding vertices from the previous route.
+ * If no alternative route is found, it prints "none".
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph.
+ * @param origin The starting vertex.
+ * @param dest The destination vertex.
+ * @return `true` if an alternative route is found, `false` otherwise.
+ */
 template <class T>
 bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
     stack<int> res;
@@ -73,6 +98,19 @@ bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
     return true;
 }
 
+/**
+ * @brief Finds a restricted driving route that includes a specific intermediate vertex.
+ *
+ * This function calculates a route that must pass through a given vertex and prints the path.
+ * If no route is found, it prints "none".
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph.
+ * @param origin The starting vertex.
+ * @param include The mandatory vertex to pass through.
+ * @param dest The destination vertex.
+ * @return `true` if a route is found, `false` otherwise.
+ */
 template <class T>
 bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T &dest) {
 

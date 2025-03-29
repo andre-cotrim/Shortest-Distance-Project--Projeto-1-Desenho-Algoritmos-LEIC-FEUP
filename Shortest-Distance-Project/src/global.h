@@ -190,28 +190,4 @@ int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const
         return time;
     }
 }
-
-// template <class T>
-// static void checkAllPaths(Graph<T> &g, std::string expected) {
-//     std::stringstream ss;
-//     std::vector<Vertex<T> *> vs = g.getVertexSet();
-//     for(unsigned int i = 0; i < vs.size(); i++) {
-//         ss << vs[i]->getInfo() << "<-";
-//         if ( vs[i]->getPath() != nullptr ) {
-//             ss << vs[i]->getPath()->getOrig()->getInfo();
-//         }
-//         ss << "|";
-//     }
-//     EXPECT_EQ(expected, ss.str());
-// }
-
-// template <class T>
-// static void checkSinglePath(std::vector<T> path, std::string expected) {
-//     std::stringstream ss;
-//     for(unsigned int i = 0; i < path.size(); i++) {
-//         ss << path[i] << " ";
-//     }
-//     EXPECT_EQ(expected, ss.str());
-// }
-
 #endif //GLOBAL_H
