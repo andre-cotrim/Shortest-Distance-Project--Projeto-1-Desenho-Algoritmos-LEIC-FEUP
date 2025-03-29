@@ -240,8 +240,10 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
 //melhorar depois e restriçoes
 template <class T>
 void terminal(Graph<T> *g, string routePlaning, string filepath){
-    batchmode(g, routePlaning, filepath);
-    // else inputMode(g); ignorar por enquanto
+    if (routePlaning == "input") {
+        inputMode(g);
+    }
+    else batchmode(g, routePlaning, filepath);
  } //falta restrições, funçoes de controlo e frases;
 
 #endif
