@@ -15,9 +15,7 @@ add_executable(Shortest-Distance-Project
         data_structures/Graph.h
         data_structures/MutablePriorityQueue.h
         src/parse.cpp
-        src/dijkstra.cpp
         src/terminal.h
-        src/driving.cpp
         src/driving-walking.cpp
         src/global.h
         src/parse.h

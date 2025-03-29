@@ -12,41 +12,7 @@ struct readEdges{
     int dest;
 };
 
-int main(int argc, char* argv[]) {
 
-    int error = 1;
-
-    // THEN WE CAN ADD A PRINT SAYING HOW IT MUST BE
-    if(argc != 5) {
-        return error;
-    }
-
-    string locationsFile = argv[1];
-    string distancesFile = argv[2];
-    string inputFile = argv[3];
-    string outputFile = argv[4];
-
-    ifstream locations(locationsFile);
-
-    if(!locations) {
-        return error;
-    }
-
-    string locationsLineString;
-
-    // COULD USE AN ENUM FOR LIKE LITTLE STATE MACHINE
-    // THIS IS MORE FOR THE INPUT AND THE OUTPUT LATER
-    // CAN END IT ALSO BASED ON THE STATE
-    while(getline(locations, locationsLineString)) {
-        istringstream locationLineStream(locationsLineString);
-        // MAYBE SEE THE MODE AND THEN CALL FOR THE NEXT METHOD
-        // OR MAYBE JUST CHANGE STATE
-        // COULD BE SIMPLER
-        // I CAN ONLY LET STUFF THAT IS RELATED TO HAPPEN
-        // I COULD ALSO JUST CALL SPECIFIC FUNCS / METHDS TO DEAL WITH THIS
-        // PROBALBE ITS BETTER
-    }
-}
 
 // MUST BE COMPLETED AND ADDED THE CORRECT ARGUMENTS
 // THIS SHOULD CALL RESTRICTED OR INDEPENDENT ROUTE
