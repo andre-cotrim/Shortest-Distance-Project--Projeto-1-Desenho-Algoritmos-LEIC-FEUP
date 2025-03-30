@@ -36,11 +36,33 @@ bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) {
     return curr->drivingDistance + curr->walkingDistance < best->drivingDistance + best->walkingDistance;
 }
 
+/**
+ * @brief Checks if an edge can be relaxed during Dijkstra's algorithm.
+ *
+ * Relaxation is performed if the distance to the destination vertex can be minimized
+ * by passing through the origin vertex via the given edge.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param edge Pointer to the edge being checked for relaxation.
+ * @return True if the edge should be relaxed, otherwise false.
+ */
 template <class T>
 bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
     return edge->getOrig()->getDist() + edge->getWeight() < edge->getDest()->getDist();
 }
 
+/**
+ * @brief Runs Dijkstra's algorithm on the graph, considering a specific edge type.
+ *
+ * This function finds the shortest path from the origin vertex, considering either
+ * driving or walking distances, depending on the value of `currSeeingWalking`.
+ * It also avoids edges and vertices marked to be avoided.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph on which Dijkstra's algorithm is executed.
+ * @param origin The starting vertex for the shortest path computation.
+ * @param currSeeingWalking If true, the algorithm considers walking distances; otherwise, it considers driving distances.
+ */
 template<class T>
 void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSeeingWalking) {
     g->reset();

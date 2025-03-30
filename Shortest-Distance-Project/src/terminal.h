@@ -98,7 +98,18 @@ int environmentalRoute() {
 //     }
 //
 // }
-
+/**
+ * @brief Parses user input to specify nodes and segments to avoid, and an optional node to include.
+ *
+ * This function allows the user to define nodes and edges to avoid in a driving route. Additionally,
+ * the user can specify an important node that must be included in the path. It then calls
+ * `drivingRestricted()` to compute the restricted route.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph containing the route information.
+ * @param source The source vertex for the route.
+ * @param destination The destination vertex for the route.
+ */
 template <class T>
 void parseDriving(Graph<T> *g, int source, int destination){
     Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
@@ -146,6 +157,15 @@ void parseDriving(Graph<T> *g, int source, int destination){
     drivingRestricted(g,source,includeNode,destination);
 }
 
+/**
+ * @brief Parses user input for route planning with both driving and walking considerations.
+ *
+ * This function allows the user to specify the maximum walking time, nodes to avoid,
+ * and segments to avoid. It then updates the graph accordingly.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph containing the route information.
+ */
 template <class T>
 void parseDrivingWalking(Graph<T> *g){
     int maxTimeWalk;
@@ -180,7 +200,15 @@ void parseDrivingWalking(Graph<T> *g){
         }
     }
 }
-
+/**
+ * @brief Handles user input for route planning and executes the chosen mode.
+ *
+ * This function presents a menu to the user, allowing them to choose between different route planning modes.
+ * It then collects the source and destination inputs and calls the appropriate function based on the selected mode.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph containing the route information.
+ */
 template <class T>
 void inputMode(Graph<T> *g) {
     string routePlaning,mode;
