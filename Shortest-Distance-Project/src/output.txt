@@ -1,0 +1,13 @@
+../graph_data/testingLocations.csv-../graph_data/testingDistances.csv
+Source:5
+Destination:4
+RestrictDrivingRoute:5,3,7,8,4(52)
+Source:5
+Destination:4
+RestrictDrivingRoute:5,3,7,4(62)
+Source:5
+Destination:4
+RestrictDrivingRoute:5,3,7,8,4(52)
+Source:5
+Destination:4
+RestrictDrivingRoute:5,3,7,8,4(52)
