@@ -75,6 +75,8 @@ void parseDriving(Graph<T> *g, int source, int destination){
  *
  * @tparam T The type of the vertex identifiers.
  * @param g Pointer to the graph containing the route information.
+ * @param source The source vertex.
+ * @param destination The destination vertex.
  */
 template <class T>
 void parseDrivingWalking(Graph<T> *g, int source, int destination){
@@ -122,7 +124,15 @@ void parseDrivingWalking(Graph<T> *g, int source, int destination){
     computeDrivingWalking(g, source, destination, maxTimeWalk);
 }
 
-
+/**
+ * @brief Computes the driving and walking route based on user input.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph.
+ * @param source The source vertex.
+ * @param destination The destination vertex.
+ * @param maxTimeWalk The maximum walking time allowed.
+ */
 template <class T>
 void computeDrivingWalking(Graph<T> *g, int source, int destination, double maxTimeWalk){
     parkingVertex<T>* result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
@@ -181,8 +191,17 @@ void inputMode(Graph<T> *g) {
     }
 }
 
-//dividir em funçoes e numeros em todos
-//fazer com routes e nao com nodes
+/**
+ * @brief Processes batch mode input from a file and executes the chosen route planning mode.
+ *
+ * This function reads input from a file, processes the data, and executes the appropriate route planning function.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph.
+ * @param routePlaning The route planning mode.
+ * @param filepath The path to the input file.
+ * @return True if the batch mode execution is successful.
+ */
 template <class T>
 bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
     char ignore;
@@ -277,8 +296,6 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                 } else {
                     includeNode = 0;
                 }
-                cout << "Source:" << source << endl;
-                cout << "Destination:" << destination << endl;
                 try {
                     drivingRestricted(g, source, includeNode, destination);
                 }
@@ -332,15 +349,15 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                         }
                     }
                 }
+                cout << "Source:" << source << endl;
+                cout << "Destination:" << destination << endl;
+                try {
+                    computeDrivingWalking(g, source, destination, maxWalkTime);
+                }
+                catch (...) {
+                    cout << "DrivingWalkingRoute: None" << endl;
+                }
             }
-        }
-        cout << "Source:" << source << endl;
-        cout << "Destination:" << destination << endl;
-        try {
-            computeDrivingWalking(g, source, destination, maxWalkTime);
-        }
-        catch (...) {
-            cout << "DrivingWalkingRoute: None" << endl;
         }
     }
     inputFile.close();
