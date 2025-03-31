@@ -10,15 +10,6 @@
 #include <list>
 #include <vector>
 
-
-// TESTS
-
-// template <class T>
-// static void checkAllPaths(Graph<T> &g, std::string expected);
-//
-// template <class T>
-// static void checkSinglePath(std::vector<T> path, std::string expected);
-
 template<class T>
 struct parkingVertex {
     Vertex<T>* vertex;
@@ -138,6 +129,13 @@ parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin,
     return bestParking;
 }
 
+/**
+ * @brief Gets the vertex information of a path.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param path The list of edges that make up the path.
+ * @param pathInfo The list of vertex ids of the path.
+ */
 template<class T>
 void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
 
@@ -152,6 +150,15 @@ void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
     }
 }
 
+/**
+ * @brief Gets the path between two vertices.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph.
+ * @param origin The starting vertex.
+ * @param dest The destination vertex.
+ * @param path The list of edges that make up the path.
+ */
 template <class T>
 void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>& path) {
 
@@ -168,13 +175,21 @@ void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>&
     // res.push_front(vertex->getInfo());
 }
 
-// STILL NEED TO FIX SOME BUGS RELATED TO THE EDGES ORDER
-// HAD TO USE THIS OPPOSITE / WEIRD ORDER SO THAT IN THE END THE EDGES ARE ORDERED
+/**
+ * @brief Runs Dijkstra's algorithm including a specific vertex.
+ *
+ * @tparam T The type of the vertex identifiers.
+ * @param g Pointer to the graph.
+ * @param origin The starting vertex.
+ * @param include The vertex to be included in the path.
+ * @param dest The destination vertex.
+ * @param isOnlyDriving If true, considers only driving distances.
+ * @param path The list of edges that make up the path.
+ * @return The total distance of the path.
+ */
 template <class T>
 int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
-    // no include
-    // ISTO ESTA MAL NAO PODE SER ASSIM
-    // PODE GERAR ERROS
+
     if (include==0) {
         specificEdgeTypeDijkstra(g, origin, false);
         getPath(g, origin, dest, path);
@@ -192,9 +207,6 @@ int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const
         g->reset();
 
         std::list<Edge<T> *> path2;
-
-        // IF ITS DRIVING ROUTE, THEN IT WILL GO FOR DRIVING
-        // IF ITS NON DRIVING ROUTE (SO WALK), IT WILL GO FOR WALK
 
         specificEdgeTypeDijkstra(g, include, !isOnlyDriving);
 
