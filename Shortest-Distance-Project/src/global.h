@@ -11,14 +11,20 @@
 #include <vector>
 
 
-// TESTS
-
-// template <class T>
-// static void checkAllPaths(Graph<T> &g, std::string expected);
-//
-// template <class T>
-// static void checkSinglePath(std::vector<T> path, std::string expected);
-
+/**
+ * @brief Represents a parking vertex in a pathfinding algorithm.
+ *
+ * @tparam T The type of the vertex data.
+ *
+ * @details This structure stores information about a parking vertex, including:
+ * - A pointer to the actual graph vertex (`vertex`).
+ * - The driving distance (`drivingDistance`).
+ * - The walking distance (`walkingDistance`).
+ * - The path taken while driving (`drivingPath`).
+ * - The path taken while walking (`walkingPath`).
+ *
+ * It is used in shortest path algorithms to track parking options and their associated travel distances.
+ */
 template<class T>
 struct parkingVertex {
     Vertex<T>* vertex;
@@ -29,6 +35,16 @@ struct parkingVertex {
     parkingVertex(Vertex<T>* v, double dDistance, double wDistance, std::list<Edge<T> *> dPath, std::list<Edge<T> *> wPath):vertex(v), drivingDistance(dDistance), walkingDistance(wDistance), drivingPath(dPath), walkingPath(wPath){}
 };
 
+/**
+ * @brief Compares two parking vertices to determine if the current one offers a shorter total distance.
+ *
+ * @tparam T The type of the vertex data.
+ * @param curr Pointer to the current parking vertex being evaluated.
+ * @param best Pointer to the best parking vertex found so far.
+ * @return true If the total travel distance (driving + walking) of `curr` is shorter than `best`.
+ * @return false Otherwise.
+ *
+ */
 template <class T>
 bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) {
     return curr->drivingDistance + curr->walkingDistance < best->drivingDistance + best->walkingDistance;
@@ -89,7 +105,23 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
     }
 }
 
-// This method will find the best parking spot, and will call on the previous djikstra method
+/**
+ * @brief Finds the best parking vertex based on driving and walking distances.
+ *
+ * @tparam T The type of the vertex data.
+ * @param g Pointer to the graph containing the vertices and edges.
+ * @param origin The starting location (vehicle's starting point).
+ * @param end The final destination location.
+ * @param maxWalk The maximum walking distance allowed after parking.
+ * @return parkingVertex<T>* Pointer to the best parking vertex, or nullptr if no valid parking is found.
+ *
+ * @details This function performs a specialized Dijkstra's algorithm twice:
+ * - First, it calculates the shortest **driving distance** from `origin` to all parking nodes.
+ * - Then, it calculates the shortest **walking distance** from each parking node to `end`.
+ *
+ * It selects the **best parking vertex** based on the sum of driving and walking distances, ensuring the walking distance does not exceed `maxWalk`.
+ *
+ */
 template<class T>
 parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin, const T& end, const double& maxWalk) {
     g->reset();
@@ -135,6 +167,12 @@ parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin,
             }
         }
     }
+
+    for (parkingVertex<T>* v : parkingVertices) {
+        if (v != bestParking) {
+            delete v;
+        }
+    }
     return bestParking;
 }
 
@@ -162,14 +200,11 @@ void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>&
     }
     while (vertex != orig){
         path.push_front(vertex->getPath());
+        if (vertex->getPath() == nullptr) return;
         vertex = vertex->getPath()->getOrig();
     }
-
-    // res.push_front(vertex->getInfo());
 }
 
-// STILL NEED TO FIX SOME BUGS RELATED TO THE EDGES ORDER
-// HAD TO USE THIS OPPOSITE / WEIRD ORDER SO THAT IN THE END THE EDGES ARE ORDERED
 template <class T>
 int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
     // no include

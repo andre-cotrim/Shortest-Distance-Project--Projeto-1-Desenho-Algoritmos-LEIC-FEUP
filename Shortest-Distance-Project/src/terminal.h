@@ -8,11 +8,6 @@
 #include "driving-walking.h"
 using namespace std;
 
-struct readEdges{
-    int origin;
-    int dest;
-};
-
 /**
  * @brief Parses user input to specify nodes and segments to avoid, and an optional node to include.
  *
@@ -223,8 +218,6 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                 pos = line.find(":");
                 if (pos != std::string::npos) {
                     destination = stoi(line.substr(pos + 1));
-                    cout << "Source:" << source << endl;
-                    cout << "Destination:" << destination << endl;
                     try {
                         driving(g, source, destination);
                     }

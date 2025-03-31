@@ -11,7 +11,6 @@
 #include <string>
 #include <iostream>
 #include <algorithm>
-#include "global.h"
 
 using namespace std;
 template<class T>

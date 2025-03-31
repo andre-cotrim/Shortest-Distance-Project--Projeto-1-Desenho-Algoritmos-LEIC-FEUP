@@ -5,14 +5,18 @@
 #ifndef DRIVING_WALKING_H
 #define DRIVING_WALKING_H
 
-#include <climits>
-#include <list>
-#include <vector>
 #include "global.h"
-#include "algorithm"
-#include "../data_structures/Graph.h"
-#include "../data_structures/MutablePriorityQueue.h"
 
+
+/**
+ * @brief Prints the best driving and walking routes to the destination
+ *
+ *
+ * @tparam T
+ * @param result
+ * @param destination
+ * @param solution
+ */
 template<class T>
 void printDrivingWalking(parkingVertex<T>* result, int destination, string solution) {
         std::cout << "BestDrivingRoute"+solution+":";

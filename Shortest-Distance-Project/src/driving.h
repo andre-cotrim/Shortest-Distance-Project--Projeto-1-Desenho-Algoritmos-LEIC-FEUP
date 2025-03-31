@@ -9,8 +9,6 @@
 #include <stack>
 #include "../data_structures/Graph.h"
 #include "global.h"
-#include "parse.h"
-#include "terminal.h"
 
 /**
  * @brief Finds the best driving route from origin to destination using Dijkstra's algorithm.
