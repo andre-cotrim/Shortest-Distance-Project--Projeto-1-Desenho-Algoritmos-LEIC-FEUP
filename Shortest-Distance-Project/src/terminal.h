@@ -132,6 +132,9 @@ void parseDrivingWalking(Graph<T> *g, int source, int destination){
  * @param source The source vertex.
  * @param destination The destination vertex.
  * @param maxTimeWalk The maximum walking time allowed.
+ *
+ *  O(max(d[end])(E + V)(log(V))
+ *  where max(d[end]) is the maximum distance from the origin to the end/dest)
  */
 template <class T>
 void computeDrivingWalking(Graph<T> *g, int source, int destination, double maxTimeWalk){

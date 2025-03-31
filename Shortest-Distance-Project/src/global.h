@@ -43,7 +43,6 @@ struct parkingVertex {
  * @param best Pointer to the best parking vertex found so far.
  * @return true If the total travel distance (driving + walking) of `curr` is shorter than `best`.
  * @return false Otherwise.
- *
  */
 template <class T>
 bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) {
@@ -71,12 +70,13 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
  * This function finds the shortest path from the origin vertex, considering either
  * driving or walking distances, depending on the value of `currSeeingWalking`.
  * It also avoids edges and vertices marked to be avoided.
- * O(V (E + V)(log(V)) )
  *
  * @tparam T The type of the vertex identifiers.
  * @param g Pointer to the graph on which Dijkstra's algorithm is executed.
  * @param origin The starting vertex for the shortest path computation.
  * @param currSeeingWalking If true, the algorithm considers walking distances; otherwise, it considers driving distances.
+ *
+ * O((E + V)(log(V)))
  */
 template<class T>
 void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSeeingWalking) {
@@ -118,9 +118,9 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
  * @details This function performs a specialized Dijkstra's algorithm twice:
  * - First, it calculates the shortest **driving distance** from `origin` to all parking nodes.
  * - Then, it calculates the shortest **walking distance** from each parking node to `end`.
- *
  * It selects the **best parking vertex** based on the sum of driving and walking distances, ensuring the walking distance does not exceed `maxWalk`.
  *
+ * O((V + E) log V)
  */
 template<class T>
 parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin, const T& end, const double& maxWalk) {
@@ -182,6 +182,8 @@ parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin,
  * @tparam T The type of the vertex identifiers.
  * @param path The list of edges that make up the path.
  * @param pathInfo The list of vertex ids of the path.
+ *
+ * O(V)
  */
 template<class T>
 void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
@@ -205,6 +207,8 @@ void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
  * @param origin The starting vertex.
  * @param dest The destination vertex.
  * @param path The list of edges that make up the path.
+ *
+ * O(V)
  */
 template <class T>
 void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>& path) {
@@ -232,6 +236,7 @@ void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>&
  * @param isOnlyDriving If true, considers only driving distances.
  * @param path The list of edges that make up the path.
  * @return The total distance of the path.
+ * O((V + E)(log V))
  */
 template <class T>
 int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {
