@@ -1,18 +1,18 @@
 var indexSectionsWithContent =
 {
-  0: "dps",
-  1: "dps"
+  0: "p",
+  1: "p"
 };
 
 var indexSectionNames =
 {
   0: "all",
-  1: "pages"
+  1: "classes"
 };
 
 var indexSectionLabels =
 {
   0: "All",
-  1: "Pages"
+  1: "Classes"
 };
 

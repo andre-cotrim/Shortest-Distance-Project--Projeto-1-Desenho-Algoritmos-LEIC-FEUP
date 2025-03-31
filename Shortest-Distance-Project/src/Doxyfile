@@ -1,10 +1,30 @@
 # Doxyfile 1.13.2
-INPUT = src/
-EXTRACT_ALL = YES
+# Project Information
 PROJECT_NAME = "Shortest Distance Project"
 PROJECT_NUMBER = "1.0"
+
+# Input Sources
+RECURSIVE = YES  # Scans all subdirectories in src/
+FILE_PATTERNS = *.h *.cpp  # Includes only C++ source files
+
+# Documentation Extraction
+EXTRACT_ALL = YES
+EXTRACT_PRIVATE = YES  # Also include private members
+EXTRACT_STATIC = YES   # Include static functions
+EXTRACT_LOCAL_CLASSES = YES  # Include local classes
+
+# Output Configuration
+OUTPUT_DIRECTORY = docs  # Documentation will be stored in 'docs/'
 GENERATE_HTML = YES
 GENERATE_LATEX = NO
+
+# Markdown Support
+USE_MDFILE_AS_MAINPAGE = README.md  # Uses README.md as the main page
+
+# Graphical Options
+HAVE_DOT = YES  # Enables call graphs and diagrams (requires Graphviz)
+CALL_GRAPH = YES
+CALLER_GRAPH = YES
 
 # This file describes the settings to be used by the documentation system
 # Doxygen (www.doxygen.org) for a project.
