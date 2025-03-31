@@ -223,8 +223,6 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                 pos = line.find(":");
                 if (pos != std::string::npos) {
                     destination = stoi(line.substr(pos + 1));
-                    cout << "Source:" << source << endl;
-                    cout << "Destination:" << destination << endl;
                     driving(g, source, destination);
                 }
             }
