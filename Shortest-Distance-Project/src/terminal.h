@@ -209,7 +209,6 @@ void parseDrivingWalking(Graph<T> *g, int source, int destination){
             parseAvoidSegments>>ignore;
         }
     }
-    cout << "enter parseDrivingWalking" << endl;
     parkingVertex<T>* result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
     if (result != nullptr) {
         cout << "BestDrivingRoute:";

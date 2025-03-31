@@ -93,25 +93,25 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
 // This method will find the best parking spot, and will call on the previous djikstra method
 template<class T>
 parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin, const T& end, const double& maxWalk) {
-
     g->reset();
     std::vector<parkingVertex<T>*> parkingVertices;
     Vertex<T> * orig = g->findVertex(origin);
     Vertex<T> * dest = g->findVertex(end);
     if(!orig || !dest) return nullptr;
     for(Vertex<T>* v : g->getVertexSet()){
-        if(v->getIsParking()) {
+        if(v->getIsParking() && !v->getShouldBeAvoided()) {
             parkingVertices.push_back(new parkingVertex<T> (v, INF, INF, {}, {}));
         }
     }
     specificEdgeTypeDijkstra(g, origin, false);
     for(parkingVertex<T>* v : parkingVertices) {
+        dest = g->findVertex(v->vertex->getInfo());
         v->drivingDistance = v->vertex->getDist();
-        std::list<Edge<T> *> path;
-        getPath(g, origin, v->vertex->getInfo(), path);
-        v->drivingPath = path;
+        while (dest != g->findVertex(origin) && dest->getPath() != nullptr) {
+            v->drivingPath.push_front(dest->getPath());
+            dest = dest->getPath()->getOrig();
+        }
     }
-
 
     g->reset();
     specificEdgeTypeDijkstra(g, end, true);
