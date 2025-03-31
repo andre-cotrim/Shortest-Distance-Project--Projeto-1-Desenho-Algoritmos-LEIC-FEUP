@@ -14,15 +14,21 @@
 #include "../data_structures/MutablePriorityQueue.h"
 
 template<class T>
-void drivingWalking(Graph<T>* g, const T& orig, const T& dest, const double& maxWalk);
-
-template<class T>
-void getBestRes(Graph<T>* g, const T& orig, const T& dest, std::list<Edge<T> *>& paths, const parkingVertex<T>* bestParking, drivingWalkingRes<T>& res1);
-
-template<class T>
-void yenAlgorithm(Graph<T>* g, const std::list<Edge<T> *>& bestPath, const double& maxWalk, const drivingWalkingRes<T>& res1, drivingWalkingRes<T>& res2);
-
-// template<class T>
-// void notFoundBestPath(Graph<T>* g, const T& orig, const T& dest, std::list<Edge<T> *>& bestPath, std::list<Edge<T> *> secondBestPath, const double& maxWalk);
+void printDrivingWalking(parkingVertex<T>* result, int destination) {
+        std::cout << "BestDrivingRoute:";
+        for (auto v : result->drivingPath) {
+            std::cout << v->getOrig()->getInfo() << ",";
+        }
+        std::cout << result->vertex->getInfo();
+        std::cout << '(' << result->drivingDistance << ')' << std::endl;
+        std::cout << "ParkingNode:" << result->vertex->getInfo() << std::endl;
+        std::cout << "WalkingRoute:";
+        for (auto v : result->walkingPath) {
+            std::cout << v->getDest()->getInfo() << ",";
+        }
+        std::cout << destination;
+        std::cout << '(' << result->walkingDistance << ')' << std::endl;
+        std::cout << "TotalTime:" << result->drivingDistance+result->walkingDistance<< std::endl;
+}
 
 #endif //DRIVING_WALKING_H

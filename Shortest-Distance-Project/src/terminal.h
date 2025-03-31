@@ -5,6 +5,7 @@
 #include <sstream>
 #include "../data_structures/Graph.h"
 #include "driving.h"
+#include "driving-walking.h"
 using namespace std;
 
 struct readEdges{
@@ -12,92 +13,6 @@ struct readEdges{
     int dest;
 };
 
-
-
-// MUST BE COMPLETED AND ADDED THE CORRECT ARGUMENTS
-// THIS SHOULD CALL RESTRICTED OR INDEPENDENT ROUTE
-int drivingMode() {
-    int error = 1;
-    return error;
-}
-
-// THIS SHOULD CALL ONLY THE ENVIRONMENTAL ROUTE
-int drivingWalkingMode() {
-    int error = 1;
-    return error;
-}
-
-int restrictedRoute() {
-    int error = 1;
-    return error;
-}
-
-int independentRoute() {
-    int error = 1;
-    return error;
-}
-
-int environmentalRoute() {
-    int error = 1;
-    return error;
-}
-
-// enum State {
-//     INVALID = -1,
-//     UNINITIALIZED,
-//     DRIVING,
-//     WALKDRIVING,
-//     RESTRICTED,
-//     INDEPENDENT,
-//     ENVIRONMENTAL,
-//     END,
-// };
-
-// ./thisfilename locations.csv distances.csv input.txt output.txt
-// int main(int argc, char* argv[]) {
-//
-//     int error = 1;
-//
-//     // THEN WE CAN ADD A PRINT SAYING HOW IT MUST BE
-//     if(argc != 5) {
-//         return error;
-//     }
-//
-//     string locationsFile = argv[1];
-//     string distancesFile = argv[2];
-//     string inputFile = argv[3];
-//     string outputFile = argv[4];
-//
-//     ifstream locations(locationsFile);
-//
-//     if(!locations) {
-//         return error;
-//     }
-//
-//     string locationsLineString;
-//
-//     State state = UNINITIALIZED;
-//
-//     // COULD USE AN ENUM FOR LIKE LITTLE STATE MACHINE
-//     // THIS IS MORE FOR THE INPUT AND THE OUTPUT LATER
-//     // CAN END IT ALSO BASED ON THE STATE
-//     while(getline(locations, locationsLineString)) {
-//         istringstream locationLineStream(locationsLineString);
-//         // MAYBE SEE THE MODE AND THEN CALL FOR THE NEXT METHOD
-//         // OR MAYBE JUST CHANGE STATE
-//         // COULD BE SIMPLER
-//         // I CAN ONLY LET STUFF THAT IS RELATED TO HAPPEN
-//         // I COULD ALSO JUST CALL SPECIFIC FUNCS / METHDS TO DEAL WITH THIS
-//         // PROBALBE ITS BETTER
-//         switch(state) {
-//             case UNINITIALIZED:
-//                 // QUERO IR BUSCAR O MODE
-//                 break;
-//
-//         }
-//     }
-//
-// }
 /**
  * @brief Parses user input to specify nodes and segments to avoid, and an optional node to include.
  *
@@ -211,22 +126,21 @@ void parseDrivingWalking(Graph<T> *g, int source, int destination){
     }
     parkingVertex<T>* result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
     if (result != nullptr) {
-        cout << "BestDrivingRoute:";
-        for (auto v : result->drivingPath) {
-            cout << v->getOrig()->getInfo() << ",";
-        }
-        cout << result->vertex->getInfo();
-        cout << '(' << result->drivingDistance << ')' << endl;
-        cout << "WalkingRoute:";
-        for (auto v : result->walkingPath) {
-            cout << v->getDest()->getInfo() << ",";
-        }
-        cout << destination;
-        cout << '(' << result->walkingDistance << ')' << endl;
-        cout << "TotalTime:" << result->drivingDistance+result->walkingDistance<<endl;
+        printDrivingWalking(result, destination);
     }
     else {
-        std::cout << "acaboakdhfvakshdfvu o path"  << std::endl;
+        while (result == nullptr) {
+            maxTimeWalk++;
+            result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
+        }
+        printDrivingWalking(result, destination);
+        g->findVertex(result->vertex->getInfo())->setShouldBeAvoided(true);
+        result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
+        while (result == nullptr) {
+            maxTimeWalk++;
+            result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
+        }
+        printDrivingWalking(result, destination);
     }
 }
 /**
