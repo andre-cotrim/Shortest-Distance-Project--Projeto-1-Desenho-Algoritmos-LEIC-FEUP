@@ -124,23 +124,30 @@ void parseDrivingWalking(Graph<T> *g, int source, int destination){
             parseAvoidSegments>>ignore;
         }
     }
+    computeDrivingWalking(g, source, destination, maxTimeWalk);
+}
+
+
+template <class T>
+void computeDrivingWalking(Graph<T> *g, int source, int destination, double maxTimeWalk){
     parkingVertex<T>* result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
     if (result != nullptr) {
-        printDrivingWalking(result, destination);
+        printDrivingWalking(result, destination,"");
     }
     else {
+        std::cout << "No possible route with max walking time of "+ to_string((int)maxTimeWalk) +" minutes" << std::endl;
         while (result == nullptr) {
             maxTimeWalk++;
             result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
         }
-        printDrivingWalking(result, destination);
+        printDrivingWalking(result, destination,"1");
         g->findVertex(result->vertex->getInfo())->setShouldBeAvoided(true);
         result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
         while (result == nullptr) {
             maxTimeWalk++;
             result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
         }
-        printDrivingWalking(result, destination);
+        printDrivingWalking(result, destination,"2");
     }
 }
 /**
@@ -203,25 +210,33 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                     source = stoi(line.substr(pos + 1));
                 }
             }
-            // Look for the word "Destination" in the line
+
             else if (line.find("Destination") != std::string::npos) {
                 pos = line.find(":");
                 if (pos != std::string::npos) {
                     destination = stoi(line.substr(pos + 1));
+                    cout << "Source:" << source << endl;
+                    cout << "Destination:" << destination << endl;
                     driving(g, source, destination);
                 }
             }
         }
     }
-    else if (routePlaning=="2"){ //so ta a ler o primeiro->nao sei se nao é por causa do continue// acho que afinal so ta a printar um
+    else if (routePlaning=="2") {
+        //so ta a ler o primeiro->nao sei se nao é por causa do continue// acho que afinal so ta a printar um
         while(getline(inputFile, line)) {
-            pos = line.find(":");
-            option= line.substr(0,pos);
-            if (option=="Source") {
-                source= stoi(line.substr(pos+1));
-            }else if (option=="Destination") {
-                destination= stoi(line.substr(pos+1));
-            }else if (option=="AvoidNodes") {
+            if (line.find("Source") != std::string::npos){
+                pos = line.find(":");
+                if (pos != std::string::npos) {
+                    source = stoi(line.substr(pos + 1));
+                }
+            }else if (line.find("Destination") != std::string::npos) {
+                pos = line.find(":");
+                if (pos != std::string::npos) {
+                    destination = stoi(line.substr(pos + 1));
+                }
+            } else if (line.find("AvoidNodes") != std::string::npos) {
+                pos = line.find(":");
                 string nodes = line.substr(pos + 1);
                 if (nodes.empty()) continue;
                 stringstream ss(nodes);
@@ -231,7 +246,8 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                     avoidVertex = g->findVertex(avoidNode);
                     avoidVertex->setShouldBeAvoided(true);
                 }
-            }else if (option=="AvoidSegments") {
+            } else if (line.find("AvoidSegments") != std::string::npos) {
+                pos = line.find(":");
                 string edges = line.substr(pos + 1);
                 if (edges.empty()) continue;
                 stringstream ss(edges);
@@ -247,56 +263,71 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                     }
                     ss>>ignore;
                 }
-            }else if(option=="IncludeNode") {
-                include= line.substr(pos+1);
+            } else if (line.find("IncludeNode") != std::string::npos) {
+                pos = line.find(":");
+                include = line.substr(pos + 1);
                 if (!include.empty()) {
                     includeNode = stoi(include);
-                    drivingRestricted(g,source,includeNode,destination);
-                }else {
-                    drivingRestricted(g,source,includeNode,destination); //provisorio
+                } else {
+                    includeNode = 0;
                 }
+                cout << "Source:" << source << endl;
+                cout << "Destination:" << destination << endl;
+                drivingRestricted(g, source, includeNode, destination);
             }
         }
-    }else if (routePlaning=="3") {
-        while(getline(inputFile, line)) {
-            cout<<"Menu Interface"<< endl;
+    }
+    else if (routePlaning == "3") {
+        while (getline(inputFile, line)) {
             pos = line.find(":");
-            option= line.substr(0,pos);
-            if (option=="Source") {
-                source= stoi(line.substr(pos+1));
-            }else if (option=="Destination") {
-                destination= stoi(line.substr(pos+1));
-            }else if (option=="Mode" && !firstRead) {
-                //chamar a funçao para calcular
-            }else if (option=="Mode" && firstRead){
-                firstRead=false;
-            }else if (option=="MaxWalkTime") {
-                pos = line.find(":");
-                maxWalkTime= stoi(line.substr(pos+1));
-            }else if (option=="AvoidNodes") {
-                pos = line.find(":");
-                stringstream ss(line);
+            option = line.substr(0, pos);
+
+            if (option == "Source") {
+                source = stoi(line.substr(pos + 1));
+            }
+            else if (option == "Destination") {
+                destination = stoi(line.substr(pos + 1));
+            }
+            else if (option == "Mode" && firstRead) {
+                firstRead = false;
+            }
+            else if (option == "MaxWalkTime") {
+                maxWalkTime = stoi(line.substr(pos + 1));  // Removed redundant `find(":")`
+            }
+            else if (option == "AvoidNodes") {
+                string nodesStr = line.substr(pos + 1);  // Extract only the values
+                stringstream ss(nodesStr);
                 string node;
                 while (getline(ss, node, ',')) {
                     avoidNode = stoi(node);
                     avoidVertex = g->findVertex(avoidNode);
-                    avoidVertex->setShouldBeAvoided(true);
+                    if (avoidVertex) {
+                        avoidVertex->setShouldBeAvoided(true);
+                    }
                 }
-            }else if (option=="AvoidSegments") {
-                stringstream ss(line);
-                while (ss >> ignore >> nodeOrigin>> ignore >> nodeDest >>ignore) {
+            }
+            else if (option == "AvoidSegments") {
+                string segmentsStr = line.substr(pos + 1);  // Extract only the values
+                stringstream ss(segmentsStr);
+                char ignore;
+                int nodeOrigin, nodeDest;
+                while (ss >> ignore >> nodeOrigin >> ignore >> nodeDest >> ignore) {
                     avoidEdgeOrig = g->findVertex(nodeOrigin);
                     avoidEdgeDest = g->findVertex(nodeDest);
-                    for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
-                        if (edge->getDest()==avoidEdgeDest) {
-                            edge->setShouldBeAvoided(true);
-                            edge->getReverse()->setShouldBeAvoided(true);
+                    if (avoidEdgeOrig && avoidEdgeDest) {
+                        for (Edge<T>* edge : avoidEdgeOrig->getAdj()) {
+                            if (edge->getDest() == avoidEdgeDest) {
+                                edge->setShouldBeAvoided(true);
+                                edge->getReverse()->setShouldBeAvoided(true);
+                            }
                         }
                     }
                 }
             }
-            parseDrivingWalking(g, source, destination);
         }
+        cout << "Source:" << source << endl;
+        cout << "Destination:" << destination << endl;
+        computeDrivingWalking(g, source, destination, maxWalkTime);
     }
     inputFile.close();
 }
