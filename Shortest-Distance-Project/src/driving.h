@@ -113,7 +113,7 @@ bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
  * @param dest The destination vertex.
  * @return `true` if a route is found, `false` otherwise.
  *
- * O((V + E) log V)
+ * Time complexity: O((V + E) log V)
  */
 template <class T>
 bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T &dest) {

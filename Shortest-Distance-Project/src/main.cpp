@@ -14,6 +14,8 @@
  *
  * Informa o usuário sobre os formatos corretos de entrada, tanto para o modo
  * batch quanto para o modo interativo (input mode).
+ *
+ * Time complexity: O(1)
  */
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
@@ -28,6 +30,8 @@ void erromensage() {
  * @param argc Número de argumentos da linha de comando.
  * @param argv Vetor de strings contendo os argumentos da linha de comando.
  * @return Retorna 0 se a execução for bem-sucedida, 1 se houver erro.
+ *
+ * Time complexity: O(1)
  */
 int main(int argc, char* argv[]) {
     string vertexFiles, edgesFile, type, inputFile;

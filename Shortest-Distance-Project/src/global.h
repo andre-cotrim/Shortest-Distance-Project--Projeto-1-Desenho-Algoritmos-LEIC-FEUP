@@ -44,6 +44,7 @@ struct parkingVertex {
  * @return true If the total travel distance (driving + walking) of `curr` is shorter than `best`.
  * @return false Otherwise.
  *
+ * Time complexity: O(1)
  */
 template <class T>
 bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) {
@@ -59,6 +60,8 @@ bool relaxParking(const parkingVertex<T>* curr, const parkingVertex<T>* best) {
  * @tparam T The type of the vertex identifiers.
  * @param edge Pointer to the edge being checked for relaxation.
  * @return True if the edge should be relaxed, otherwise false.
+ *
+ * Time complexity: O(1)
  */
 template <class T>
 bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]

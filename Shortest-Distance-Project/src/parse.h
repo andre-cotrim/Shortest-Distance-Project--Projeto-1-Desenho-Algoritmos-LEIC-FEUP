@@ -26,6 +26,8 @@ template<class T>
  * @param vertexFiles Path to the CSV file containing vertex data.
  * @param edgesFile Path to the CSV file containing edge data.
  * @return `true` if the files were successfully parsed and data added to the graph, `false` otherwise.
+ *
+ * Time complexity: O(V + E)
  */
 bool parse(Graph<T>* g, std::string vertexFiles, std::string edgesFile) {
     ifstream input(vertexFiles);

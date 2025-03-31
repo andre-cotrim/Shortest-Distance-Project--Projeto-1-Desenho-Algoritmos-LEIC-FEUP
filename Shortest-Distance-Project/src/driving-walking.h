@@ -17,6 +17,7 @@
  * @param destination
  * @param solution
  *
+ * Time complexity: O(1)
  */
 template<class T>
 void printDrivingWalking(parkingVertex<T>* result, int destination, string solution) {
