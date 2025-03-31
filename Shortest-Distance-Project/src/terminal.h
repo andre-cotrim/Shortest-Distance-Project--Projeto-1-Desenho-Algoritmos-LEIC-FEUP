@@ -198,7 +198,7 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
     Vertex<T> *avoidVertex;
 
     ifstream inputFile("../input/"+filepath);
-
+    freopen("../output/output.txt", "w", stdout);
     if (!inputFile.is_open()) return 1;
     string line;
     if (routePlaning == "1") {
@@ -330,6 +330,7 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
         computeDrivingWalking(g, source, destination, maxWalkTime);
     }
     inputFile.close();
+    fclose(stdout);
 }
 
 /**
