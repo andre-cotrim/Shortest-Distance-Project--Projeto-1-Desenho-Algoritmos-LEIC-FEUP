@@ -252,20 +252,26 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
 
     if (!inputFile.is_open()) return 1;
     string line;
-    //tenho que fazer parar e chamar funçao para calcular
-    if (routePlaning=="1") {
-        //em vez de fazer em while, fazer seguido
-        while(getline(inputFile, line)) {
-            pos = line.find(":");
-            option= line.substr(0,pos);
-            if (option=="Source") {
-                source= stoi(line.substr(pos+1));
-            }else if (option=="Destination") {
-                destination= stoi(line.substr(pos+1));
-                driving(g,source,destination);
+    if (routePlaning == "1") {
+        while (getline(inputFile, line)) {
+            // Look for the word "Source" in the line
+            if (line.find("Source") != std::string::npos) {
+                pos = line.find(":");
+                if (pos != std::string::npos) {
+                    source = stoi(line.substr(pos + 1));
+                }
+            }
+            // Look for the word "Destination" in the line
+            else if (line.find("Destination") != std::string::npos) {
+                pos = line.find(":");
+                if (pos != std::string::npos) {
+                    destination = stoi(line.substr(pos + 1));
+                    driving(g, source, destination);
+                }
             }
         }
-    }if (routePlaning=="2"){ //so ta a ler o primeiro->nao sei se nao é por causa do continue// acho que afinal so ta a printar um
+    }
+    else if (routePlaning=="2"){ //so ta a ler o primeiro->nao sei se nao é por causa do continue// acho que afinal so ta a printar um
         while(getline(inputFile, line)) {
             pos = line.find(":");
             option= line.substr(0,pos);

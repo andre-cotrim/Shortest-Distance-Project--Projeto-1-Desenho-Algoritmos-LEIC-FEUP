@@ -49,8 +49,8 @@ int main(int argc, char* argv[]) {
             cout<< "wrong routePlaning" << endl;
             return 1;
         }
-        vertexFiles = "../graph_data/"+string(argv[2]);
-        edgesFile = "../graph_data/"+string(argv[3]);
+        vertexFiles = "../graph_data/"+string(argv[3]);
+        edgesFile = "../graph_data/"+string(argv[4]);
         inputFile = argv[5];
         correct = true;
     }
