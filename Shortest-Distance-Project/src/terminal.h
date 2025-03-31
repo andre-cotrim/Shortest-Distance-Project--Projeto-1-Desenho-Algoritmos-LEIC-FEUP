@@ -295,7 +295,8 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                     }
                 }
             }
-    }
+            parseDrivingWalking(g, source, destination);
+        }
     }
     inputFile.close();
 }
