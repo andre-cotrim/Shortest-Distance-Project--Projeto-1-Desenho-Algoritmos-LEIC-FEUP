@@ -223,7 +223,14 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                 pos = line.find(":");
                 if (pos != std::string::npos) {
                     destination = stoi(line.substr(pos + 1));
-                    driving(g, source, destination);
+                    cout << "Source:" << source << endl;
+                    cout << "Destination:" << destination << endl;
+                    try {
+                        driving(g, source, destination);
+                    }
+                    catch (...) {
+                        cout << "DrivingRoute: None" << endl;
+                    }
                 }
             }
         }
@@ -279,7 +286,12 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
                 }
                 cout << "Source:" << source << endl;
                 cout << "Destination:" << destination << endl;
-                drivingRestricted(g, source, includeNode, destination);
+                try {
+                    drivingRestricted(g, source, includeNode, destination);
+                }
+                catch (...) {
+                    cout << "RestrictedDrivingRoute: None" << endl;
+                }
             }
         }
     }
@@ -331,7 +343,12 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
         }
         cout << "Source:" << source << endl;
         cout << "Destination:" << destination << endl;
-        computeDrivingWalking(g, source, destination, maxWalkTime);
+        try {
+            computeDrivingWalking(g, source, destination, maxWalkTime);
+        }
+        catch (...) {
+            cout << "DrivingWalkingRoute: None" << endl;
+        }
     }
     inputFile.close();
     fclose(stdout);
