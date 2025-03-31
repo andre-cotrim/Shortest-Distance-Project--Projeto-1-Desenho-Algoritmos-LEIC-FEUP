@@ -126,21 +126,22 @@ void parseDrivingWalking(Graph<T> *g, int source, int destination){
     }
     parkingVertex<T>* result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
     if (result != nullptr) {
-        printDrivingWalking(result, destination);
+        printDrivingWalking(result, destination,"");
     }
     else {
+        std::cout << "No possible route with max walking time of "+ to_string((int)maxTimeWalk) +" minutes" << std:endl;
         while (result == nullptr) {
             maxTimeWalk++;
             result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
         }
-        printDrivingWalking(result, destination);
+        printDrivingWalking(result, destination,"1");
         g->findVertex(result->vertex->getInfo())->setShouldBeAvoided(true);
         result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
         while (result == nullptr) {
             maxTimeWalk++;
             result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
         }
-        printDrivingWalking(result, destination);
+        printDrivingWalking(result, destination,"2");
     }
 }
 /**
