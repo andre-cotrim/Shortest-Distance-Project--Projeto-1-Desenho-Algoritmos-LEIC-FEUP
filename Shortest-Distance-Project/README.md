@@ -1,2 +1,9 @@
 # Shortest-Distance-Project
-This is a project made for the Algorithm Design class at FEUP.
+Para testar:
+Exemplo : ./main 1 locations.csv distances.csv independent.txt > output.txt
+Formato: ./main  "route planning" "location file in graph_data folder" "location file in graph_data folder" "input file in input folder" > "output file"
+
+Route Planing: 
+    1 - Indepedent Route Planning
+    2 - Restricted Route Planing
+    3 - Environmentally-Friendly Route Planning
