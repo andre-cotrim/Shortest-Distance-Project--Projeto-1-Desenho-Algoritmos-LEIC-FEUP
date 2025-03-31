@@ -77,6 +77,8 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
  * @param g Pointer to the graph on which Dijkstra's algorithm is executed.
  * @param origin The starting vertex for the shortest path computation.
  * @param currSeeingWalking If true, the algorithm considers walking distances; otherwise, it considers driving distances.
+ *
+ * Time complexity: O((V + E) log V)
  */
 template<class T>
 void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSeeingWalking) {
@@ -121,6 +123,7 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
  *
  * It selects the **best parking vertex** based on the sum of driving and walking distances, ensuring the walking distance does not exceed `maxWalk`.
  *
+ * Time complexity: O((V + E) log V)
  */
 template<class T>
 parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin, const T& end, const double& maxWalk) {
@@ -232,6 +235,8 @@ void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>&
  * @param isOnlyDriving If true, considers only driving distances.
  * @param path The list of edges that make up the path.
  * @return The total distance of the path.
+ *
+ * Time complexity: O((V + E) log V)
  */
 template <class T>
 int dijkstraIncludeVertex(Graph<T> * g, const T &origin, const T &include, const T &dest, bool isOnlyDriving, std::list<Edge<T> *>& path) {

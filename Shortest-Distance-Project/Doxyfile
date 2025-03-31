@@ -1,4 +1,5 @@
 # Doxyfile 1.13.2
+INPUT = src/
 EXTRACT_ALL = YES
 PROJECT_NAME = "Shortest Distance Project"
 PROJECT_NUMBER = "1.0"
