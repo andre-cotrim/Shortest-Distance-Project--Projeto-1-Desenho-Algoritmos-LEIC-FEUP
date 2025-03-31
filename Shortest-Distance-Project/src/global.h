@@ -120,7 +120,6 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
  * @details This function performs a specialized Dijkstra's algorithm twice:
  * - First, it calculates the shortest **driving distance** from `origin` to all parking nodes.
  * - Then, it calculates the shortest **walking distance** from each parking node to `end`.
- *
  * It selects the **best parking vertex** based on the sum of driving and walking distances, ensuring the walking distance does not exceed `maxWalk`.
  *
  * Time complexity: O((V + E) log V)
@@ -185,6 +184,8 @@ parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin,
  * @tparam T The type of the vertex identifiers.
  * @param path The list of edges that make up the path.
  * @param pathInfo The list of vertex ids of the path.
+ *
+ * Time complexity: O(V)
  */
 template<class T>
 void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
@@ -208,6 +209,8 @@ void getPathVerticesInfo(std::list<Edge<T> *>& path, std::list<T>& pathInfo) {
  * @param origin The starting vertex.
  * @param dest The destination vertex.
  * @param path The list of edges that make up the path.
+ *
+ * Time complexity: O(V)
  */
 template <class T>
 void getPath(Graph<T> * g, const T &origin, const T &dest, std::list<Edge<T> *>& path) {

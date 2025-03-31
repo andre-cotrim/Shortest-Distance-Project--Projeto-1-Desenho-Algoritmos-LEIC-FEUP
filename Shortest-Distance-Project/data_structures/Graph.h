@@ -73,7 +73,7 @@ public:
 
     friend class MutablePriorityQueue<Vertex>;
 protected:
-    T info; // info node // can be info
+    T info; // info node
     std::vector<Edge<T> *> adj; // outgoing edges
 
     // auxiliary fields
@@ -780,6 +780,9 @@ bool Edge<T>::getShouldBeAvoided() const {
 template<class T>
 void Edge<T>::setShouldBeAvoided(bool shouldBeAvoided) {
     this->shouldBeAvoided = shouldBeAvoided;
+    if(this->reverse != nullptr) {
+        this->reverse->shouldBeAvoided = shouldBeAvoided;
+    }
 }
 
 /********************** Graph  ****************************/
@@ -996,6 +999,8 @@ inline void deleteMatrix(double **m, int n) {
 
 /**
  * @brief Resets the graph by setting graph to default values.
+ *
+ *  O(V)
  */
 template <class T>
 void Graph<T>::reset() {
@@ -1010,6 +1015,8 @@ void Graph<T>::reset() {
 
 /**
  * @brief Resets the "shouldBeAvoided" flag for all vertices and edges.
+ *
+ * O(V + E)
  */
 template <class T>
 void Graph<T>::resetShouldBeAvoided() {

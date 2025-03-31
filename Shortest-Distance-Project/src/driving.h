@@ -22,6 +22,8 @@
  * @param origin The starting vertex.
  * @param dest The destination vertex.
  * @return `true` if a route is found, `false` otherwise.
+ *
+ * O((V + E) log V)
  */
 template<class T>
 bool driving(Graph<T> * g, const T& origin, const T& dest){
@@ -66,6 +68,8 @@ bool driving(Graph<T> * g, const T& origin, const T& dest){
  * @param origin The starting vertex.
  * @param dest The destination vertex.
  * @return `true` if an alternative route is found, `false` otherwise.
+ *
+ * O((V + E) log V)
  */
 template <class T>
 bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
@@ -108,6 +112,8 @@ bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
  * @param include The mandatory vertex to pass through.
  * @param dest The destination vertex.
  * @return `true` if a route is found, `false` otherwise.
+ *
+ * O((V + E) log V)
  */
 template <class T>
 bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T &dest) {
