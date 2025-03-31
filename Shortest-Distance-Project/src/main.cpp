@@ -17,7 +17,7 @@
  */
 void erromensage() {
     std::cerr << "Uso incorreto. O formato correto é:\n";
-    std::cerr << "./main batch <numero do tipo> <arquivo_vertices> <arquivo_arestas> <input-file>\n";
+    std::cerr << "./main batch <numero do tipo> <arquivo_vertices> <arquivo_arestas> <input-file> <output-file>\n";
     std::cerr << "Os ficheiros tem de esta na pasta graph_data\nTipos:\n 1-independent\n 2-restricted\n 3-environment-friendly\n";
     std::cerr << "Ou\n./main input para input mode\n";
 }
