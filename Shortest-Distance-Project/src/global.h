@@ -8,6 +8,9 @@
 #include "../data_structures/Graph.h"
 #include "../data_structures/MutablePriorityQueue.h"
 #include <list>
+#include <vector>
+
+#include "../../../../../../../Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk/usr/include/mach/task_special_ports.h"
 
 // TESTS
 
@@ -22,13 +25,9 @@ struct parkingVertex {
     Vertex<T>* vertex;
     double drivingDistance;
     double walkingDistance;
-};
-
-template<class T>
-struct drivingWalkingRes {
-    parkingVertex<T>* parkingVertex;
-    std::list<T> drivingPath;
-    std::list<T> walkingPath;
+    std::list<Edge<T> *> drivingPath;
+    std::list<Edge<T> *> walkingPath;
+    parkingVertex(Vertex<T>* v, double dDistance, double wDistance, std::list<Edge<T> *> dPath, std::list<Edge<T> *> wPath):vertex(v), drivingDistance(dDistance), walkingDistance(wDistance), drivingPath(dPath), walkingPath(wPath){}
 };
 
 template <class T>
@@ -93,55 +92,51 @@ void specificEdgeTypeDijkstra(Graph<T> * g, const T &origin, const bool& currSee
 
 // This method will find the best parking spot, and will call on the previous djikstra method
 template<class T>
-void specificEdgeTypeParkingDijkstra(Graph<T> * g, const T &origin, const T& end, const double& maxWalk, parkingVertex<T>* bestParking) {
+parkingVertex<T>* specificEdgeTypeParkingDijkstra(Graph<T> * g, const T& origin, const T& end, const double& maxWalk) {
 
     g->reset();
-
-    std::list<parkingVertex<T>*> parkingVertices;
-
+    std::vector<parkingVertex<T>*> parkingVertices;
     Vertex<T> * orig = g->findVertex(origin);
-
     Vertex<T> * dest = g->findVertex(end);
-
-    if(!orig || !dest) return;
-
-    for(Vertex<T>* v : g->getVertices()) {
+    if(!orig || !dest) return nullptr;
+    for(Vertex<T>* v : g->getVertexSet()){
         if(v->getIsParking()) {
-            parkingVertices.push_back(parkingVertex<T>(v, INF, INF));
+            parkingVertices.push_back(new parkingVertex<T> (v, INF, INF, {}, {}));
         }
     }
-
-    T originInfo = orig->getInfo();
-
-    // Dijkstra that starts at orig and only traverses driving edges
-    specificEdgeTypeDijkstra(g, orig, false);
-
-    // need to save this
-    // AGORA QUERO GUARDAR ISTO
-
+    specificEdgeTypeDijkstra(g, origin, false);
     for(parkingVertex<T>* v : parkingVertices) {
         v->drivingDistance = v->vertex->getDist();
+        std::list<Edge<T> *> path;
+        getPath(g, origin, v->vertex->getInfo(), path);
+        v->drivingPath = path;
     }
+
 
     g->reset();
-
-    // Djikstra that starts at dest and only traverses walking edges
-    // This gives us the possible solution, since all edges are bidirectional
-    specificEdgeTypeDijkstra(g, dest, true);
-
+    specificEdgeTypeDijkstra(g, end, true);
+    dest = g->findVertex(end);
     for(parkingVertex<T>* v : parkingVertices) {
+        dest = g->findVertex(v->vertex->getInfo());
         v->walkingDistance = v->vertex->getDist();
-    }
-
-    for(const parkingVertex<T>* v : parkingVertices) {
-        if(v->walkingDistance > maxWalk) {
-            continue;
-        }
-        else if(bestParking == nullptr || relaxParking(&v, bestParking)) {
-            bestParking = &v;
+        while (dest != g->findVertex(end)) {
+            v->walkingPath.push_front(dest->getPath());
+            dest = dest->getPath()->getOrig();
         }
     }
 
+    parkingVertex<T>* bestParking = nullptr;
+    for(parkingVertex<T>* v : parkingVertices) {
+        if (maxWalk > v->walkingDistance) {
+            if (bestParking == nullptr){
+                bestParking = v;
+            }
+            else if (relaxParking(v, bestParking)) {
+                bestParking = v;
+            }
+        }
+    }
+    return bestParking;
 }
 
 template<class T>

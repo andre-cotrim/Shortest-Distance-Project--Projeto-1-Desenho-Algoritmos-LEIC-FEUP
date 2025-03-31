@@ -167,37 +167,67 @@ void parseDriving(Graph<T> *g, int source, int destination){
  * @param g Pointer to the graph containing the route information.
  */
 template <class T>
-void parseDrivingWalking(Graph<T> *g){
-    int maxTimeWalk;
+void parseDrivingWalking(Graph<T> *g, int source, int destination){
+    double maxTimeWalk;
     string nodesLine;
     Vertex<T> *avoidNode, *avoidEdgeOrig, *avoidEdgeDest;
 
     cout << "MaxTimeWalking: ";
     cin >> maxTimeWalk;
 
-    cout << "AvoidNodes: ";
+    cout << "AvoidNodes:";
+    cin.ignore();
     getline(cin, nodesLine);
     stringstream parseAvoidNodes(nodesLine);
     string nodes;
-    while (std::getline(parseAvoidNodes, nodes, ',')) {
+    while (getline(parseAvoidNodes, nodes,',')) {
         avoidNode = g->findVertex(stoi(nodes));
-        avoidNode->setShouldBeAvoided(true);
+        if (avoidNode != nullptr) {
+            avoidNode->setShouldBeAvoided(true);
+        }
     }
 
-    cout << "AvoidSegments: ";
-
+    cout << "AvoidSegments:";
     getline(cin, nodesLine);
     stringstream parseAvoidSegments(nodesLine);
-    string origin,dest,ignore;
-    while (parseAvoidNodes >> ignore >> origin >> ignore >> dest >>ignore) {
-        avoidEdgeOrig = g->findVertex(stoi(origin));
-        avoidEdgeDest = g->findVertex(stoi(dest));
-        for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
-            if (edge->getDest()==avoidEdgeDest) {
-                edge->setShouldBeAvoided(true);
-                edge->getReverse()->setShouldBeAvoided(true);
+    if (!nodesLine.empty()){
+        stringstream parseAvoidSegments(nodesLine);
+        int origin,dest;
+        string pair;
+        char ignore;
+        while (parseAvoidSegments >> ignore >> origin>> ignore >> dest >>ignore){
+            stringstream ss(pair);
+            ss >> origin >> ignore >> dest;
+            avoidEdgeOrig = g->findVertex((origin));
+            avoidEdgeDest = g->findVertex((dest));
+            for (Edge<T> *edge : avoidEdgeOrig->getAdj()){
+                if (edge->getDest()==avoidEdgeDest) {
+                    edge->setShouldBeAvoided(true);
+                    edge->getReverse()->setShouldBeAvoided(true);
+                }
             }
+            parseAvoidSegments>>ignore;
         }
+    }
+    cout << "enter parseDrivingWalking" << endl;
+    parkingVertex<T>* result = specificEdgeTypeParkingDijkstra(g, source, destination, maxTimeWalk);
+    if (result != nullptr) {
+        cout << "BestDrivingRoute:";
+        for (auto v : result->drivingPath) {
+            cout << v->getOrig()->getInfo() << ",";
+        }
+        cout << result->vertex->getInfo();
+        cout << '(' << result->drivingDistance << ')' << endl;
+        cout << "WalkingRoute:";
+        for (auto v : result->walkingPath) {
+            cout << v->getDest()->getInfo() << ",";
+        }
+        cout << destination;
+        cout << '(' << result->walkingDistance << ')' << endl;
+        cout << "TotalTime:" << result->drivingDistance+result->walkingDistance<<endl;
+    }
+    else {
+        std::cout << "acaboakdhfvakshdfvu o path"  << std::endl;
     }
 }
 /**
@@ -214,7 +244,6 @@ void inputMode(Graph<T> *g) {
     string routePlaning,mode;
     int source;
     int destination;
-
     cout<<"Menu Interface"<< endl;
     cout << "Mode:" << endl;
     cout << "1. Independent Route Planning" << endl;
@@ -233,7 +262,7 @@ void inputMode(Graph<T> *g) {
     }else if (stoi(routePlaning)==2) { //confirmar isto no futuro
         parseDriving(g,source,destination);
     }else if (stoi(routePlaning)==3) {
-        parseDrivingWalking(g);
+        parseDrivingWalking(g, source, destination);
     }
 }
 
