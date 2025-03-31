@@ -198,8 +198,16 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
     Vertex<T> *avoidVertex;
 
     ifstream inputFile("../input/"+filepath);
-    freopen("../output/output.txt", "w", stdout);
-    if (!inputFile.is_open()) return 1;
+    if (!inputFile.is_open()) {
+        std::cerr << "Error: Unable to open file for reading/input!" << std::endl;
+        return 1;
+    }
+
+    if (freopen("../output/output.txt", "w", stdout) == nullptr) {
+        std::cerr << "Error: Unable to open file for writing!" << std::endl;
+        return 1;
+    }
+
     string line;
     if (routePlaning == "1") {
         while (getline(inputFile, line)) {
@@ -309,8 +317,6 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
             else if (option == "AvoidSegments") {
                 string segmentsStr = line.substr(pos + 1);  // Extract only the values
                 stringstream ss(segmentsStr);
-                char ignore;
-                int nodeOrigin, nodeDest;
                 while (ss >> ignore >> nodeOrigin >> ignore >> nodeDest >> ignore) {
                     avoidEdgeOrig = g->findVertex(nodeOrigin);
                     avoidEdgeDest = g->findVertex(nodeDest);
@@ -331,6 +337,7 @@ bool batchmode(Graph<T> *g, string routePlaning, string filepath) {
     }
     inputFile.close();
     fclose(stdout);
+    return 0;
 }
 
 /**

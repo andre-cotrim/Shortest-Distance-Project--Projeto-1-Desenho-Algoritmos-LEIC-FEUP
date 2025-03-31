@@ -61,5 +61,6 @@ int main(int argc, char* argv[]) {
     Graph<int> myGraph;
     if (!parse(&myGraph, vertexFiles, edgesFile)){cerr << "incapaz de ler os ficheiros de input" << endl; return 1;}
     terminal(&myGraph, type, inputFile);
+    return 0;
 }
 

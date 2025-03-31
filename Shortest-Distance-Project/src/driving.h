@@ -113,13 +113,10 @@ bool alternativeRoute(Graph<T> * g, const T& origin, const T& dest) {
  */
 template <class T>
 bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T &dest) {
-
     list<Edge<T> *> res;
     int time = dijkstraIncludeVertex(g,origin,include,dest,true,res); // ta mal
-
     cout << "Source:" << origin << endl;
     cout << "Destination:"<<dest<< endl;
-
     cout<<"RestrictDrivingRoute:";
     if (res.empty()) {
         cout << "none" << endl;
@@ -131,6 +128,7 @@ bool drivingRestricted(Graph<T> * g, const T &origin, const T &include, const T 
     cout << res.back()->getDest()->getInfo();
     cout<< "(" << time <<")" << endl;
     g->resetShouldBeAvoided();
+    return true;
 }
 
 
