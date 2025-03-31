@@ -57,6 +57,7 @@ bool relax(Edge<T> *edge) { // d[u] + w(u,v) < d[v]
  * This function finds the shortest path from the origin vertex, considering either
  * driving or walking distances, depending on the value of `currSeeingWalking`.
  * It also avoids edges and vertices marked to be avoided.
+ * O(V (E + V)(log(V)) )
  *
  * @tparam T The type of the vertex identifiers.
  * @param g Pointer to the graph on which Dijkstra's algorithm is executed.
