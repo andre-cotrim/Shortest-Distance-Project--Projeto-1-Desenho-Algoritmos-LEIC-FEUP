@@ -8,7 +8,7 @@
 #include "global.h"
 #include "parse.h"
 #include "terminal.h"
-
+#include <cstring>
 /**
  * @brief Exibe uma mensagem de erro sobre o uso incorreto do programa.
  *
